@@ -1,5 +1,24 @@
+DROP TABLE IF EXISTS users CASCADE;
 DROP TABLE IF EXISTS reports CASCADE;
 DROP TABLE IF EXISTS appointments CASCADE ;
+DROP TABLE IF EXISTS services CASCADE ;
+
+REATE TABLE users (
+    user_id serial primary key,
+    is_active numeric(1) default (1),
+    user_type varchar default ('client'),
+    access_level numeric(1) default (0),
+    username varchar(15) NOT NULL UNIQUE,
+    email varchar(120),
+    name varchar(50) unique,
+    user_image varchar(80) default('default-user.png'),
+    password varchar(80) not null,
+    phone_number varchar(15),
+    address varchar(15) default ('Montreal'),
+    age numeric(4) default (18),
+    pay_rate numeric(5,2),
+    specialty varchar(15)
+);
 
 CREATE TABLE appointments (
     appointment_id SERIAL PRIMARY KEY,
@@ -34,6 +53,16 @@ CREATE TABLE appointments (
         REFERENCES users(user_id),
     CONSTRAINT staff_report_fk FOREIGN KEY (staff_report_id)
         REFERENCES users(user_id)
+);
+
+
+CREATE TABLE services (
+    service_id serial primary key,
+    appointment_id integer references appointments(appointment_id),
+    service_name varchar(35),
+    service_duration numeric,
+    service_price numeric(5,2),
+    service_materials varchar(35)
 );
 
 CREATE TABLE reports (
