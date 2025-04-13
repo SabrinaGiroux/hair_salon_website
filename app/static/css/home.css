@@ -1,0 +1,35 @@
+/* contact section */
+.contact {
+	background-color: white;
+	display: flex;
+	flex-direction: column;
+	gap: 5rem;
+	padding: 2rem;
+}
+
+
+.contact__details{
+	display: flex;
+	justify-content: space-between;
+}
+
+.contact__info{
+	flex: auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	padding-left: 5rem;
+}
+
+.contact__info strong {
+    color: var(--navy);
+	font-size: 1.5rem;
+}
+
+.contact__map{
+	flex-basis: 60%;
+    min-height: 300px;
+    border-radius: 8px;
+    overflow: hidden;
+	background-color: aliceblue;
+}
