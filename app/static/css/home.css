@@ -1,3 +1,54 @@
+/* services section */
+.services {
+	background-color: white;
+	display: flex;
+	flex-direction: column;
+	padding: 2rem;
+	align-items: center;
+	padding-bottom: 4rem;
+}
+
+.services a {
+	color: var(--darkest-yellow);
+	font-weight: bold;
+}
+
+.services h3 {
+	margin-bottom: 1rem;
+}
+
+.services__gallery {
+	display: flex;
+	gap: 3rem;
+	margin: 3rem 0 ;
+}
+
+.services__gallery__item {
+	width: 20vw;
+	aspect-ratio: 1/1;
+	display: grid;
+	place-items: center;
+	place-content: center;
+	border-radius: 50%;
+	box-shadow: 0 4px 10px var(--navy-shadow);
+	transition: transform 0.3s ease;
+}
+.services__gallery__item:hover {
+    transform: translateY(-5px);
+}
+
+.services__gallery__item img {
+    width: 5vw;
+    margin: 0 auto;
+    object-fit: cover;
+}
+
+.services__gallery__item p {
+    font-size: 1.4rem;
+    margin: 1.5rem 1rem 0.5rem 1rem;
+    color: var(--navy);
+}
+
 /* contact section */
 .contact {
 	background-color: white;
