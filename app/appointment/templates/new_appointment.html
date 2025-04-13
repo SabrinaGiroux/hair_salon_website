@@ -1,0 +1,70 @@
+{% extends base.html %}
+
+{% block title %}   
+
+{% endblock %}
+
+{% block content %}
+    <section id="user-appointments">
+        <h1> My appointments - {{ len(appointments) }} </h1>
+        <table id="list-appointments"> <!-- CSS: add overflow-y: scroll to add vertical scrollbar-->
+            <tr>
+                <th> Date </th>
+                <th> Time </th>
+                <th> Hairdresser </th>
+                <th> Status </th>
+            </tr>
+        {{ for appointment in appointments }} 
+            <tr> 
+                <td> appointment.date </td>
+                <td> appointment.time </td>
+                <td> appointment.hairdresser </td>
+                <td> appointment.client </td>
+                <td> appointment.status </td>
+            </tr>
+        {{ end }}
+        </table>
+    </section>
+    <section id="new-appointment">
+        <h1> Book an appointment </h1>
+        <form method="POST">
+            <section id="booking-details">
+                <label for="venue">Venue</label>
+                <select id="venue"> 
+                    <option> Montreal </option>
+                    <option> Laval </option>
+                    <option> Brossard </option>
+                </select>
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required>
+                <label for="time">Time</label>
+                <select id="time"> <!-- List of available time slots-->
+                    <option> 8:30 </option>
+                    <option> 9:00 </option>
+                    <option> 10:00 </option>
+                    <option> 1:30 </option>
+                    <option> 3:30 </option>
+                </select>
+                <label for="hairdresser">Hairdresser</label>
+                <select id="hairdresser"> 
+                    <option> Mike </option>
+                    <option> Sarah </option>
+                    <option> Emma </option>
+                </select>
+                <label for="service"> Service </label>
+                <select id="service">
+                    <option> Haircut and Styling </option>
+                    <option> Pedicure </option>
+                    <option> Manicure </option>
+                    <option> Color and Styling </option>
+                    <option> Hair Treatment </option>
+                </select>
+            </section>
+            <section id="appointment-details">
+                <p> Price:  </p> <!-- Update price when user chooses their service-->
+            </section>
+            <input type="submit" value="Book your appointment">
+        </form>
+    </section>
+
+{% endblock %}
