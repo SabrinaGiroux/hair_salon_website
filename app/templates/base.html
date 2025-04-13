@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>
+		{% block title %}Hair Salon{% endblock %}
+	</title>
+</head>
+<body>
+	<header class="header">
+		<section class="header__logo">
+			<img src="../static/images/logo_3.svg" alt="logo image">
+		</section>
+		<section class="header__nav">
+			<nav class="nav">
+				<span>
+					<span><a href="{{ url_for('main.home') }}">Home</a></span>
+					<span><a href="{{ url_for('main.about') }}">About</a></span>
+					<span><a href="#">Services</a></span>
+					<span><a href="{{ url_for('appointment.appointments') }}">Appointments</a></span>
+				</span>
+				<span>
+					{% if session.get('user') %} <!-- TO DO: change to current_user.is_authenticated-->
+						<span><a href="#">My appointments</a></span>
+						<span><a href="#">My reports</a></span>
+						<span><a href="#">New Appointment</a></span>
+					{% else %}
+						<span><a href="{{ url_for('authentication.sign_in') }}">Sign in</a></span>
+						<span><a href="{{ url_for('authentication.sign_up') }}">Sign up</a></span>
+					{% endif %}
+				</span>
+			</nav>			
+		</section>
+	</header>
+	<main class="main">
+		{% block content %}
+		{% endblock %}
+	</main>
+	<footer class="footer">
+		<span> &copy; 2025  All rights reserved </span>
+		<span>Melania Chiru & Sabrina Giroux</span>
+	</footer>
+</body>
+</html>
