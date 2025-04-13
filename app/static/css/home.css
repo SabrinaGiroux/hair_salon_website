@@ -1,3 +1,42 @@
+.homepage {
+	display: flex;
+	flex-direction: column;
+}
+
+/* welcome section */
+.welcome {
+	height: 40dvh;
+	padding: 10rem;
+	padding-bottom: 20rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2rem;
+}
+
+.welcome p {
+	font-size: 1.25rem;
+}
+
+.home-btn {
+	background-color: var(--light-yellow);
+    color: black;
+    padding: 0.8rem 2rem;
+    border-radius: 25px; 
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-size: 1.1rem;
+	text-decoration: none;
+}
+
+.home-btn:hover {
+	transform: translateY(2px);
+	background-color: transparent;
+	border: 2px solid var(--light-yellow);
+}
+
 /* services section */
 .services {
 	background-color: white;
