@@ -28,8 +28,8 @@
 	align-items: stretch;
 	margin-right: 2.5rem;
 	overflow: hidden;
-	padding: 1rem;
-	gap: 2rem;
+	padding: 0.5rem 2rem;
+	gap: 1rem;
 }
 
 .filter-type{
@@ -61,16 +61,47 @@ input[type="date"] {
 .appointments-list {
 	grid-area: list;
 	margin-left: 2.5rem;
+	max-height: 31rem;
+	overflow: scroll;
+	position: relative;
 }
 
 table {
 	width: 100%;
+	border-spacing: 0;
 	background-color: var(--navy);
 }
 
-thead {
-	background-color: var(--light-blue);
+thead th{
+	background: var(--light-blue);
+	position: sticky;
+	top: 0;
+	border: 2px solid var(--navy);
+	border-width: 3px 1px 3px 1px;
 }
+
+tbody td{
+	background: var(--light-blue);
+	border: 1px solid var(--navy);
+	border-top-width: 0;
+}
+
+th:first-child,
+td:first-child{
+	border-left-width: 3px;
+}
+
+th:last-child,
+td:last-child{
+	border-right-width: 3px;
+}
+
+tr:last-child td {
+	border-bottom-width: 3px;
+}
+  
+
+
 
 tbody{
 	background-color: var(--light-blue);
@@ -88,7 +119,7 @@ tbody tr:hover {
 th div{
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
+	justify-content: space-around;
 	padding: 0 1rem;
 }
 
