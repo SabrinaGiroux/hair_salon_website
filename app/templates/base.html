@@ -17,9 +17,8 @@
 			<nav class="nav">
 				<span class="nav-section">
 					<span><a href="{{ url_for('main.home') }}">Home</a></span>
+					<span><a href="{{ url_for('appointment.appointments') }}">List Appointments</a></span>
 					<span><a href="{{ url_for('main.about') }}">About</a></span>
-					<span><a href="#">Services</a></span>
-					<span><a href="{{ url_for('appointment.appointments') }}">Appointments</a></span>
 				</span>
 				<span class="nav-section">
 					{% if session.get('user') %} <!-- TO DO: change to current_user.is_authenticated-->
