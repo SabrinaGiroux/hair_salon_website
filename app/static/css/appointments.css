@@ -82,7 +82,27 @@ tr {
 }
 
 tbody tr:hover {
-	background-color: #CFE7EF;
+	background-color: var(--medium-blue);
+}
+
+th div{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 1rem;
+}
+
+.sort-arrows{
+	display: flex;
+	flex-direction: column;
+}
+
+.sort-arrows img{
+	width: 1.5rem;
+}
+
+.sort-arrows img:hover{
+	cursor: pointer;
 }
 
 /* Appointment status labels */
