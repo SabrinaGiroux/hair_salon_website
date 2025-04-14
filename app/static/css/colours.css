@@ -6,4 +6,12 @@
 	--light-yellow: #F9DB76;
 	--dark-yellow: #E8C241;
 	--darkest-yellow: #CDA419;
+
+	/* appointment labels */
+	--label-background-green: #E8F5E9;
+	--label-text-green: #2E7D32;
+	--label-background-blue: #E3F2FD;
+	--label-text-blue: #1976D2;
+	--label-background-red: #FFEBEE;
+	--label-text-red: #C62828;
 }
