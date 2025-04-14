@@ -7,21 +7,22 @@
 
 <!-- page content -->
 {% block content %}
-	<section class="auth-signup">
-		<h1>Sign into your account</h1>
-		<section class="forms-container">
-			<label for="username">Username</label>
-			<input type="text" id="username" name="username" placeholder="Enter your username" required>
-			<label for="password">Password</label>
-			<input type="password" name="password" id="password" placeholder="Enter your password" required>
-
-			<button type="submit">Sign in</button>
+	<section class="auth-section">
+		<section class="auth-container">
+			<h2>Sign into your account</h2>
+			<section class="forms-container">
+				<label for="username">Username</label>
+				<input type="text" id="username" name="username" placeholder="Enter your username" required>
+				<label for="password">Password</label>
+				<input type="password" name="password" id="password" placeholder="Enter your password" required>
+	
+				<button type="submit">Sign in</button>
+			</section>
+	
+			<div>
+				Don't have an account? <a href="{{ url_for('authentication.sign_up') }}">Sign up</a>
+			</div>
 		</section>
-
-		<div>
-			Don't have an account? <a href="{{ url_for('authentication.sign_up') }}">Sign up</a>
-		</div>
-
 	</section>
 
 {% endblock %}
