@@ -63,6 +63,28 @@ input[type="date"] {
 	margin-left: 2.5rem;
 }
 
+table {
+	width: 100%;
+	background-color: var(--navy);
+}
+
+thead {
+	background-color: var(--light-blue);
+}
+
+tbody{
+	background-color: var(--light-blue);
+}
+
+tr {
+	height: 3rem;
+	text-align: center;
+}
+
+tbody tr:hover {
+	background-color: #CFE7EF;
+}
+
 /* Appointment status labels */
 .status-label{
 	padding: 4px 8px;
@@ -74,14 +96,17 @@ input[type="date"] {
 .status-label__open{
 	background-color: var(--label-background-green);
 	color: var(--label-text-green);
+	border: 1px solid var(--label-text-green);
 }
 
 .status-label__cancelled{
 	background-color: var(--label-background-red);
 	color: var(--label-text-red);
+	border: 1px solid var(--label-text-red);
 }
 
 .status-label__closed{
 	background-color: var(--label-background-blue);
 	color: var(--label-text-blue);
+	border: 1px solid var(--label-text-blue);
 }
