@@ -81,9 +81,12 @@ thead th{
 }
 
 tbody td{
-	background: var(--light-blue);
 	border: 1px solid var(--navy);
 	border-top-width: 0;
+}
+
+tbody tr:hover{
+	background-color: var(--medium-blue);
 }
 
 th:first-child,
@@ -100,9 +103,6 @@ tr:last-child td {
 	border-bottom-width: 3px;
 }
   
-
-
-
 tbody{
 	background-color: var(--light-blue);
 }
@@ -110,10 +110,6 @@ tbody{
 tr {
 	height: 3rem;
 	text-align: center;
-}
-
-tbody tr:hover {
-	background-color: var(--medium-blue);
 }
 
 th div{
