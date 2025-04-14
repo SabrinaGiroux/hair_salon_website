@@ -62,3 +62,26 @@ input[type="date"] {
 	grid-area: list;
 	margin-left: 2.5rem;
 }
+
+/* Appointment status labels */
+.status-label{
+	padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 500;
+}
+
+.status-label__open{
+	background-color: var(--label-background-green);
+	color: var(--label-text-green);
+}
+
+.status-label__cancelled{
+	background-color: var(--label-background-red);
+	color: var(--label-text-red);
+}
+
+.status-label__closed{
+	background-color: var(--label-background-blue);
+	color: var(--label-text-blue);
+}
