@@ -1,76 +1,139 @@
 {% extends 'base.html' %}
 
-{% block title %}   
-
+<!-- page title -->
+{% block title %}
+	New Appointment
 {% endblock %}
 
+<!-- page content -->
 {% block content %}
-    <section id="user-appointments">
-      
-        <table id="list-appointments"> <!-- CSS: add overflow-y: scroll to add vertical scrollbar-->
-            <tr>
-                <th> Date </th>
-                <th> Time </th>
-                <th> Hairdresser </th>
-                <th> Status </th>
-            </tr>
-       <!-- List appointments here -->
+    <section class="new-appointment-container">
+        <section class="all-user-appointments">
+            <h2> My Appointments ( 2 ) </h2>
+            <section class="appointments-list">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                <div>
+                                    <span>Date</span>
+                                    <span class="sort-arrows">
+                                        <img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+                                        <img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+                                    </span>
+                                </div>
+                            </th>
+                            <th>
+                                <div>
+                                    <span>Time</span>
+                                    <span class="sort-arrows">
+                                        <img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+                                        <img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+                                    </span>
+                                </div>
+                            </th>
+                            <th>
+                                <div>
+                                    <span>Hairdresser</span>
+                                    <span class="sort-arrows">
+                                        <img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+                                        <img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+                                    </span>
+                                </div>
+                            </th>
+                            <th>
+                                <div>
+                                    <span>Service</span>
+                                    <span class="sort-arrows">
+                                        <img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+                                        <img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+                                    </span>
+                                </div>
+                            </th>
+                            <th>
+                                <div>
+                                    <span>Status</span>
+                                    <span class="sort-arrows">
+                                        <img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+                                        <img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+                                    </span>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2025-04-15</td>
+                            <td>10:00 AM</td>
+                            <td>Sarah</td>
+                            <td>Haircut & Styling</td>
+                            <td><span class="status-label status-label__open">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td>2025-04-15</td>
+                            <td>10:00 AM</td>
+                            <td>Sarah</td>
+                            <td>Haircut & Styling</td>
+                            <td><span class="status-label status-label__open">Open</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </section>
             
-        </table>
-    </section>
-    <section id="new-appointment" class="auth-container">
-        <h2> Book an appointment </h2>
-        <section class="forms-container">
-            <form method="POST" class="new-appointment-forms">
-                <section class="booking-details">
-                    <div class="input-label">
-                        <label for="venue">Venue</label>
-                        <select class="select" id="venue"> 
-                            <option> Montreal </option>
-                            <option> Laval </option>
-                            <option> Brossard </option>
-                        </select>
-                    </div>
-                    <div class="input-label">
-                        <label for="date">Date</label>
-                        <input type="date" id="date" name="date" required>
-                    </div>
-                    <div class="input-label">
-                        <label for="time">Time</label>
-                        <select class="select" id="time"> <!-- List of available time slots-->
-                            <option> 8:30 </option>
-                            <option> 9:00 </option>
-                            <option> 10:00 </option>
-                            <option> 1:30 </option>
-                            <option> 3:30 </option>
-                        </select>
-                    </div>
-                    <div class="input-label">
-                        <label for="hairdresser">Hairdresser</label>
-                        <select class="select" id="hairdresser"> 
-                            <option> Mike </option>
-                            <option> Sarah </option>
-                            <option> Emma </option>
-                        </select>
-                    </div>
-                    <div class="input-label">
-                        <label for="service"> Service </label>
-                        <select class="select" id="service">
-                            <option> Haircut and Styling </option>
-                            <option> Pedicure </option>
-                            <option> Manicure </option>
-                            <option> Color and Styling </option>
-                            <option> Hair Treatment </option>
-                        </select>
-                    </div>
-                    <div class="input-label input-label__price">
-                        <label for="price">Price</label>
-                        <input type="text" id="price" name="price" value="23.00" readonly>$
-                    </div>
-                </section>
-                <button type="submit">Book appointment</button>
-            </form>
+        <section id="new-appointment" class="auth-container">
+            <h2> Book an appointment </h2>
+            <section class="forms-container">
+                <form method="POST" class="new-appointment-forms">
+                    <section class="booking-details">
+                        <div class="input-label">
+                            <label for="venue">Venue</label>
+                            <select class="select" id="venue"> 
+                                <option> Montreal </option>
+                                <option> Laval </option>
+                                <option> Brossard </option>
+                            </select>
+                        </div>
+                        <div class="input-label">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="input-label">
+                            <label for="time">Time</label>
+                            <select class="select" id="time"> <!-- List of available time slots-->
+                                <option> 8:30 </option>
+                                <option> 9:00 </option>
+                                <option> 10:00 </option>
+                                <option> 1:30 </option>
+                                <option> 3:30 </option>
+                            </select>
+                        </div>
+                        <div class="input-label">
+                            <label for="hairdresser">Hairdresser</label>
+                            <select class="select" id="hairdresser"> 
+                                <option> Mike </option>
+                                <option> Sarah </option>
+                                <option> Emma </option>
+                            </select>
+                        </div>
+                        <div class="input-label">
+                            <label for="service"> Service </label>
+                            <select class="select" id="service">
+                                <option> Haircut and Styling </option>
+                                <option> Pedicure </option>
+                                <option> Manicure </option>
+                                <option> Color and Styling </option>
+                                <option> Hair Treatment </option>
+                            </select>
+                        </div>
+                        <div class="input-label input-label__price">
+                            <label for="price">Price</label>
+                            <input type="text" id="price" name="price" value="23.00" readonly>$
+                        </div>
+                    </section>
+                    <button type="submit">Book appointment</button>
+                </form>
+            </section>
         </section>
     </section>
-
 {% endblock %}
