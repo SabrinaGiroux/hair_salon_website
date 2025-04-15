@@ -1,13 +1,13 @@
-{ extends base.html }
+{% extends 'base.html' %}
 
 {% block title %}
-    {{ current_user.name }}'s Profile 
+    Profile
 {% endblock %}
 
 {% block content %}
     <section id="profile-sidebar"> 
         <h1> Your Profile </h1> 
-        <img src="{{url_for('static', filename='images/user-images'+current_user.user_image) }}" alt="user's profile picture">  
+        <img src="#" alt="user's profile picture">  
         <p> Use the form to upload an image or update your credentials </p>
     </section> 
     <section id="profile-info"> 

@@ -1,4 +1,4 @@
-{% extends base.html %}
+{% extends 'base.html' %}
 
 {% block title %}   
 
@@ -6,7 +6,7 @@
 
 {% block content %}
     <section id="user-appointments">
-        <h1> My appointments - {{ len(appointments) }} </h1>
+      
         <table id="list-appointments"> <!-- CSS: add overflow-y: scroll to add vertical scrollbar-->
             <tr>
                 <th> Date </th>
@@ -14,15 +14,8 @@
                 <th> Hairdresser </th>
                 <th> Status </th>
             </tr>
-        {{ for appointment in appointments }} 
-            <tr> 
-                <td> appointment.date </td>
-                <td> appointment.time </td>
-                <td> appointment.hairdresser </td>
-                <td> appointment.client </td>
-                <td> appointment.status </td>
-            </tr>
-        {{ end }}
+       <!-- List appointments here -->
+            
         </table>
     </section>
     <section id="new-appointment">
