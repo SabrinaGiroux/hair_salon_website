@@ -12,3 +12,8 @@ def sign_in():
 def sign_up():
     ''' renders the home page '''
     return render_template('sign_up.html')
+
+@authentication.route('/profile')
+def profile():
+    ''' renders the home page '''
+    return render_template('profile.html')
