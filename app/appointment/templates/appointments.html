@@ -7,112 +7,158 @@
 
 <!-- page content -->
 {% block content %}
-	<h1>All appointments</h1>
-	<section class="appointments-filters">
-		<section class="filters__status">
-			<h3>Status</h3>
-			<label for="filter-status__all">All</label>
-			<input type="checkbox" name="filter-status" value="all" id="filter-status__all">
-			<label for="filter-status__open">Open</label>
-			<input type="checkbox" name="filter-status" value="open" id="filter-status__open">
-			<label for="filter-status__closed">Closed</label>
-			<input type="checkbox" name="filter-status" value="closed" id="filter-status__closed">
-			<label for="filter-status__cancelled">Cancelled</label>
-			<input type="checkbox" name="filter-status" value="cancelled" id="filter-status__cancelled">
+	<section class="appointments">
+		<h1>All appointments</h1>
+		<section class="appointments-filters">
+			<section class="filter-type">
+				<h3>Status</h3>
+				<span class="filter-option">
+					<label for="filter-status__all">All</label>
+					<input type="checkbox" name="filter-status" value="all" id="filter-status__all" checked>
+				</span>
+				<span class="filter-option">
+					<label for="filter-status__open">Open</label>
+					<input type="checkbox" name="filter-status" value="open" id="filter-status__open">
+				</span>
+				<span class="filter-option">
+					<label for="filter-status__closed">Closed</label>
+					<input type="checkbox" name="filter-status" value="closed" id="filter-status__closed">
+				</span>
+				<span class="filter-option">
+					<label for="filter-status__cancelled">Cancelled</label>
+					<input type="checkbox" name="filter-status" value="cancelled" id="filter-status__cancelled">
+				</span>
+			</section>
+			<section class="filter-type">
+				<h3>Hairdresser</h3>
+				<span class="filter-option">
+					<label for="filter-hairdresser__all">All</label>
+					<input type="checkbox" name="filter-hairdresser" value="all" id="filter-hairdresser__all" checked>
+				</span>
+				<span class="filter-option">
+					<label for="filter-hairdresser__sarah">Sarah</label>
+					<input type="checkbox" name="filter-hairdresser" value="sarah" id="filter-hairdresser__sarah">
+				</span>
+				<span class="filter-option">
+					<label for="filter-hairdresser__mike">Mike</label>
+					<input type="checkbox" name="filter-hairdresser" value="mike" id="filter-hairdresser__mike">
+				</span>
+				<span class="filter-option">
+					<label for="filter-hairdresser__emma">Emma</label>
+					<input type="checkbox" name="filter-hairdresser" value="emma" id="filter-hairdresser__emma">
+				</span>
+			</section>
+			<section class="filter-type">
+				<h3>Date Range</h3>
+				<span class="filter-option">
+					<label for="filter-date__all">All</label>
+					<input type="checkbox" name="filter-date" value="all" id="filter-date__all" checked>
+				</span>
+				<span class="filter-date">
+					<label for="filter-date-start">Start date</label>
+					<input type="date" class="filter-date" name="start-date" id="filter-date-start">
+				</span>
+				<span class="filter-date">
+					<label for="filter-date-end">End date</label>
+					<input type="date" class="filter-date" name="end-date" id="filter-date-end">
+				</span>
+			</section>
 		</section>
-		<section class="filters__hairdresser">
-			<h3>Hairdresser</h3>
-			<label for="filter-hairdresser__all">All</label>
-			<input type="checkbox" name="filter-hairdresser" value="all" id="filter-hairdresser__all">
-			<label for="filter-hairdresser__sarah">Sarah</label>
-			<input type="checkbox" name="filter-hairdresser" value="sarah" id="filter-hairdresser__sarah">
-			<label for="filter-hairdresser__mike">Mike</label>
-			<input type="checkbox" name="filter-hairdresser" value="mike" id="filter-hairdresser__mike">
-			<label for="filter-hairdresser__emma">Emma</label>
-			<input type="checkbox" name="filter-hairdresser" value="emma" id="filter-hairdresser__emma">
-		</section>
-		<section class="filters__date-range">
-			<h3>Date Range</h3>
-			<label for="filter-date__all">All</label>
-			<input type="checkbox" name="filter-date" value="all" id="filter-date__all">
-			<label for="filter-date-start">Start date</label>
-            <input type="date" class="filter-date" name="start-date" id="filter-date-start">
-			<label for="filter-date-end">End date</label>
-            <input type="date" class="filter-date" name="end-date" id="filter-date-end">
+		<section class="appointments-list">
+			<table>
+				<thead>
+					<tr>
+						<th>
+							<div>
+								<span>Date</span>
+								<span class="sort-arrows">
+									<img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+									<img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+								</span>
+							</div>
+						</th>
+						<th>
+							<div>
+								<span>Time</span>
+								<span class="sort-arrows">
+									<img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+									<img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+								</span>
+							</div>
+						</th>
+						<th>
+							<div>
+								<span>Client</span>
+								<span class="sort-arrows">
+									<img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+									<img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+								</span>
+							</div>
+						</th>
+						<th>
+							<div>
+								<span>Hairdresser</span>
+								<span class="sort-arrows">
+									<img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+									<img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+								</span>
+							</div>
+						</th>
+						<th>
+							<div>
+								<span>Service</span>
+								<span class="sort-arrows">
+									<img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+									<img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+								</span>
+							</div>
+						</th>
+						<th>
+							<div>
+								<span>Status</span>
+								<span class="sort-arrows">
+									<img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+									<img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+								</span>
+							</div>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>2025-04-15</td>
+						<td>10:00 AM</td>
+						<td>John Doe</td>
+						<td>Sarah</td>
+						<td>Haircut & Styling</td>
+						<td><span class="status-label status-label__open">Open</span></td>
+					</tr>
+					<tr>
+						<td>2025-04-23</td>
+						<td>11:30 AM</td>
+						<td>Jane Smith</td>
+						<td>Mike</td>
+						<td>Color & Highlights</td>
+						<td><span class="status-label status-label__closed">Closed</span></td>
+					</tr>
+					<tr>
+						<td>2025-05-01</td>
+						<td>01:30 PM</td>
+						<td>Julie Johnson</td>
+						<td>Emma</td>
+						<td>Manicure</td>
+						<td><span class="status-label status-label__open">Open</span></td>
+					</tr>
+					<tr>
+						<td>2025-05-01</td>
+						<td>02:30 PM</td>
+						<td>Marie Walsh</td>
+						<td>Emma</td>
+						<td>Pedicure</td>
+						<td><span class="status-label status-label__cancelled">Cancelled</span></td>
+					</tr>
+				</tbody>
+			</table>
 		</section>
 	</section>
-	<section class="appointments-list">
-		<table>
-			<thead>
-				<tr>
-					<th>
-						<span>Date</span>
-						<img src="../static/images/filter-asc.svg" alt="arrow pointing up">
-						<img src="../static/images/filter-desc.svg" alt="arrow pointing down">
-					</th>
-					<th>
-						<span>Time</span>
-						<img src="../static/images/filter-asc.svg" alt="arrow pointing up">
-						<img src="../static/images/filter-desc.svg" alt="arrow pointing down">
-					</th>
-					<th>
-						<span>Client</span>
-						<img src="../static/images/filter-asc.svg" alt="arrow pointing up">
-						<img src="../static/images/filter-desc.svg" alt="arrow pointing down">
-					</th>
-					<th>
-						<span>Hairdresser</span>
-						<img src="../static/images/filter-asc.svg" alt="arrow pointing up">
-						<img src="../static/images/filter-desc.svg" alt="arrow pointing down">
-					</th>
-					<th>
-						<span>Service</span>
-						<img src="../static/images/filter-asc.svg" alt="arrow pointing up">
-						<img src="../static/images/filter-desc.svg" alt="arrow pointing down">
-					</th>
-					<th>
-						<span>Status</span>
-						<img src="../static/images/filter-asc.svg" alt="arrow pointing up">
-						<img src="../static/images/filter-desc.svg" alt="arrow pointing down">
-					</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr>
-					<td>2025-04-15</td>
-					<td>10:00 AM</td>
-					<td>John Doe</td>
-					<td>Sarah</td>
-					<td>Haircut & Styling</td>
-					<td><span class="status-open">Open</span></td>
-				</tr>
-				<tr>
-					<td>2025-04-23</td>
-					<td>11:30 AM</td>
-					<td>Jane Smith</td>
-					<td>Mike</td>
-					<td>Color & Highlights</td>
-					<td><span class="status-closed">Closed</span></td>
-				</tr>
-				<tr>
-					<td>2025-05-01</td>
-					<td>01:30 PM</td>
-					<td>Julie Johnson</td>
-					<td>Emma</td>
-					<td>Manicure</td>
-					<td><span class="status-open">Open</span></td>
-				</tr>
-				<tr>
-					<td>2025-05-01</td>
-					<td>02:30 PM</td>
-					<td>Marie Walsh</td>
-					<td>Emma</td>
-					<td>Pedicure</td>
-					<td><span class="status-cancelled">Cancelled</span></td>
-				</tr>
-			</tbody>
-		</table>
-	</section>
-
-
 {% endblock %}
