@@ -86,7 +86,7 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def get_reports(self, cond): 
+    def get_reports(self, cond="true"): 
         '''Returns a list of reports'''
         qry = f'SELECT * from reports WHERE {cond}'
         with self.get_cursor() as curr:
@@ -142,7 +142,7 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def get_users(self, cond): 
+    def get_users(self, cond="true"): 
         '''Returns a list of users'''
         qry = f'SELECT * from users WHERE {cond}'
         with self.get_cursor() as curr:
@@ -198,7 +198,7 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def get_appointments(self, cond): 
+    def get_appointments(self, cond="true"): 
         '''Returns a list of appointments'''
         qry = f'SELECT * from appointments WHERE {cond}'
         with self.get_cursor() as curr:
@@ -245,8 +245,8 @@ class Database:
     # --------------
 
     def get_service(self, cond):
-        '''Returns an appointment'''
-        qry = f'SELECT * from appointments WHERE {cond}'
+        '''Returns an service'''
+        qry = f'SELECT * from services WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -254,9 +254,9 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def get_appointments(self, cond): 
-        '''Returns a list of appointments'''
-        qry = f'SELECT * from appointments WHERE {cond}'
+    def get_services(self, cond="true"): 
+        '''Returns a list of services'''
+        qry = f'SELECT * from services WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
