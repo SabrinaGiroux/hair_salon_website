@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-
+{% from "_formhelpers.html" import render_field %}
 
 {% block title %}
     
@@ -7,12 +7,13 @@
 
 {% block content %}
     <section id="report"> 
-        <form method="POST">
+        <form method="post">
+            {{form.hidden_tag()}}
             <h1> Submit your feedback </h1>
             <p> How was your appointment with Emma on 2025-04-12? </p>
-            <label for="comments"> </label>
-            <textarea rows=7 cols=35 maxlength="255"> </textarea>
-            <input type="submit">
+            {{ render_field(form.feedback) }}
+            {{ render_field(form.rating) }}
+            {{ render_field(form.submit) }}
         </form>
     </section>
 {% endblock %}
