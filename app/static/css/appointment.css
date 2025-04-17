@@ -1,0 +1,53 @@
+#appointment{
+	max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px var(--shadow-color);
+}
+
+#appointment .status-label{
+	height: 2rem;
+	width: 4rem;
+	display: grid;
+	place-content: center;
+	border-radius: 25px;
+}
+
+#appointment h1{
+	margin: 2rem auto;
+}
+
+.appointment-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 2rem;
+	padding-bottom: 1rem;
+	border-bottom: 2px solid var(--light-gray);
+}
+
+.appointment-details {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	place-content: center;
+	gap: 1rem;
+}
+
+.info-group {
+	margin-bottom: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.info-group p {
+	line-height: 1.5;
+}
+
+.appointment-buttons {
+	display: flex;
+	justify-content: center;
+	gap: 3rem;
+}
