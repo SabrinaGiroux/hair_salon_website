@@ -29,3 +29,45 @@ class Appointment:
         self.update_initiator_id = kwargs.get("update_initiator_id")
         self.cancel_initiator_id = kwargs.get("cancel_initiator_id")
 
+# ------------------- User class -----------------
+class User:
+    ''' Class representing a user'''
+    ''' By default, all users are members'''
+    
+    def __init__(self, **kwargs):
+        self.user_id = kwargs.get("user_id")
+        self.is_active = kwargs.get("is_active")
+        self.user_type = kwargs.get("user_type", 'member')
+        self.access_level = kwargs.get("access_level", 1)
+        self.username = kwargs.get("username")
+        self.email = kwargs.get("email")
+        self.name = kwargs.get("name")
+        self.profile_image = kwargs.get("profile_image")
+        self.password = kwargs.get("password")
+        self.phone_number = kwargs.get("phone_number")
+        self.address = kwargs.get("address")
+        self.age = kwargs.get("age")
+        self.pay_rate = kwargs.get("pay_rate", None)
+        self.speciality = kwargs.get("speciality", None)
+
+class AdminUser (User):
+    ''' Class representing an admin user'''
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.user_type = 'admin_user'
+        self.access_level = 2
+        
+class AdminAppoint (User):
+    ''' Class representing an admin appoint'''
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.user_type = 'admin_appoint'
+        self.access_level = 3
+
+class AdminSuper (User):
+    ''' Class representing an admin super'''
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.user_type = 'admin_super'
+        self.access_level = 3
+
