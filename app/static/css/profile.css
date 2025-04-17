@@ -58,7 +58,7 @@
 .user-profile .input-label select:focus,
 .user-profile .input-label textarea:focus {
 	outline: none;
-	border-color: var(--sun-yellow);
+	border-color: var(--light-yellow);
 }
 
 .user-profile .input-label textarea {
