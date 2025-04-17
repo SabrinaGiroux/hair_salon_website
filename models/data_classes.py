@@ -71,3 +71,14 @@ class AdminSuper (User):
         self.user_type = 'admin_super'
         self.access_level = 3
 
+
+# ------------------- Service class -----------------
+class Service:
+    ''' Class representing a service'''
+    def __init__(self, **kwargs):
+        self.service_id = kwargs.get("service_id")
+        self.appointment_id = kwargs.get("appointment_id")
+        self.service_name = kwargs.get("service_name")
+        self.service_duration = kwargs.get("service_duration")
+        self.service_price = kwargs.get("service_price")
+        self.service_materials = kwargs.get("service_materials")
