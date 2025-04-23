@@ -1,0 +1,274 @@
+import os
+import psycopg2
+from config import Config
+
+
+class Database:
+    def __init__(self, autocommit=True):
+        self.__connection = self.__connect()
+        self.__connection.autocommit = autocommit
+
+    # -----------------------------------
+    def __connect(self):
+        return psycopg2.connect(
+            dbname=Config.DB_NAME,
+            user=Config.DB_USER,
+            password=Config.DB_PASSWORD,
+            host=Config.DB_HOST,
+            port=Config.DB_PORT
+        )
+    def __reconnect(self):
+        try:
+            self.close()
+        except psycopg2.Error as f:
+            pass
+        self.__connection = self.__connect()
+     # ----------------------------------
+    def  db_conn (self): 
+        return self.__connection
+     # ----------------------------------
+    def close(self):
+        '''Closes the connection'''
+        if self.__connection is not None:
+            self.__connection.close()
+            self.__connection = None
+     # ----------------------------------
+    def get_cursor(self):
+            for i in range(3):
+                try:
+                    return self.__connection.cursor()
+                except Exception as e:
+                    # Might need to reconnect
+                    self.__reconnect()
+     # -----------------------------------
+    def __run_file(self, file_path):
+        statement_parts = []
+        with self.__connection.cursor() as cursor:
+            # pdb.set_trace()
+            with open(file_path, 'r') as f:
+                for line in f:
+                    if line[:2]=='--': continue
+                    statement_parts.append(line)
+                    if line.strip('\n').strip('\n\r').strip().endswith(';'):
+                        statement = "".join( statement_parts).strip().rstrip(';')
+                        if statement:
+                            try:
+                                cursor.execute(statement)
+                            except Exception as e:
+                                print(e)
+                        statement_parts = []
+     # ----------------------------------
+    def run_sql_script(self, sql_filename):
+        if os.path.exists(sql_filename):
+            self.__connect()
+            self.__run_file(sql_filename)
+            self.close()
+        else:
+            print('Invalid Path', sql_filename)
+
+    # ===========================================================================
+    # ----------------DML  (CRUD) queries (retrieve, insert, update, delete -----
+    # ===========================================================================
+ 
+
+
+    # ---------------
+    # --- Reports ---
+    # ---------------
+    
+    def get_report(self, cond):
+        '''Returns a report'''
+        qry = f'SELECT * from reports WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchone()
+            except Exception as e:
+                print(e)
+
+    def get_reports(self, cond="true"): 
+        '''Returns a list of reports'''
+        qry = f'SELECT * from reports WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
+            except Exception as e:
+                print(e)
+
+    def add_report(self, fields, values):
+        '''Add a report to the database'''
+
+        qry = f'INSERT INTO reports ({fields}) VALUES ({values})'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+
+    def delete_report(self, cond):
+        '''Delete a report from the database'''
+
+        qry = f'DELETE FROM reports WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+
+    def update_report(self, fields_values, cond):
+        '''Update a report'''
+        qry = f'ALTER TABLE reports SET {fields_values} WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+
+    # -----------
+    # -- Users --
+    # ----------- 
+
+    def get_user(self, cond):
+        '''Returns a user'''
+        qry = f'SELECT * from users WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchone()
+            except Exception as e:
+                print(e)
+
+    def get_users(self, cond="true"): 
+        '''Returns a list of users'''
+        qry = f'SELECT * from users WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
+            except Exception as e:
+                print(e)
+
+    def add_user(self, fields, values):
+        '''Add a user to the database'''
+
+        qry = f'INSERT INTO users ({fields}) VALUES ({values})'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+
+    def delete_user(self, cond):
+        '''Delete a user from the database'''
+
+        qry = f'DELETE FROM users WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+
+    def update_user(self, fields_values, cond):
+        '''Update a user'''
+        qry = f'ALTER TABLE users SET {fields_values} WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+
+    # ------------------
+    # -- Appointments --
+    # ------------------
+
+    def get_appointment(self, cond):
+        '''Returns an appointment'''
+        qry = f'SELECT * from appointments WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchone()
+            except Exception as e:
+                print(e)
+
+    def get_appointments(self, cond="true"): 
+        '''Returns a list of appointments'''
+        qry = f'SELECT * from appointments WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
+            except Exception as e:
+                print(e)
+
+    def add_appointment(self, fields, values):
+        '''Add an appointment to the database'''
+
+        qry = f'INSERT INTO appointments ({fields}) VALUES ({values})'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+
+    def delete_appointment(self, cond):
+        '''Delete an appointment from the database'''
+
+        qry = f'DELETE FROM appointments WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+
+    def update_appointment(self, fields_values, cond):
+        '''Update an appointment'''
+        qry = f'ALTER TABLE appointments SET {fields_values} WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+
+    # --------------
+    # -- Services --
+    # --------------
+
+    def get_service(self, cond):
+        '''Returns an service'''
+        qry = f'SELECT * from services WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchone()
+            except Exception as e:
+                print(e)
+
+    def get_services(self, cond="true"): 
+        '''Returns a list of services'''
+        qry = f'SELECT * from services WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
+            except Exception as e:
+                print(e)
+
+# ===========================================================================
+# Run 'python -m models.database' to update our database structure
+
+db = Database()
+
+if __name__ == '__main__':
+    # pdb.set_trace()
+    db.run_sql_script('models/database.sql')

@@ -35,8 +35,6 @@ CREATE TABLE appointments (
     nber_services INT,
     update_initiator_id INT UNIQUE NOT NULL,
     cancel_initiator_id INT UNIQUE NOT NULL,
-    client_report_id INT UNIQUE,
-    staff_report_id INT UNIQUE,
     CONSTRAINT client_id_fk FOREIGN KEY (client_id)
         REFERENCES users(user_id),
     CONSTRAINT staff_id_fk FOREIGN KEY (staff_id)
@@ -48,10 +46,6 @@ CREATE TABLE appointments (
     CONSTRAINT update_initiator_id_fk FOREIGN KEY (update_initiator_id)
         REFERENCES users(user_id),
     CONSTRAINT cancel_initiator_id_fk FOREIGN KEY (cancel_initiator_id)
-        REFERENCES users(user_id),
-    CONSTRAINT client_report_fk FOREIGN KEY (client_report_id)
-        REFERENCES users(user_id),
-    CONSTRAINT staff_report_fk FOREIGN KEY (staff_report_id)
         REFERENCES users(user_id)
 );
 
