@@ -6,24 +6,38 @@
 {% endblock %}
 
 {% block content %}
-    <section id="report"> 
-        <section class="feedback" id="client">
-            <h1> Client Feedback</h1>
-            <form method="POST">
-                <label for="feedback">Feedback</label> 
-                <textarea rows=7 cols=35 maxlength="255"> </textarea>
-                <label for="rating"> Rating (out of 5) </label>
-                <input type="number" max="5" min="1"> 
-            </form>
-        </section>
-        <section class="feedback" id="hairdresser">
-            <h1> Professional Feedback</h1>
-            <form method="POST">
-                <label for="feedback">Feedback</label> 
-                <textarea rows=7 cols=35 maxlength="255"> </textarea>
-                <label for="rating"> Rating (out of 5) </label>
-                <input type="number" max="5"> 
-            </form>
-        </section> 
-    </section>
+    <table id="report"> 
+        <thead>
+            <tr> 
+                <th> Type </th> 
+                <th> Feedback </th> 
+                <th> Rating </th> 
+            </tr>
+        </thead> 
+        <tbody>
+            <tr class="feedback" id="client">
+                <td> 
+                    {% if client != None %}
+                    <a href="{{url_for("report.new_report", appointment_id=client.appointment_id)}}"> 
+                    {% endif %}
+                        Client Feedback 
+                    </a>
+                </td>
+                <td> {{ client.feedback or " "}} </td>
+                <td> {{ client.rating or " "}} </td>
+            </tr>
+            <tr class="feedback" id="hairdresser">
+                <td> 
+                    {% if staff != None %}
+                    <a href="{{url_for("report.new_report", appointment_id=staff.appointment_id)}}"> 
+                    {% endif %}
+                        Professional Feedback 
+                    </a>
+                </td>
+                <td> {{ staff.feedback or " "}} </td>
+                <td> {{ staff.rating or " "}} </td>
+            </tr> 
+        </tbody>
+       
+    </table>
 {% endblock %}

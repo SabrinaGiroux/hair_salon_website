@@ -10,7 +10,8 @@
         <form method="post">
             {{form.hidden_tag()}}
             <h1> Submit your feedback </h1>
-            <p> How was your appointment with Emma on 2025-04-12? </p>
+                <p> How was your appointment with {{appointment.staff_name}} on {{appointment.date}}? </p>
+
             {{ render_field(form.feedback) }}
             {{ render_field(form.rating) }}
             {{ render_field(form.submit) }}
