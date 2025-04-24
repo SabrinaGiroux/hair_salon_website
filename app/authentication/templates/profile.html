@@ -15,33 +15,44 @@
         </section>
 
         <form class="profile-form">
+            {{ form.hidden_tag() }}
             <div class="input-label">
                 <label for="firstName">First Name</label>
-                <input type="text" id="firstName" name="firstName" value="John" required>
+                {{ form.fname() }}
             </div>
 
             <div class="input-label">
                 <label for="lastName">Last Name</label>
-                <input type="text" id="lastName" name="lastName" value="Doe" required>
+                {{ form.lname() }}
             </div>
 
             <div class="input-label">
                 <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" value="john.doe@example.com" required>
+                {{ form.email() }}
             </div>
 
             <div class="input-label">
                 <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" name="phone" value="(555) 123-4567" required>
+                {{ form.phone() }}
             </div>
 
-            <div class="input-label" style="grid-column: 1 / -1;">
+            <div class="input-label">
                 <label for="address">Address</label>
-                <textarea id="address" name="address">123 Main St, City, State 12345</textarea>
+                {{ form.address() }}
+            </div>
+
+            <div class="input-label">
+                <label for="age">Age</label>
+                {{ form.age() }}
+            </div>
+
+            <div class="input-label">
+                <label for="speciality">Speciality</label>
+                {{ form.speciality() }}
             </div>
 
             <div class="form-actions">
-                <button type="submit" class="save-button">Save Changes</button>
+                {{ form.submit }}
             </div>
         </form>
     </section>    
