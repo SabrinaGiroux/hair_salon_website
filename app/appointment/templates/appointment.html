@@ -12,37 +12,41 @@
             <span class="status-label status-label__open">Open</span>
         </section>
 
-        <section class="appointment-details">
-            <section class="info-group">
-                <h3>Client Information</h3>
-                <p><strong>Name:</strong> John Doe</p>
-                <p><strong>Phone:</strong> (555) 123-4567</p>
-                <p><strong>Email:</strong> john.doe@example.com</p>
+        <form method="post" class="forms-container">
+            {{ form.hidden_tag() }}
+            <section class="appointment-details">
+                <section class="info-group">
+                    <h3>Client Information</h3>
+                    <p><label for="client_fname">First Name:</label> {{ form.client_fname }} </p>
+                    <p><label for="client_lname">Last Name:</label> {{ form.client_lname }} </p>
+                    <p><label for="client_phone">Phone number:</label> {{ form.client_phone }}</p>
+                    <p><label for="client_email">Email:</label> {{ form.client_email }}</p>
+                </section>
+    
+                <section class="info-group">
+                    <h3>Appointment Details</h3>
+                    <p><label for="date">Date:</label> {{ form.date}}</p>
+                    <p><lable for="time">Time:</lable> {{ form.time }}</p>
+                    <p><label for="duration">Duration:</label> {{ form.duration }}</p>
+                </section>
+    
+                <section class="info-group">
+                    <h3>Service Information</h3>
+                    <p><label for="service">Service:</label> {{ form.service }}</p>
+                    <p><label for="hairdresser">Hairdresser:</label> {{ form.hairdresser }}</p>
+                </section>
+    
+                <section class="info-group">
+                    <h3>Additional Information</h3>
+                    <p><label for="created">Created:</label> {{ form.created }}</p>
+                    <p><label for="updated">Last Updated:</label> {{ form.updated }} </p>
+                </section>
             </section>
 
-            <section class="info-group">
-                <h3>Appointment Details</h3>
-                <p><strong>Date:</strong> March 15, 2024</p>
-                <p><strong>Time:</strong> 10:00 AM</p>
-                <p><strong>Duration:</strong> 1 hour</p>
+            <section class="appointment-buttons">
+                {{ form.save }}
+                {{ form.delete }}
             </section>
-
-            <section class="info-group">
-                <h3>Service Information</h3>
-                <p><strong>Service:</strong> Haircut & Styling</p>
-                <p><strong>Hairdresser:</strong> Sarah</p>
-                <p><strong>Notes:</strong> Regular trim and style</p>
-            </section>
-
-            <section class="info-group">
-                <h3>Additional Information</h3>
-                <p><strong>Created:</strong> March 1, 2024</p>
-                <p><strong>Last Updated:</strong> March 1, 2024</p>
-            </section>
-        </section>
-
-        <section class="appointment-buttons">
-            <button>Edit Appointment</button>
-        </section>
+        </form>
     </section>
 {% endblock %}

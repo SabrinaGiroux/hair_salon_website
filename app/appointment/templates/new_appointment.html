@@ -85,50 +85,31 @@
             <h2> Book an appointment </h2>
             <section class="forms-container">
                 <form method="POST" class="new-appointment-forms">
+                    {{ form.hidden_tag() }}
                     <section class="booking-details">
                         <div class="input-label">
                             <label for="venue">Venue</label>
-                            <select class="select" id="venue"> 
-                                <option> Montreal </option>
-                                <option> Laval </option>
-                                <option> Brossard </option>
-                            </select>
+                            {{ form.venue }}
                         </div>
                         <div class="input-label">
                             <label for="date">Date</label>
-                            <input type="date" id="date" name="date" required>
+                            {{ form.date }}
                         </div>
                         <div class="input-label">
                             <label for="time">Time</label>
-                            <select class="select" id="time"> <!-- List of available time slots-->
-                                <option> 8:30 </option>
-                                <option> 9:00 </option>
-                                <option> 10:00 </option>
-                                <option> 1:30 </option>
-                                <option> 3:30 </option>
-                            </select>
+                            {{ form.time }}
                         </div>
                         <div class="input-label">
                             <label for="hairdresser">Hairdresser</label>
-                            <select class="select" id="hairdresser"> 
-                                <option> Mike </option>
-                                <option> Sarah </option>
-                                <option> Emma </option>
-                            </select>
+                            {{ form.hairdressers }}
                         </div>
                         <div class="input-label">
                             <label for="service"> Service </label>
-                            <select class="select" id="service">
-                                <option> Haircut and Styling </option>
-                                <option> Pedicure </option>
-                                <option> Manicure </option>
-                                <option> Color and Styling </option>
-                                <option> Hair Treatment </option>
-                            </select>
+                            {{ form.services }}
                         </div>
                         <div class="input-label input-label__price">
                             <label for="price">Price</label>
-                            <input type="text" id="price" name="price" value="23.00" readonly>$
+                            {{ form.price }}$
                         </div>
                     </section>
                     <button type="submit">Book appointment</button>
