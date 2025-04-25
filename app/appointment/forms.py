@@ -16,9 +16,9 @@ class NewAppointment(FlaskForm):
         validators=[InputRequired()]
 	)
     
-    hairdressers = SelectField(
-        "hairdressers",
-        choices=[('', "--Select hairdresser--"),("Mike", "Mike"), ("Sarah", "Sarah"), ("Emma", "Emma")],
+    specialists = SelectField(
+        "specialists",
+        choices=[('', "--Select specialist--"),("Mike", "Mike"), ("Sarah", "Sarah"), ("Emma", "Emma")],
         validators=[InputRequired()]
     )
     
