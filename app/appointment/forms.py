@@ -5,12 +5,6 @@ from wtforms.validators import InputRequired, ReadOnly, Length
 
 class NewAppointment(FlaskForm):
     '''Form for registering a new user.'''
-    venue = SelectField(
-        "venue",
-        choices=[('', "--Select venue--"),("Montreal", "Montreal"), ("Brossard", "Brossard"), ("Laval", "Laval")],
-        validators=[InputRequired()]
-    )
-    
     date = DateField(
         "date",
         validators=[InputRequired()]
