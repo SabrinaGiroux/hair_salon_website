@@ -11,12 +11,13 @@
 		<section class="auth-container">
 			<h2>Sign into your account</h2>
 			<section class="forms-container">
+				{{ form.hidden_tag() }}
 				<label for="username">Username</label>
-				<input type="text" id="username" name="username" placeholder="Enter your username" required>
+				{{ form.username() }}
 				<label for="password">Password</label>
-				<input type="password" name="password" id="password" placeholder="Enter your password" required>
+				{{ form.password() }}
 	
-				<button type="submit">Sign in</button>
+				{{ form.submit }}
 			</section>
 	
 			<div>

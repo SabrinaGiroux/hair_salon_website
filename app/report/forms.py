@@ -1,11 +1,32 @@
+
 from flask_wtf import FlaskForm
-from wtforms import TextAreaField, RadioField, SubmitField
-from wtforms.validators import Length
+from wtforms import TextAreaField, SubmitField, IntegerField
+from wtforms.validators import InputRequired, Optional, NumberRange
 
-class ReportForm(FlaskForm):
-    feedback = TextAreaField("feedback", validators=[Length(0,255)])
-    rating = RadioField("rating", choices=[("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("5", "5")])
-    submit = SubmitField()
+class NewReport(FlaskForm):
+    '''Form for updating/modifying report.'''
+    feedback = TextAreaField(
+        'username', 
+        validators=[InputRequired()]
+    )
 
-
+    rating = IntegerField(
+        'rating',
+         validators=[InputRequired(), NumberRange(min=1, max=5)]
+    )
     
+    submit = SubmitField('Submit')
+
+class Report(FlaskForm):
+    '''Form for updating/modifying report.'''
+    feedback = TextAreaField(
+        'username', 
+        validators=[InputRequired()]
+    )
+
+    rating = IntegerField(
+        'rating',
+         validators=[InputRequired(), NumberRange(min=1, max=5)]
+    )
+    
+    submit = SubmitField('Save changes')
