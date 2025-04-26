@@ -3,7 +3,7 @@ DROP TABLE IF EXISTS reports CASCADE;
 DROP TABLE IF EXISTS appointments CASCADE ;
 DROP TABLE IF EXISTS services CASCADE ;
 
-REATE TABLE users (
+CREATE TABLE users (
     user_id serial primary key,
     is_active numeric(1) default (1),
     user_type varchar default ('client'),
@@ -64,6 +64,7 @@ CREATE TABLE reports (
     appointment_id INT,
     date DATE,
     feedback VARCHAR(500),
+    rating INT,
     writer_id INT UNIQUE NOT NULL,
     CONSTRAINT report_appointment_fk FOREIGN KEY (appointment_id)
         REFERENCES appointments(appointment_id),
