@@ -2,7 +2,7 @@
 {% from "_formhelpers.html" import render_field %}
 
 {% block title %}
-    
+    New Report
 {% endblock %}
 
 {% block content %}
@@ -13,7 +13,15 @@
                 <p> How was your appointment with {{appointment.staff_name}} on {{appointment.date}}? </p>
 
             {{ render_field(form.feedback) }}
-            {{ render_field(form.rating) }}
+            <div id="star-rating">
+                {% for choice in form.rating%}
+                    <span class="star"> 
+                        {{ render_field(choice, class="star-radio") }}
+                        <img src="{{ url_for('static', filename='images/star.svg') }}" class="star-icon">
+                    </span> 
+                {% endfor %}
+            </div>
+
             {{ render_field(form.submit) }}
         </form>
     </section>
