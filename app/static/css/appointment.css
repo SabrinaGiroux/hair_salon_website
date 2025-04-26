@@ -33,6 +33,7 @@
 	grid-template-columns: 1fr 1fr;
 	place-content: center;
 	gap: 1rem;
+	
 }
 
 .info-group {
@@ -40,10 +41,11 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
+	gap: 1rem;
 }
 
-.info-group p {
-	line-height: 1.5;
+.info-group input[type='date']{
+	width: 73%;
 }
 
 .appointment-buttons {
