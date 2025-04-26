@@ -1,0 +1,28 @@
+#report {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#star-rating {
+    display: flex;
+    gap: 0.5em;
+}
+
+.star {
+    cursor: pointer;
+}
+
+.star-radio {
+    display: none;
+}
+
+.star-icon {
+    transition: opacity 0.2s ease;
+    opacity: 20%
+}
+
+.star-icon:hover {
+    opacity: 50%;
+}
+
