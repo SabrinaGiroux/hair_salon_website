@@ -18,7 +18,7 @@
             <tbody>
                 {% for report in reports %}
                 <tr>
-                        <td><a href="{{url_for("report.user_report", appointment_id=report.appointment_id)}}">  {{ report.report_id }} </a></td> 
+                        <td><a href="{{url_for("report.report_details", report_id=report.report_id)}}">  {{ report.report_id }} </a></td> 
                         <td> {{ report.date }} </td>
                 </tr>
                 {% endfor %}

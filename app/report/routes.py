@@ -2,7 +2,7 @@ from flask import render_template, redirect, url_for, flash
 from flask_login import current_user, login_required
 from models.data_classes import Report, Appointment
 from models.database import db
-from app.report.forms import ReportForm
+from app.report.forms import NewReport
 from . import report
 import datetime
 
@@ -33,8 +33,8 @@ def user_reports(user_id):
     return render_template('reports.html', reports=reports)
 
 
-@report.route('/<int:appointment_id>/report')
-def user_report(appointment_id):
+@report.route('/<int:appointment_id>/report-summary')
+def report_summary(appointment_id):
     ''' renders the individual report page with both the hairdresser and client report'''
     reports=[]
 
@@ -62,12 +62,12 @@ def user_report(appointment_id):
             client_report = report
 
 
-    return render_template('report.html', client=client_report, staff=staff_report)
+    return render_template('report_summary.html', client=client_report, staff=staff_report)
 
 @report.route('/<int:appointment_id>/new_report', methods=["GET","POST"])
 def new_report(appointment_id):
     ''' renders the page to create a new report'''
-    report_form = ReportForm()
+    report_form = NewReport()
 
     appointment_db = db.get_appointment(f"appointment_id = {appointment_id}")
     current_appointment = Appointment(**{"appointment_id":appointment_db[0],"status":appointment_db[1], "approved":appointment_db[2],
@@ -91,3 +91,11 @@ def new_report(appointment_id):
 
     return render_template('new_report.html', form=report_form, appointment=current_appointment)
 
+@report.route("/<int:report_id>/report-details")
+def report_details(report_id):
+    ''' shows the details of a report given the report id'''
+    
+    report_db = db.get_report(f"report_id = {report_id}") 
+    report = Report(**{"report_id":report_db[0], "appointment_id":report_db[1], "date":report_db[2], "feedback":report_db[3], "rating":report_db[4], "writer_id":report_db[5]})
+
+    return render_template('report_details.html', report=report)

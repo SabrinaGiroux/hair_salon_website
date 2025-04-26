@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    
+{% endblock %}
+
+{% block content %}
+    <table id="report"> 
+        <thead>
+            <tr> 
+                <th> Appointment id </th>
+                <th> Date </th> 
+                <th> Feedback </th> 
+                <th> Rating </th> 
+            </tr>
+        </thead> 
+        <tbody>
+            <tr id="report">
+                <td> <a href="{{url_for("report.report_summary", appointment_id=report.appointment_id)}}"> {{ report.appointment_id }} </a> </td>
+                <td> {{ report.date }} </td>
+                <td> {{ report.feedback }} </td>
+                <td> {{ report.rating }} </td>
+            </tr>
+        </tbody>
+       
+    </table>
+    <span>
+        <button> Delete </button>
+        <button> Modify </button> 
+    </span>
+{% endblock %}
