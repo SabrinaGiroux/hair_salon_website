@@ -124,7 +124,7 @@ h1, h2, h3{
 
 /* buttons */
 
-button {
+button, input[type='submit'] {
     color: var(--dark-gray);
     padding: 1rem;
     border: none;
@@ -136,6 +136,6 @@ button {
 	background-color: var(--light-yellow);
 }
 
-button:hover {
+button:hover, input[type='submit']:hover {
 	background-color: var(--dark-yellow);
 }
