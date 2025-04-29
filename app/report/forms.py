@@ -18,7 +18,7 @@ class NewReport(FlaskForm):
     
     submit = SubmitField('Submit')
 
-class Report(FlaskForm):
+class ReportForm(FlaskForm):
     '''Form for updating/modifying report.'''
     feedback = TextAreaField(
         'username', 
@@ -32,3 +32,4 @@ class Report(FlaskForm):
     )
     
     submit = SubmitField('Save changes')
+    delete = SubmitField('Delete report')
