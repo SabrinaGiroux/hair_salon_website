@@ -104,8 +104,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def delete_report(self, cond):
         '''Delete a report from the database'''
@@ -115,8 +117,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def update_report(self, fields_values, cond):
         '''Update a report'''
@@ -125,8 +129,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     # -----------
     # -- Users --
@@ -160,8 +166,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def delete_user(self, cond):
         '''Delete a user from the database'''
@@ -171,8 +179,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def update_user(self, fields_values, cond):
         '''Update a user'''
@@ -181,8 +191,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     # ------------------
     # -- Appointments --
@@ -227,8 +239,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def update_appointment(self, fields_values, cond):
         '''Update an appointment'''
@@ -237,8 +251,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     # --------------
     # -- Services --
