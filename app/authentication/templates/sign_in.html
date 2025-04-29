@@ -10,7 +10,7 @@
 	<section class="auth-section">
 		<section class="auth-container">
 			<h2>Sign into your account</h2>
-			<section class="forms-container">
+			<form method="POST" class="forms-container">
 				{{ form.hidden_tag() }}
 				<label for="username">Username</label>
 				{{ form.username() }}
@@ -18,7 +18,7 @@
 				{{ form.password() }}
 	
 				{{ form.submit }}
-			</section>
+			</form>
 	
 			<div>
 				Don't have an account? <a href="{{ url_for('authentication.sign_up') }}">Sign up</a>

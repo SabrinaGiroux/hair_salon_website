@@ -141,6 +141,29 @@ class Database:
                 return curr.fetchone()
             except Exception as e:
                 print(e)
+    
+    def get_user_by_id(self, id):
+        '''Returns an User object based on the provided condition'''
+        qry = f'select * from users where id = {id}'
+        with self.__connection.cursor() as curr:
+            try:
+                curr.execute(qry)
+                return curr.fetchone()
+            except Exception as e:
+                print(f" Error getting user: {e}")
+                return
+            
+    # ---------------------
+    def get_user_by_username(self, username):
+        '''Returns an User object based on the provided condition'''
+        qry = f"select * from users where username = '{username}'"
+        with self.__connection.cursor() as curr:
+            try:
+                curr.execute(qry)
+                return curr.fetchone()
+            except Exception as e:
+                print(f" Error getting user: {e}")
+                return
 
     def get_users(self, cond="true"): 
         '''Returns a list of users'''
