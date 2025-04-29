@@ -34,7 +34,7 @@ class Appointment:
         self.cancel_initiator_id = kwargs.get("cancel_initiator_id")
 
 # ------------------- User class -----------------
-class User ():
+class User (UserMixin):
     ''' Class representing a user'''
     ''' By default, all users are members'''
     
@@ -56,6 +56,9 @@ class User ():
 
     def get_id(self):
         return self.user_id
+    
+    def is_active(self): 
+        return bool(self.is_active)
     
     def get_user_by_id(self, given_user_id):
         user_db = db.get_user_by_id(given_user_id)

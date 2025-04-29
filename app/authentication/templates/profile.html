@@ -17,13 +17,8 @@
         <form class="profile-form">
             {{ form.hidden_tag() }}
             <div class="input-label">
-                <label for="firstName">First Name</label>
-                {{ form.fname() }}
-            </div>
-
-            <div class="input-label">
-                <label for="lastName">Last Name</label>
-                {{ form.lname() }}
+                <label for="name">Name</label>
+                {{ form.name() }}
             </div>
 
             <div class="input-label">
@@ -33,7 +28,7 @@
 
             <div class="input-label">
                 <label for="phone">Phone Number</label>
-                {{ form.phone() }}
+                {{ form.phone_number() }}
             </div>
 
             <div class="input-label">

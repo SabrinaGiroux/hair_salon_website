@@ -3,7 +3,7 @@ DROP TABLE IF EXISTS reports CASCADE;
 DROP TABLE IF EXISTS appointments CASCADE ;
 DROP TABLE IF EXISTS services CASCADE ;
 
-REATE TABLE users (
+CREATE TABLE users (
     user_id serial primary key,
     is_active numeric(1) default (1),
     user_type varchar default ('client'),

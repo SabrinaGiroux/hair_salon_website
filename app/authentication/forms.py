@@ -54,16 +54,8 @@ class LoginForm(FlaskForm):
 
 class ProfileForm(FlaskForm):
     '''Form for updating user profile.'''    
-    fname = StringField(
-        "fname",
-        validators=[
-            InputRequired(),
-            Length(min=3, max=15, message="Name must be between 3 and 15 characters")
-        ]
-    )
-    
-    lname = StringField(
-        "lname",
+    name = StringField(
+        "name",
         validators=[
             InputRequired(),
             Length(min=3, max=15, message="Name must be between 3 and 15 characters")
@@ -77,8 +69,8 @@ class ProfileForm(FlaskForm):
         ]
     )
     
-    phone = TelField(
-        'phone', 
+    phone_number = TelField(
+        'phone_number', 
         validators=[
             InputRequired()
         ]
