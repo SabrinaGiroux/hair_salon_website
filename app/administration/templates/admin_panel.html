@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    Admin Panel
+{% endblock %}
+
+{% block content %}
+    <section id="admin-panel"> 
+        <h1> Admin Panel </h1> 
+        <section id="list-options">
+            {% for tab in tabs %}
+                <button id="{{tab.title}}" class="tab-button"> {{tab.title}} </button>
+            {% endfor %}
+        </section>
+        <section id="tabs">
+            {% for tab in tabs %}
+                <section id="tab-{{tab.title}}" class="tab">
+                    <table>
+                        <thead> 
+                            <tr>
+                            {% for header in tab.headers %}
+                                <th> {{ header }} </th>
+                            {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for data in tab.data %}
+                                <tr> 
+                                    {% for item in data%}
+                                        <td> {{ item}} </td>
+                                    {% endfor%}
+                                </tr> 
+                            {% endfor %}
+
+                        </tbody>
+                    </table> 
+                </section>
+            {% endfor %}
+
+        </section> 
+    </section>
+{% endblock %}
