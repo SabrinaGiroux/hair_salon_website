@@ -38,9 +38,9 @@ class User (UserMixin):
     ''' Class representing a user'''
     ''' By default, all users are members'''
     
-    def __init__(self, user_id, is_active, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age, pay_rate = None, speciality = None):
-        self.user_id = user_id
-        self.is_active = is_active
+    def __init__(self, id, is_active, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age, pay_rate = None, speciality = None):
+        self.id = id
+        self.is_signed_in = is_active
         self.user_type = user_type
         self.access_level = access_level
         self.username = username
@@ -55,10 +55,10 @@ class User (UserMixin):
         self.speciality = speciality
 
     def get_id(self):
-        return self.user_id
+        return self.id
     
     def is_active(self): 
-        return bool(self.is_active)
+        return True
     
     def get_user_by_id(self, given_user_id):
         user_db = db.get_user_by_id(given_user_id)
