@@ -60,9 +60,11 @@ class User (UserMixin):
     def is_active(self): 
         return True
     
-    def get_user_by_id(self, given_user_id):
+    def get_user_by_id(given_user_id):
         user_db = db.get_user_by_id(given_user_id)
-        return User(*user_db)
+        if user_db:
+            return User(*user_db)
+        return None 
     
     def is_anonymous(self):
         return False
