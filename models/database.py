@@ -197,9 +197,9 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def update_user(self, fields_values, cond):
+    def update_user(self, user):
         '''Update a user'''
-        qry = f'ALTER TABLE users SET {fields_values} WHERE {cond}'
+        qry = f"UPDATE users SET name='{user.name}' email='{user.email}' phone_number='{user.phone_number}' address='{user.address}' age='{user.age}' speciality='{user.speciality}' WHERE id={user.id}"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
