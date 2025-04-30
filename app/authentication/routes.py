@@ -23,7 +23,7 @@ def sign_in():
             flash('Invalid user_db is None')
         user_obj = None
         try:
-            user_obj = User(user_db[0], user_db[1], user_db[2], user_db[3], user_db[4], user_db[5], user_db[6], user_db[7], user_db[8], user_db[9], user_db[10], user_db[11], user_db[12], user_db[13])
+            user_obj = User(*user_db)
         except Exception as e:
             flash('Invalid trying to create user_obj')
         if user_obj is None:

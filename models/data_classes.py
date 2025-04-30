@@ -62,7 +62,7 @@ class User (UserMixin):
     
     def get_user_by_id(self, given_user_id):
         user_db = db.get_user_by_id(given_user_id)
-        return User(user_db[0], user_db[1], user_db[2], user_db[3], user_db[4], user_db[5], user_db[6], user_db[7], user_db[8], user_db[9], user_db[10], user_db[11], user_db[12], user_db[13])
+        return User(*user_db)
 
 class AdminUser (User):
     ''' Class representing an admin user'''
