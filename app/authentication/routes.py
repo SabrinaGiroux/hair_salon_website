@@ -44,6 +44,7 @@ def sign_up():
     return render_template('sign_up.html', form=form)
 
 @authentication.route('/profile', methods=['GET', 'POST'])
+@login_required
 def profile():
     ''' renders the home page '''
     form = ProfileForm( obj = current_user )
