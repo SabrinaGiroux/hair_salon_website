@@ -63,6 +63,12 @@ class User (UserMixin):
     def get_user_by_id(self, given_user_id):
         user_db = db.get_user_by_id(given_user_id)
         return User(*user_db)
+    
+    def is_anonymous(self):
+        return False
+    
+    def is_authenticated(self):
+        return True
 
 class AdminUser (User):
     ''' Class representing an admin user'''
