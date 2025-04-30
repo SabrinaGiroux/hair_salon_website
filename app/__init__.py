@@ -20,7 +20,7 @@ def create_app():
 
     @login_manager.user_loader
     def load_user(user_id):
-        return User.get_user_by_id(db_instance, int(user_id))
+        return User.get_user_by_id(int(user_id))
 
     # Register the blueprints
     app.register_blueprint(main_routes.main)
