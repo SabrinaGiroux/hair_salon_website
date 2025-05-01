@@ -144,7 +144,7 @@ class Database:
     
     def get_user_by_id(self, id):
         '''Returns an User object based on the provided condition'''
-        qry = f'select * from users where id = {id}'
+        qry = f'select * from users where user_id = {id}'
         with self.__connection.cursor() as curr:
             try:
                 curr.execute(qry)
