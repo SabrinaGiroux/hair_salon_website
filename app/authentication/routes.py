@@ -87,11 +87,12 @@ def profile():
     form = ProfileForm( obj = current_user )
 
     if form.validate_on_submit():
+        current_user.name = form.name.data
         current_user.email = form.email.data
         current_user.phone_number = form.phone_number.data
         current_user.address = form.address.data
         current_user.age = form.age.data
-        current_user.speciality = form.speciality.data
+        current_user.specialty = form.specialty.data
 
         db.update_user(current_user)
         flash('Profile updated successfully.')
