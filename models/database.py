@@ -178,7 +178,7 @@ class Database:
     def add_user(self, user):
         '''Add a user to the database'''
 
-        qry = f"INSERT INTO users(is_active, user_type, access_level, username, email, name, user_image, password, phone_number, address, pay_rate, specialty) VALUES ('{user.is_signed_in}', '{user.user_type}', '{user.access_level}', '{user.username}', '{user.email}', null, null, '{user.password}', null, null, null, null)"
+        qry = f"INSERT INTO users(is_active, user_type, access_level, username, email, name, user_image, password, phone_number, address, pay_rate, specialty, warnings, is_blocked) VALUES ('{user.is_signed_in}', '{user.user_type}', '{user.access_level}', '{user.username}', '{user.email}', null, null, '{user.password}', null, null, null, null, 0, false)"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
