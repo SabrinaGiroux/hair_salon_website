@@ -43,6 +43,12 @@ def sign_up():
     form = RegisterForm()
     return render_template('sign_up.html', form=form)
 
+@authentication.route('/sign_out')
+@login_required
+def sign_out():
+    logout_user()
+    return redirect(url_for('main.home'))
+
 @authentication.route('/profile', methods=['GET', 'POST'])
 @login_required
 def profile():

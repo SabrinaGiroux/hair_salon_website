@@ -21,10 +21,9 @@
 					<span><a href="{{ url_for('main.about') }}">About</a></span>
 				</span>
 				<span class="nav-section">
-					{% if session.get('user') %} <!-- TO DO: change to current_user.is_authenticated-->
-						<span><a href="#">My appointments</a></span>
-						<span><a href="#">My reports</a></span>
-						<span><a href="#">New Appointment</a></span>
+					{% if current_user.is_authenticated %}
+						<span><a href="{{ url_for('authentication.profile') }}">Profile</a></span>
+						<span><a href="{{ url_for('authentication.sign_out') }}">Sign out</a></span>
 					{% else %}
 						<span><a href="{{ url_for('authentication.sign_in') }}">Sign in</a></span>
 						<span><a href="{{ url_for('authentication.sign_up') }}">Sign up</a></span>
