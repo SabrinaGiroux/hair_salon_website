@@ -38,7 +38,7 @@ class User (UserMixin):
     ''' Class representing a user'''
     ''' By default, all users are members'''
     
-    def __init__(self, id, is_signed_in, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age, pay_rate = None, specialty = None):
+    def __init__(self, id, is_signed_in, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age, pay_rate = None, specialty = None, warnings = 0, is_blocked = False):
         self.id = id
         self.is_signed_in = is_signed_in
         self.user_type = user_type
@@ -53,6 +53,8 @@ class User (UserMixin):
         self.age = age
         self.pay_rate = pay_rate
         self.specialty = specialty
+        self.warnings = warnings
+        self.is_blocked = is_blocked
 
     def get_id(self):
         return self.id
