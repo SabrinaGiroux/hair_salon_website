@@ -1,18 +1,41 @@
 from flask import render_template
 from . import admin
+from models.database import db
+from models.data_classes import User, Appointment, Service
 
 ''' function that registers the routes for appointment '''
 @admin.route('/admin')
-def appointments():
+def admin_panel():
     ''' renders the admin panel page '''
 
-    # !!Todo: Get data for clients, staff, admins, appointments 
+    ## Get data for clients, staff, admins, appointments and services
+    clients = []
+    staff = []
+    admins = []
+    appointments = []
+    services = []
+
+    for user_db in db.get_users("user_type = 'client'"):
+        clients.append(user_db)
+
+    for user_db in db.get_users("user_type = 'staff'"):
+        staff.append(user_db)
+
+    for user_db in db.get_users("user_type LIKE 'admin%'"):
+        admins.append(user_db)
+
+    for appointment_db in db.get_appointments():
+        appointments.append(appointment_db)
+
+    for service_db in db.get_services():
+        services.append(service_db)
+
     tabs = [
-        {"title": "clients", "headers": ["id", "name", "status", "phone number", "address", "user image"], "data":[("9928", "eliza", "1", "000-000-0000", "321 Av de Montreal", "default_user.png"), ("2321", "matthew", "1", "000-000-0000", "101 Av de Montreal", "default_user.png")]},
-        {"title": "staff", "headers": ["id", "name", "pay rate", "phone number", "user image"],  "data":[("1", "sarah", "22.5", "000-000-0000", "default_user.png"), ("2", "mike", "18", "000-000-0000","default_user.png")]},
-        {"title": "admins", "headers": ["id", "name", "access", "phone number", "user image"], "data":[("023", "melania", 4,  "000-000-0000", "default_user.png"), ("021", "sabrina", 4,  "000-000-0000", "default_user.png")]},
-        {"title": "appointments", "headers": ["id", "date", "client", "professional"],  "data":[("1", "2025-04-30", "eliza", "sarah"),("2","2025-05-02", "eliza","mike")]},
-        {"title": "services", "headers": ["id", "name", "duration", "price", "materials"],  "data":[("1", "haircut and styling", "30", "30", "scissors, hair products"),("1", "manicure", "30", "20", "nail polish")]}
+        {"title": "clients", "headers": ["id", "is_active", "user_type", "access_level", "username", "email", "name", "profile_image", "password", "phone_number", "address", "age", "pay_rate", "specialty", "is_blocked","warnings"], "data":clients},
+        {"title": "staff", "headers": ["id", "is_active", "user_type", "access_level", "username", "email", "name", "profile_image", "password", "phone_number", "address", "age", "pay_rate", "specialty", "is_blocked","warnings"],  "data":staff},
+        {"title": "admins", "headers": ["id", "is_active", "user_type", "access_level", "username", "email", "name", "profile_image", "password", "phone_number", "address", "age", "pay_rate", "specialty", "is_blocked","warnings"], "data":admins},
+        {"title": "appointments", "headers": ["id", "date", "client", "professional"],  "data":appointments},
+        {"title": "services", "headers": ["id", "name", "duration", "price", "materials"],  "data":services}
     ]
 
     return render_template('admin_panel.html', tabs=tabs)
