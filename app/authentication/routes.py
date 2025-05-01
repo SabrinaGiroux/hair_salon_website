@@ -37,10 +37,41 @@ def sign_in():
     
     return render_template('sign_in.html', form=form)
 
-@authentication.route('/sign_up')
+@authentication.route('/sign_up', methods=['GET', 'POST'])
 def sign_up():
     ''' renders the home page '''
     form = RegisterForm()
+    if form.validate_on_submit():
+        # Check if the username already exists
+        existing_user = db.get_user_by_username(form.username.data)
+        if existing_user:
+            flash('Username already exists. Please choose a different one.')
+            return redirect(url_for('authentication.sign_up'))
+        # Create a new user object
+        new_user = User(
+            id = None,  # ID will be set by the database
+            is_signed_in = 1,
+            user_type = 'client',
+            access_level = 0,
+            username=form.username.data,
+            email=form.email.data,
+            name = None,
+            profile_image = None,
+            password=form.password.data,
+            phone_number= None,
+            address= None,
+            age= None
+        )
+
+
+        try:
+            db.add_user(new_user)
+        except Exception as e:
+            flash('Error creating account. Please try again.')
+            return redirect(url_for('authentication.sign_up'))
+        
+        flash('Account created successfully. Please sign in.')
+        return redirect(url_for('authentication.sign_in'))
     return render_template('sign_up.html', form=form)
 
 @authentication.route('/sign_out')

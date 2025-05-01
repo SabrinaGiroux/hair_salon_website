@@ -38,9 +38,9 @@ class User (UserMixin):
     ''' Class representing a user'''
     ''' By default, all users are members'''
     
-    def __init__(self, id, is_active, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age, pay_rate = None, speciality = None):
+    def __init__(self, id, is_signed_in, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age, pay_rate = None, speciality = None):
         self.id = id
-        self.is_signed_in = is_active
+        self.is_signed_in = is_signed_in
         self.user_type = user_type
         self.access_level = access_level
         self.username = username

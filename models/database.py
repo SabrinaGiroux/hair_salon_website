@@ -175,10 +175,10 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def add_user(self, fields, values):
+    def add_user(self, user):
         '''Add a user to the database'''
 
-        qry = f'INSERT INTO users ({fields}) VALUES ({values})'
+        qry = f"INSERT INTO users(is_active, user_type, access_level, username, email, name, user_image, password, phone_number, address, pay_rate, specialty) VALUES ('{user.is_signed_in}', '{user.user_type}', '{user.access_level}', '{user.username}', '{user.email}', null, null, '{user.password}', null, null, null, null)"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
