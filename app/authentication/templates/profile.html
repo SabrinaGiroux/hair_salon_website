@@ -6,6 +6,11 @@
 
 {% block content %}
     <section class="user-profile">
+        {% if not name or not email or not phone_number or not address or not age or not speciality%}
+            <section class="warning">
+                Please fill in all the fields to complete your profile.
+            </section>
+		{% endif %}
         <section class="user-profile__header">
             <h1> My Profile </h1> 
             <section class="user-profile__image">
