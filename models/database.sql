@@ -17,7 +17,10 @@ CREATE TABLE users (
     address varchar(15) default ('Montreal'),
     age numeric(4) default (18),
     pay_rate numeric(5,2),
-    specialty varchar(15)
+    specialty varchar(15),
+    warnings numeric(1),
+    is_blocked boolean default false
+    CONSTRAINT check_warnings CHECK (warnings>0 and warnings<=4)
 );
 
 CREATE TABLE appointments (

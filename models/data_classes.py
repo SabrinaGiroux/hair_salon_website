@@ -49,6 +49,8 @@ class User:
         self.age = kwargs.get("age")
         self.pay_rate = kwargs.get("pay_rate", None)
         self.speciality = kwargs.get("speciality", None)
+        self.is_blocked = kwargs.get("is_blocked")
+        self.warnings = kwargs.get("warnings")
 
 class AdminUser (User):
     ''' Class representing an admin user'''
