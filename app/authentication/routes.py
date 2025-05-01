@@ -86,6 +86,8 @@ def profile():
     ''' renders the home page '''
     form = ProfileForm( obj = current_user )
 
+    is_staff = True if current_user.user_type == 'staff' else False
+
     if form.validate_on_submit():
         current_user.name = form.name.data
         current_user.email = form.email.data
@@ -97,4 +99,4 @@ def profile():
         db.update_user(current_user)
         flash('Profile updated successfully.')
         return redirect(url_for('authentication.profile'))
-    return render_template('profile.html', form=form, user=current_user)
+    return render_template('profile.html', form=form, user=current_user, is_staff=is_staff)

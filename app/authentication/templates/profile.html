@@ -45,10 +45,12 @@
                 {{ form.age() }}
             </div>
 
-            <div class="input-label">
-                <label for="specialty">specialty</label>
-                {{ form.specialty() }}
-            </div>
+            {% if is_staff %}
+                <div class="input-label">
+                    <label for="specialty">specialty</label>
+                    {{ form.specialty() }}
+                </div>
+            {% endif %}
 
             <div class="form-actions">
                 {{ form.submit }}
