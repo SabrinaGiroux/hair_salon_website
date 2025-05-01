@@ -20,7 +20,7 @@ CREATE TABLE users (
     specialty varchar,
     warnings numeric(1),
     is_blocked boolean default false
-    CONSTRAINT check_warnings CHECK (warnings>0 and warnings<=4)
+    CONSTRAINT check_warnings CHECK (warnings >= 0 and warnings < 4)
 );
 
 CREATE TABLE appointments (
