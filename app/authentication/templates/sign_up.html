@@ -23,6 +23,11 @@
 	
 				<label for="confirm-password">Confirm Password</label>
 				{{ form.password_confirm() }}
+
+				<div class="input-label" id="checkbox-label">
+					{{ form.is_staff() }}
+					<label for="is_staff">Create a staff account</label>
+				</div>
 	
 				{{ form.submit() }}
 			</form>

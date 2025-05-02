@@ -1,6 +1,6 @@
 
 from flask_wtf import FlaskForm
-from wtforms import StringField, IntegerField, SubmitField, PasswordField, EmailField, TelField
+from wtforms import StringField, IntegerField, SubmitField, PasswordField, EmailField, TelField, BooleanField
 from wtforms.validators import InputRequired, Length, EqualTo, Optional
 
 class RegisterForm(FlaskForm):
@@ -34,6 +34,12 @@ class RegisterForm(FlaskForm):
             InputRequired(),
             EqualTo('password', message='Passwords do not match')
         ]
+    )
+
+    is_staff = BooleanField(
+        'is_staff', 
+        default=False, 
+        validators=[InputRequired()]
     )
     
     submit = SubmitField('Sign up')
