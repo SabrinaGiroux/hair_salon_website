@@ -30,12 +30,33 @@ def admin_panel():
     for service_db in db.get_services():
         services.append(service_db)
 
+    ## Arrange title, headers and data 
     tabs = [
-        {"title": "clients", "headers": ["id", "is_active", "user_type", "access_level", "username", "email", "name", "profile_image", "password", "phone_number", "address", "age", "pay_rate", "specialty", "is_blocked","warnings"], "data":clients},
-        {"title": "staff", "headers": ["id", "is_active", "user_type", "access_level", "username", "email", "name", "profile_image", "password", "phone_number", "address", "age", "pay_rate", "specialty", "is_blocked","warnings"],  "data":staff},
-        {"title": "admins", "headers": ["id", "is_active", "user_type", "access_level", "username", "email", "name", "profile_image", "password", "phone_number", "address", "age", "pay_rate", "specialty", "is_blocked","warnings"], "data":admins},
-        {"title": "appointments", "headers": ["id", "date", "client", "professional"],  "data":appointments},
-        {"title": "services", "headers": ["id", "name", "duration", "price", "materials"],  "data":services}
+        {
+            "title": "clients",
+            "headers": ["id", "username", "is_blocked", "is_active", "warnings", "email", "profile_image",], 
+            "data":clients
+        },
+        {
+            "title": "staff",
+            "headers": ["id", "name", "username", "is_active", "email", "profile_image", "phone_number", "address", "pay_rate", "specialty"],
+            "data":staff
+        },
+        {
+            "title": "admins",
+            "headers": ["id",  "username", "is_active", "access_level", "email", "name", "profile_image", "pay_rate"], 
+            "data":admins
+        },
+        {
+            "title": "appointments",
+            "headers": ["id", "date", "client", "professional"], 
+            "data":appointments
+        },
+        {
+            "title": "services",
+            "headers": ["id", "name", "duration", "price", "materials"],
+            "data":services
+        }
     ]
 
     return render_template('admin_panel.html', tabs=tabs)
