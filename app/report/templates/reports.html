@@ -2,40 +2,28 @@
 
 
 {% block title %}
-    My Reports
+    Reports
 {% endblock %}
 
 {% block content %}
     <section id="user-reports"> 
         <table> 
-            <tr>
-                <th> Report id</th>
-                <th> Date </th>
-                <th> Status </th>
-                <th> Client feedback  </th>
-                <th> Hairdresser feedback  </th>
-            </tr>
-            <tr> 
-                <td> 1 </td>
-                <td> 2025-03-20 </td> 
-                <td> Closed </td> 
-                <td> My hairdresser was excellent!! </td> 
-                <td> </td> 
-            </tr> 
-            <tr> 
-                <td> 2 </td>
-                <td> 2025-02-17</td> 
-                <td> Closed </td> 
-                <td> It was ok.. </td> 
-                <td> Client was 20 min late </td> 
-            </tr> 
-            <tr> 
-                <td> 3 </td>
-                <td> 2025-04-12</td> 
-                <td> Open </td> 
-                <td>  </td> 
-                <td>  </td> 
-            </tr> 
+            <thead>
+
+                <tr>
+                    <th> Report id</th>
+                    <th> Date </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for report in reports %}
+                <tr>
+                        <td><a href="{{url_for("report.report_details", report_id=report.report_id)}}">  {{ report.report_id }} </a></td> 
+                        <td> {{ report.date }} </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+           
         </table>
     </section>
 {% endblock %}

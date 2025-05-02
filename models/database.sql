@@ -64,6 +64,7 @@ CREATE TABLE reports (
     appointment_id INT,
     date DATE,
     feedback VARCHAR(500),
+    rating INT,
     writer_id INT UNIQUE NOT NULL,
     CONSTRAINT report_appointment_fk FOREIGN KEY (appointment_id)
         REFERENCES appointments(appointment_id),
