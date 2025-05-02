@@ -141,6 +141,29 @@ class Database:
                 return curr.fetchone()
             except Exception as e:
                 print(e)
+    
+    def get_user_by_id(self, id):
+        '''Returns an User object based on the provided condition'''
+        qry = f'select * from users where user_id = {id}'
+        with self.__connection.cursor() as curr:
+            try:
+                curr.execute(qry)
+                return curr.fetchone()
+            except Exception as e:
+                print(f" Error getting user: {e}")
+                return
+            
+    # ---------------------
+    def get_user_by_username(self, username):
+        '''Returns an User object based on the provided condition'''
+        qry = f"select * from users where username = '{username}'"
+        with self.__connection.cursor() as curr:
+            try:
+                curr.execute(qry)
+                return curr.fetchone()
+            except Exception as e:
+                print(f" Error getting user: {e}")
+                return
 
     def get_users(self, cond="true"): 
         '''Returns a list of users'''
@@ -152,10 +175,10 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def add_user(self, fields, values):
+    def add_user(self, user):
         '''Add a user to the database'''
 
-        qry = f'INSERT INTO users ({fields}) VALUES ({values})'
+        qry = f"INSERT INTO users(is_active, user_type, access_level, username, email, name, user_image, password, phone_number, address, pay_rate, specialty, warnings, is_blocked) VALUES ('{user.is_signed_in}', '{user.user_type}', '{user.access_level}', '{user.username}', '{user.email}', null, null, '{user.password}', null, null, null, null, 0, false)"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -174,9 +197,19 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def update_user(self, fields_values, cond):
+    def update_user(self, user):
         '''Update a user'''
-        qry = f'ALTER TABLE users SET {fields_values} WHERE {cond}'
+        qry = f"UPDATE users SET name='{user.name}', email='{user.email}', phone_number='{user.phone_number}', address='{user.address}', age='{user.age}', specialty='{user.specialty}' WHERE user_id={user.id}"
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+
+    def update_user_password(self, user_id, new_password):
+        '''Update a user'''
+        qry = f"UPDATE users SET password='{new_password}' WHERE user_id={user_id}"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
