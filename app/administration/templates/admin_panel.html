@@ -30,7 +30,11 @@
                                     {% for header in tab.headers %}
                                     <td>
                                         {% if header == 'is_blocked' %}
-                                            <button class="block-button"> Block </button>
+                                            {% if row['is_blocked'] == True %}
+                                            <button id="activate-button"> Activate </button>
+                                            {% elif row['is_blocked'] == False%}
+                                            <button id="block-button"> Deactivate </button>
+                                            {%endif%}
                                         {% else %}  
                                             {{ row[header] }}
                                         {%endif%}

@@ -6,3 +6,10 @@
     display: flex;
 }
 
+#block-button {
+    background-color: rgb(241, 148, 148) ;
+}
+
+#activate-button {
+    background-color: rgb(109, 234, 151);
+}

@@ -16,8 +16,3 @@ export function setupTabs() {
         })
     }    
 } 
-
-export function toggleBlockButton(){
-    const button = document.querySelector(".block-button");
-
-}
