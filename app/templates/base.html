@@ -4,6 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" href="{{ url_for('static', filename='../static/css/styles.css') }}">
+	<script src="{{ url_for('static', filename='scripts/authentication.js') }}" defer></script>
 	<title>
 		{% block title %}Hair Salon{% endblock %}
 	</title>
@@ -17,14 +18,22 @@
 			<nav class="nav">
 				<span class="nav-section">
 					<span><a href="{{ url_for('main.home') }}">Home</a></span>
-					<span><a href="{{ url_for('appointment.appointments') }}">List Appointments</a></span>
+					<span><a href="{{ url_for('appointment.appointments') }}">All Appointments</a></span>
 					<span><a href="{{ url_for('main.about') }}">About</a></span>
 				</span>
+				{% if current_user.is_authenticated %}|
 				<span class="nav-section">
-					{% if session.get('user') %} <!-- TO DO: change to current_user.is_authenticated-->
-						<span><a href="#">My appointments</a></span>
-						<span><a href="#">My reports</a></span>
-						<span><a href="#">New Appointment</a></span>
+					<span><a href="{{ url_for('appointment.appointments') }}">My Appointments</a></span>
+					<span><a href="{{ url_for('report.reports') }}">My Reports</a></span>
+					{% if is_admin %}
+						<span><a href="#">Admin pannel</a></span>
+					{% endif %}
+				</span>|
+				{% endif %}
+				<span class="nav-section">
+					{% if current_user.is_authenticated %}
+						<span><a href="{{ url_for('authentication.profile') }}">Profile</a></span>
+						<span><a href="{{ url_for('authentication.sign_out') }}">Sign out</a></span>
 					{% else %}
 						<span><a href="{{ url_for('authentication.sign_in') }}">Sign in</a></span>
 						<span><a href="{{ url_for('authentication.sign_up') }}">Sign up</a></span>
@@ -34,6 +43,15 @@
 		</section>
 	</header>
 	<main class="main">
+		<section>
+			{% with messages = get_flashed_messages(with_categories=true) %}
+				{% for category, message in messages %}
+					<div class="flash-message {{ category }}">
+						{{ message }}
+					</div>
+				{% endfor %}
+			{% endwith %}
+		</section>
 		{% block content %}
 		{% endblock %}
 	</main>

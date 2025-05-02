@@ -1,6 +1,6 @@
 
 from flask_wtf import FlaskForm
-from wtforms import StringField, IntegerField, SubmitField, PasswordField, EmailField, TelField
+from wtforms import StringField, IntegerField, SubmitField, PasswordField, EmailField, TelField, BooleanField
 from wtforms.validators import InputRequired, Length, EqualTo, Optional
 
 class RegisterForm(FlaskForm):
@@ -35,6 +35,12 @@ class RegisterForm(FlaskForm):
             EqualTo('password', message='Passwords do not match')
         ]
     )
+
+    is_staff = BooleanField(
+        'is_staff', 
+        default=False, 
+        validators=[Optional()]
+    )
     
     submit = SubmitField('Sign up')
 
@@ -54,16 +60,8 @@ class LoginForm(FlaskForm):
 
 class ProfileForm(FlaskForm):
     '''Form for updating user profile.'''    
-    fname = StringField(
-        "fname",
-        validators=[
-            InputRequired(),
-            Length(min=3, max=15, message="Name must be between 3 and 15 characters")
-        ]
-    )
-    
-    lname = StringField(
-        "lname",
+    name = StringField(
+        "name",
         validators=[
             InputRequired(),
             Length(min=3, max=15, message="Name must be between 3 and 15 characters")
@@ -77,8 +75,8 @@ class ProfileForm(FlaskForm):
         ]
     )
     
-    phone = TelField(
-        'phone', 
+    phone_number = TelField(
+        'phone_number', 
         validators=[
             InputRequired()
         ]
@@ -98,8 +96,8 @@ class ProfileForm(FlaskForm):
         ]
     )
     
-    speciality = StringField(
-        'speciality', 
+    specialty = StringField(
+        'specialty', 
         validators=[
             Optional()
         ]
@@ -107,3 +105,32 @@ class ProfileForm(FlaskForm):
   
   
     submit = SubmitField('Save Changes')
+
+class ChangePasswordForm(FlaskForm):
+    '''Form for password change.'''
+
+    old_password = PasswordField(
+        'old_password', 
+        validators=[
+            InputRequired(),
+            Length(min=3, max=20, message="Password must be between 3 and 20 characters")
+        ]
+    )
+    
+    new_password = PasswordField(
+        'new_password', 
+        validators=[
+            InputRequired(),
+            Length(min=3, max=20, message="Password must be between 3 and 20 characters"),
+        ]
+    )
+    
+    new_password_confirm = PasswordField(
+        'new_password_confirm', 
+        validators=[
+            InputRequired(),
+            EqualTo('new_password', message='Passwords do not match')
+        ]
+    )
+    
+    submit = SubmitField('Confirm password change')
