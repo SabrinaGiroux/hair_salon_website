@@ -207,6 +207,16 @@ class Database:
             except Exception as e:
                 print(e)
 
+    def update_user_password(self, user_id, new_password):
+        '''Update a user'''
+        qry = f"UPDATE users SET password='{new_password}' WHERE user_id={user_id}"
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+
     # ------------------
     # -- Appointments --
     # ------------------

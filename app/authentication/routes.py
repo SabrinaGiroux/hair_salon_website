@@ -110,4 +110,9 @@ def profile():
 def password_change():
     ''' renders the change password page '''
     form = ChangePasswordForm()
+    if form.validate_on_submit():
+        current_user.set_password(form.new_password.data)
+        db.update_user_password(current_user.id, current_user.password)
+        flash(f'Password changed successfully! Please sign in again.', 'success')
+        return redirect(url_for('authentication.sign_in'))
     return render_template('password_change.html', form=form, user=current_user)
