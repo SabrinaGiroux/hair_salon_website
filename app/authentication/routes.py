@@ -1,6 +1,6 @@
 from flask import render_template, flash, redirect, url_for, request
 from . import authentication
-from app.authentication.forms import RegisterForm, LoginForm, ProfileForm
+from app.authentication.forms import RegisterForm, LoginForm, ProfileForm, ChangePasswordForm
 from flask_login import login_user, logout_user, login_required, current_user
 from models.data_classes import User
 from models.database import Database
@@ -104,3 +104,10 @@ def profile():
         flash('Profile updated successfully!', 'success')
         return redirect(url_for('authentication.profile'))
     return render_template('profile.html', form=form, user=current_user, is_staff=is_staff, is_admin=is_admin)
+
+@authentication.route('/password_change', methods=['GET', 'POST'])
+@login_required
+def password_change():
+    ''' renders the change password page '''
+    form = ChangePasswordForm()
+    return render_template('password_change.html', form=form, user=current_user)

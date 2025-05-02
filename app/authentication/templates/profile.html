@@ -16,6 +16,9 @@
                 <img src="../../static/images/profile-placeholder.jpeg" alt="User's profile picture">
                 <input type="file" name="user-image" id="user-image">
             </section> 
+            <a href="{{ url_for('authentication.password_change') }}">
+                <button>Change password</button>
+            </a>
         </section>
 
         <form method="post" class="profile-form">
@@ -54,6 +57,7 @@
 
             <div class="form-actions">
                 {{ form.submit }}
+                {{ form.del_account }}
             </div>
         </form>
     </section>    

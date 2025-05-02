@@ -145,6 +145,18 @@ button:hover, input[type='submit']:hover {
 	background-color: var(--dark-yellow);
 }
 
+.border-only-button {
+	background-color: transparent;
+	border: 1px solid var(--dark-gray);
+	color: var(--dark-gray);
+}
+
+.border-only-button:hover {
+	background-color: var(--medium-gray);
+}
+
+/* flash messages */
+
 .flash-message{
 	color: var(--dark-gray);
 	border: 1px solid var(--dark-gray);

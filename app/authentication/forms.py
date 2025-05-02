@@ -105,3 +105,32 @@ class ProfileForm(FlaskForm):
   
   
     submit = SubmitField('Save Changes')
+
+class ChangePasswordForm(FlaskForm):
+    '''Form for password change.'''
+
+    old_password = PasswordField(
+        'old_password', 
+        validators=[
+            InputRequired(),
+            Length(min=3, max=20, message="Password must be between 3 and 20 characters")
+        ]
+    )
+    
+    new_password = PasswordField(
+        'new_password', 
+        validators=[
+            InputRequired(),
+            Length(min=3, max=20, message="Password must be between 3 and 20 characters"),
+        ]
+    )
+    
+    new_password_confirm = PasswordField(
+        'new_password_confirm', 
+        validators=[
+            InputRequired(),
+            EqualTo('new_password', message='Passwords do not match')
+        ]
+    )
+    
+    submit = SubmitField('Confirm password change')
