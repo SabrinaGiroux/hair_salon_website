@@ -1,4 +1,4 @@
-from flask import render_template
+from flask import render_template, redirect, url_for, flash
 from . import admin
 from models.database import db
 from flask_login import login_required
@@ -101,3 +101,56 @@ def admin_panel():
 
     return render_template('admin_panel.html', tabs=tabs)
 
+@admin.route('/admin/warn-user/<int:id>', methods=["POST"])
+@login_required
+def warn_user(id):
+    user = User(*db.get_user_by_id(id))
+
+    ## If the user's warnings are at three, reset it and block them
+    if user.warnings == 3:
+        user.warnings = 0
+        user.is_blocked = True
+    else:
+        user.warnings = user.warnings + 1
+
+    updatedUser = db.update_user(user)
+    if (updatedUser):
+        ## Add a message to say it was successful
+        flash(f"User {id} was succesfully warned!")
+    else:
+        flash(f"Error: {id}'s warnings were not updated ")
+
+    return redirect(url_for('admin.admin_panel'))
+
+
+@admin.route('/admin/activate-user/<int:id>', methods=["POST"])
+@login_required
+def activate_user(id):
+    user = User(*db.get_user_by_id(id))
+    user.is_blocked = False
+
+    updatedUser = db.update_user(user)
+    if (updatedUser):
+        ## Add a message to say it was successful
+        flash(f"User {id}'s account was succesfully activated!")
+    else:
+        flash(f"Error: {id}'s account was not activated")
+
+    return redirect(url_for('admin.admin_panel'))
+
+
+
+@admin.route('/admin/deactivate-user/<int:id>', methods=["POST"])
+@login_required
+def deactivate_user(id):
+    user = User(*db.get_user_by_id(id))
+    user.is_blocked = True
+
+    updatedUser = db.update_user(user)
+    if (updatedUser):
+        ## Add a message to say it was successful
+        flash(f"User {id}'s account was succesfully blocked!")
+    else:
+        flash(f"Error: {id} was not blocked")
+
+    return redirect(url_for('admin.admin_panel'))

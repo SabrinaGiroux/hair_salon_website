@@ -199,13 +199,15 @@ class Database:
 
     def update_user(self, user):
         '''Update a user'''
-        qry = f"UPDATE users SET name='{user.name}', email='{user.email}', phone_number='{user.phone_number}', address='{user.address}', age='{user.age}', specialty='{user.specialty}' WHERE user_id={user.id}"
+        qry = f"UPDATE users SET name='{user.name}', email='{user.email}', phone_number='{user.phone_number}', address='{user.address}', age='{user.age}', warnings='{user.warnings}', is_blocked='{user.is_blocked}', specialty='{user.specialty}' WHERE user_id={user.id}"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def update_user_password(self, user_id, new_password):
         '''Update a user'''
@@ -216,6 +218,9 @@ class Database:
                 self.__connection.commit()
             except Exception as e:
                 print(e)
+
+
+
 
     # ------------------
     # -- Appointments --

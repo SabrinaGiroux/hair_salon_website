@@ -31,16 +31,28 @@
                                     <td>
                                         {% if header == 'is_blocked' %}
                                             {% if row['is_blocked'] == True %}
-                                            <button id="activate-button"> Activate </button>
+                                            <form method="POST" action="{{ url_for('admin.activate_user', id=row.id) }}">
+                                                <button type="submit" id="activate-button">Activate</button>
+                                            </form>
                                             {% elif row['is_blocked'] == False%}
-                                            <button id="block-button"> Deactivate </button>
+
+                                            <form method="POST" action="{{ url_for('admin.deactivate_user', id=row.id) }}">
+                                                    <button type="submit" id="block-button">Block</button>
+                                            </form>
                                             {%endif%}
-                                        {% else %}  
+                                        {% elif header == 'warnings'%}
+                                            <span>
+                                                {{row[header]}}
+                                                <form method="POST" action="{{ url_for('admin.warn_user', id=row.id) }}">
+                                                    <button type="submit" id="warning-button">Warn</button>
+                                                </form>
+                                            </span>
+                                        {% else %}   
                                             {{ row[header] }}
-                                        {%endif%}
+                                         {%endif%}
 
                                     </td>
-                                    {%endfor%}
+                                    {%endfor%} 
                                 </tr> 
                             {% endfor %}
 
