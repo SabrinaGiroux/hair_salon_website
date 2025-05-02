@@ -27,6 +27,7 @@ header a {
 	text-decoration: none;
 	transition: color 0.3s ease;
 	position: relative;
+	text-wrap: wrap;
 }
 
 header a::before, header a::after {
@@ -44,11 +45,11 @@ header a::before, header a::after {
 header a::before {
 	left: 50%;
 	right: 0;
-	top: 100%;
+	top: 105%;
 }
 
 header a:hover::before, header a:hover::after{
-	width: 70%;
+	width: 60%;
 }
 
 header a:hover {
@@ -71,17 +72,17 @@ footer {
 .header__logo {
 	display: grid;
 	place-content: center;
-	flex: 2;
+	flex: 1;
 }
 
 .header__logo img {
 	border-radius: 50%;
-	width: 150px;
-	height: 150px;	
+	width: 100px;
+	height: 100px;	
 }
 
 .header__nav{
-	flex: 8;
+	flex: 9;
 	display: grid;
 	place-content: stretch;
 }
@@ -93,11 +94,12 @@ footer {
 	align-items: center;
 	justify-content: space-between;
 	padding: 1rem;
-	padding-right: 5rem;
+	padding-right: 3rem;
+	padding-left: 2rem;
 }
 
 .nav-section{
-	gap: 4rem;
+	gap: 2rem;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;

@@ -79,7 +79,7 @@ def sign_up():
 @login_required
 def sign_out():
     logout_user()
-    return redirect(url_for('main.home'))
+    return redirect(url_for('authentication.sign_in'))
 
 @authentication.route('/profile', methods=['GET', 'POST'])
 @login_required
@@ -88,6 +88,7 @@ def profile():
     form = ProfileForm( obj = current_user )
 
     is_staff = True if current_user.user_type == 'staff' else False
+    is_admin = True if current_user.access_level > 0 else False
 
     if form.validate_on_submit():
         current_user.name = form.name.data
@@ -100,4 +101,4 @@ def profile():
         db.update_user(current_user)
         flash('Profile updated successfully!', 'success')
         return redirect(url_for('authentication.profile'))
-    return render_template('profile.html', form=form, user=current_user, is_staff=is_staff)
+    return render_template('profile.html', form=form, user=current_user, is_staff=is_staff, is_admin=is_admin)

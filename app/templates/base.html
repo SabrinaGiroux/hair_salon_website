@@ -18,9 +18,18 @@
 			<nav class="nav">
 				<span class="nav-section">
 					<span><a href="{{ url_for('main.home') }}">Home</a></span>
-					<span><a href="{{ url_for('appointment.appointments') }}">List Appointments</a></span>
+					<span><a href="{{ url_for('appointment.appointments') }}">All Appointments</a></span>
 					<span><a href="{{ url_for('main.about') }}">About</a></span>
 				</span>
+				{% if current_user.is_authenticated %}|
+				<span class="nav-section">
+					<span><a href="{{ url_for('appointment.appointments') }}">My Appointments</a></span>
+					<span><a href="{{ url_for('report.reports') }}">My Reports</a></span>
+					{% if is_admin %}
+						<span><a href="#">Admin pannel</a></span>
+					{% endif %}
+				</span>|
+				{% endif %}
 				<span class="nav-section">
 					{% if current_user.is_authenticated %}
 						<span><a href="{{ url_for('authentication.profile') }}">Profile</a></span>
