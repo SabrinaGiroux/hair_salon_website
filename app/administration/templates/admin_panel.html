@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    Admin Panel
+{% endblock %}
+
+{% block content %}
+    <section id="admin-panel"> 
+        <h1> Admin Panel </h1> 
+        <section id="list-options">
+            {% for tab in tabs %}
+                <button id="{{tab.title}}" class="tab-button"> {{tab.title}} </button>
+            {% endfor %}
+        </section>
+        <section id="tabs">
+            {% for tab in tabs %}
+                <section id="tab-{{tab.title}}" class="tab">
+                    <table>
+                        <thead> 
+                            <tr>
+                            {% for header in tab.headers %}
+                                <th> {{ header }} </th>
+                            {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in tab.data %}
+                                <tr> 
+                                    {% for header in tab.headers %}
+                                    <td>
+                                        {% if header == 'is_blocked' %}
+                                            {% if row['is_blocked'] == True %}
+                                            <form method="POST" action="{{ url_for('admin.activate_user', id=row.id) }}">
+                                                <button type="submit" id="activate-button">Activate</button>
+                                            </form>
+                                            {% elif row['is_blocked'] == False%}
+
+                                            <form method="POST" action="{{ url_for('admin.deactivate_user', id=row.id) }}">
+                                                    <button type="submit" id="block-button">Block</button>
+                                            </form>
+                                            {%endif%}
+                                        {% elif header == 'warnings'%}
+                                            <span>
+                                                {{row[header]}}
+                                                <form method="POST" action="{{ url_for('admin.warn_user', id=row.id) }}">
+                                                    <button type="submit" id="warning-button">Warn</button>
+                                                </form>
+                                            </span>
+                                        {% else %}   
+                                            {{ row[header] }}
+                                         {%endif%}
+
+                                    </td>
+                                    {%endfor%} 
+                                </tr> 
+                            {% endfor %}
+
+                        </tbody>
+                    </table> 
+                </section>
+            {% endfor %}
+
+        </section> 
+    </section>
+{% endblock %}
