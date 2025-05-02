@@ -49,10 +49,11 @@ def sign_up():
             flash('Username already exists. Please choose a different one.', 'error')
             return redirect(url_for('authentication.sign_up'))
         # Create a new user object
+        user_type = 'staff' if form.is_staff.data else 'client'
         new_user = User(
             id = None,  # ID will be set by the database
             is_signed_in = 1,
-            user_type = 'client',
+            user_type = user_type,
             access_level = 0,
             username=form.username.data,
             email=form.email.data,
