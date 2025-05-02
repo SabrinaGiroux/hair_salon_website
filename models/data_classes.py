@@ -1,4 +1,5 @@
 from flask_login import UserMixin
+from werkzeug.security import generate_password_hash, check_password_hash
 from models.database import Database
 db = Database()
 
@@ -68,11 +69,11 @@ class User (UserMixin):
             return User(*user_db)
         return None 
     
-    def is_anonymous(self):
-        return False
-    
-    def is_authenticated(self):
-        return True
+    def set_password(self, new_password):
+        self.password = generate_password_hash(new_password)
+
+    def check_password(self, given_password):
+        return check_password_hash(self.password, given_password)
 
 class AdminUser (User):
     ''' Class representing an admin user'''

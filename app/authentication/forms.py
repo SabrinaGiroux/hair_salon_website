@@ -39,7 +39,7 @@ class RegisterForm(FlaskForm):
     is_staff = BooleanField(
         'is_staff', 
         default=False, 
-        validators=[InputRequired()]
+        validators=[Optional()]
     )
     
     submit = SubmitField('Sign up')

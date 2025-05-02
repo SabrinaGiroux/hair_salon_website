@@ -29,7 +29,7 @@ def sign_in():
                 flash('Invalid credentials', 'error')
             if user_obj is None:
                 flash('Invalid credentials', 'error')
-            elif given_password != user_obj.password:
+            elif not user_obj.check_password(given_password):
                 flash('Invalid crendentials', 'error')
             else:
                 login_user(user_obj)
@@ -55,16 +55,17 @@ def sign_up():
             is_signed_in = 1,
             user_type = user_type,
             access_level = 0,
-            username=form.username.data,
-            email=form.email.data,
+            username = form.username.data,
+            email = form.email.data,
             name = None,
             profile_image = None,
-            password=form.password.data,
-            phone_number= None,
-            address= None,
-            age= None
+            password = None, 
+            phone_number = None,
+            address = None,
+            age = None
         )
 
+        new_user.set_password(form.password.data)
 
         try:
             db.add_user(new_user)
