@@ -10,7 +10,7 @@
 	<section class="auth-section">
 		<section class="auth-container">
 			<h2>Create your account</h2>
-			<section class="forms-container">
+			<form method="post" class="forms-container">
 				{{ form.hidden_tag() }}
 				<label for="username">Username</label>
 				{{ form.username() }}
@@ -23,9 +23,14 @@
 	
 				<label for="confirm-password">Confirm Password</label>
 				{{ form.password_confirm() }}
+
+				<div class="input-label" id="checkbox-label">
+					{{ form.is_staff() }}
+					<label for="is_staff">Create a staff account</label>
+				</div>
 	
 				{{ form.submit() }}
-			</section>
+			</form>
 	
 			<div>
 				Already have an account? <a href="{{ url_for('authentication.sign_in') }}">Sign in</a>

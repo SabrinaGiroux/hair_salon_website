@@ -1,14 +1,28 @@
 from flask import Flask
 from config import Config
+from flask_login import LoginManager
+from models.data_classes import User
 from app.main import routes as main_routes
 from app.appointment import routes as appointment_routes
 from app.authentication import routes as auth_routes
 from app.report import routes as report_routes
 from app.administration import routes as admin_routes
 
+from models.database import Database
+db_instance = Database()
+
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
+
+    login_manager = LoginManager()
+    login_manager.init_app(app)
+    login_manager.login_view = 'authentication.sign_in'
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        return User.get_user_by_id(int(user_id))
+
     # Register the blueprints
     app.register_blueprint(main_routes.main)
     app.register_blueprint(appointment_routes.appointment)

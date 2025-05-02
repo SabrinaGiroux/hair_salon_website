@@ -1,3 +1,8 @@
+from flask_login import UserMixin
+from werkzeug.security import generate_password_hash, check_password_hash
+from models.database import Database
+db = Database()
+
 # ------------------- Report class -----------------
 class Report:
     ''' Class representing a report'''
@@ -30,48 +35,66 @@ class Appointment:
         self.cancel_initiator_id = kwargs.get("cancel_initiator_id")
 
 # ------------------- User class -----------------
-class User:
+class User (UserMixin):
     ''' Class representing a user'''
     ''' By default, all users are members'''
     
-    def __init__(self, **kwargs):
-        self.user_id = kwargs.get("user_id")
-        self.is_active = kwargs.get("is_active")
-        self.user_type = kwargs.get("user_type", 'member')
-        self.access_level = kwargs.get("access_level", 1)
-        self.username = kwargs.get("username")
-        self.email = kwargs.get("email")
-        self.name = kwargs.get("name")
-        self.profile_image = kwargs.get("profile_image")
-        self.password = kwargs.get("password")
-        self.phone_number = kwargs.get("phone_number")
-        self.address = kwargs.get("address")
-        self.age = kwargs.get("age")
-        self.pay_rate = kwargs.get("pay_rate", None)
-        self.speciality = kwargs.get("speciality", None)
-        self.is_blocked = kwargs.get("is_blocked")
-        self.warnings = kwargs.get("warnings")
+    def __init__(self, id, is_signed_in, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age, pay_rate = None, specialty = None, warnings = 0, is_blocked = False):
+        self.id = id
+        self.is_signed_in = is_signed_in
+        self.user_type = user_type
+        self.access_level = access_level
+        self.username = username
+        self.email = email
+        self.name = name
+        self.profile_image = profile_image
+        self.password = password
+        self.phone_number = phone_number
+        self.address = address
+        self.age = age
+        self.pay_rate = pay_rate
+        self.specialty = specialty
+        self.warnings = warnings
+        self.is_blocked = is_blocked
+
+    def get_id(self):
+        return self.id
+    
+    def is_active(self): 
+        return True
+    
+    def get_user_by_id(given_user_id):
+        user_db = db.get_user_by_id(given_user_id)
+        if user_db:
+            return User(*user_db)
+        return None 
+    
+    def set_password(self, new_password):
+        self.password = generate_password_hash(new_password)
+
+    def check_password(self, given_password):
+        return check_password_hash(self.password, given_password)
 
 class AdminUser (User):
     ''' Class representing an admin user'''
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, user_id, is_active, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age):
+        super().__init__(user_id, is_active, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age)
         self.user_type = 'admin_user'
         self.access_level = 2
         
 class AdminAppoint (User):
     ''' Class representing an admin appoint'''
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, user_id, is_active, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age):
+        super().__init__(user_id, is_active, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age)
         self.user_type = 'admin_appoint'
         self.access_level = 3
 
 class AdminSuper (User):
     ''' Class representing an admin super'''
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, user_id, is_active, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age):
+        super().__init__(self, user_id, is_active, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age)
         self.user_type = 'admin_super'
-        self.access_level = 3
+        self.access_level = 4
 
 
 # ------------------- Service class -----------------

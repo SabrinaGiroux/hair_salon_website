@@ -6,24 +6,26 @@
 
 {% block content %}
     <section class="user-profile">
+        <section class="warning" style="display: none;">
+            Please fill in all the fields to complete your profile.
+        </section>
+        
         <section class="user-profile__header">
             <h1> My Profile </h1> 
             <section class="user-profile__image">
                 <img src="../../static/images/profile-placeholder.jpeg" alt="User's profile picture">
                 <input type="file" name="user-image" id="user-image">
             </section> 
+            <a href="{{ url_for('authentication.password_change') }}">
+                <button>Change password</button>
+            </a>
         </section>
 
-        <form class="profile-form">
+        <form method="post" class="profile-form">
             {{ form.hidden_tag() }}
             <div class="input-label">
-                <label for="firstName">First Name</label>
-                {{ form.fname() }}
-            </div>
-
-            <div class="input-label">
-                <label for="lastName">Last Name</label>
-                {{ form.lname() }}
+                <label for="name">Name</label>
+                {{ form.name() }}
             </div>
 
             <div class="input-label">
@@ -33,7 +35,7 @@
 
             <div class="input-label">
                 <label for="phone">Phone Number</label>
-                {{ form.phone() }}
+                {{ form.phone_number() }}
             </div>
 
             <div class="input-label">
@@ -46,13 +48,16 @@
                 {{ form.age() }}
             </div>
 
-            <div class="input-label">
-                <label for="speciality">Speciality</label>
-                {{ form.speciality() }}
-            </div>
+            {% if is_staff %}
+                <div class="input-label">
+                    <label for="specialty">specialty</label>
+                    {{ form.specialty() }}
+                </div>
+            {% endif %}
 
             <div class="form-actions">
                 {{ form.submit }}
+                {{ form.del_account }}
             </div>
         </form>
     </section>    
