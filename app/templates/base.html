@@ -32,13 +32,17 @@
 				</span>
 			</nav>			
 		</section>
-		<section class="header__flash-message">
-			{% for message in get_flashed_messages() %}
-				{{message}}
-			{% endfor %}
-		</section>
 	</header>
 	<main class="main">
+		<section>
+			{% with messages = get_flashed_messages(with_categories=true) %}
+				{% for category, message in messages %}
+					<div class="flash-message {{ category }}">
+						{{ message }}
+					</div>
+				{% endfor %}
+			{% endwith %}
+		</section>
 		{% block content %}
 		{% endblock %}
 	</main>
