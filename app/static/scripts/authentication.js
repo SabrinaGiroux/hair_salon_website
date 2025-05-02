@@ -1,7 +1,5 @@
 //check if all profile fields are filled
-checkProfileFields();
-
-function checkProfileFields() {
+export function checkProfileFields() {
 	let profileComplete = false;
 	let profileFormInputs = document.querySelectorAll(".user-profile .profile-form .input-label input");
 	profileFormInputs.forEach(input => {
