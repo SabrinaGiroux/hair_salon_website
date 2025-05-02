@@ -74,3 +74,13 @@ CREATE TABLE reports (
     CONSTRAINT report_writer_fk FOREIGN KEY(writer_id)
                     REFERENCES users(user_id)
 );
+
+
+-- Insert required users for admins
+INSERT INTO users (is_active, user_type, access_level, username, email, name, user_image, password, phone_number, address, age, pay_rate, specialty, warnings, is_blocked)
+VALUES
+(0, 'admin_user', 2, 'user_manager1', 'email@example.com', 'user', null, 'scrypt:32768:8:1$LaamFZo2AWIncxx4$42e245f156b010ccd4bc5684e8e4c79995777f48202b56fda97f2cbd63498d2a8f129d88e9624a2351d45a8dabf9e6099dfd97588f26d03d98f28caa3cae9695', '000-000-0000', 'Montreal', 22, '20', null, 0, false),
+(0, 'admin_appoint', 3, 'appoint_manager1', 'email@example.com', 'appoint', null, 'scrypt:32768:8:1$hW3eRf77xRKEPck4$3dfed2d9c2d887445e92505ca6d32a2ea273a4b9d79c97856a9f9795a342fbe3335d77cdf57dd38ad1a5297271cce4dc748f5d234de517df6f07691ed85c117e', '000-000-0000', 'Montreal', 22, '20', null, 0, false),
+(0, 'admin_super', 4, 'nasr', 'nasr@example.com', 'nasr', null, 'scrypt:32768:8:1$W3tYaxk7citXdVrg$7a5592249f2fa9c660cac9fd7e1072b4ebd8723352b59bb602c24b193f1f655e7ab549b005a3a3c541153bbc75cc6f120a38e385c29289a1f7da57cdcf62ea97', '000-000-0000', 'Montreal', 22, '20', null, 0, false),
+(0, 'admin_super', 4, 'sabrina', 'sabrina@example.com', 'sabrina', null, 'scrypt:32768:8:1$h6HZ7gm7CPIgJVJY$234f75e9e52a2f6121f2bd7b821ba31e979c32069fc704ad712e05a8d21bdd32f093cd508e2c00fb566994a57cc8f7e97c470402a6cfbf3bf16fb9aab6084a15', '000-000-0000', 'Montreal', 22, '20', null, 0, false),
+(0, 'admin_super', 4, 'melania', 'melania@example.com', 'melania', null, 'scrypt:32768:8:1$VuKiFrCn0t0ZEgOy$37d0efc9337b6c1fd6c7bc3211a16958c319a72846135f5f789085ab7be225c79a32887829f5aefbf7734f8e3244e44552f0065ec33c77a9fd633da1f3ed8bc2', '000-000-0000', 'Montreal', 22, '20', null, 0, false);
