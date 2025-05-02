@@ -1,10 +1,11 @@
 from flask import render_template
 from . import admin
 from models.database import db
+from flask_login import login_required
 from models.data_classes import User, Appointment, Service
 
-''' function that registers the routes for appointment '''
 @admin.route('/admin')
+@login_required
 def admin_panel():
     ''' renders the admin panel page '''
 
@@ -16,13 +17,13 @@ def admin_panel():
     services = []
 
     for user_db in db.get_users("user_type = 'client'"):
-        clients.append(user_db)
+        clients.append(User(*user_db))
 
     for user_db in db.get_users("user_type = 'staff'"):
-        staff.append(user_db)
+        staff.append(User(*user_db))
 
     for user_db in db.get_users("user_type LIKE 'admin%'"):
-        admins.append(user_db)
+        admins.append(User(*user_db))
 
     for appointment_db in db.get_appointments():
         appointments.append(appointment_db)
@@ -32,21 +33,60 @@ def admin_panel():
 
     ## Arrange title, headers and data 
     tabs = [
-        {
-            "title": "clients",
-            "headers": ["id", "username", "is_blocked", "is_active", "warnings", "email", "profile_image",], 
-            "data":clients
-        },
-        {
-            "title": "staff",
-            "headers": ["id", "name", "username", "is_active", "email", "profile_image", "phone_number", "address", "pay_rate", "specialty"],
-            "data":staff
-        },
-        {
-            "title": "admins",
-            "headers": ["id",  "username", "is_active", "access_level", "email", "name", "profile_image", "pay_rate"], 
-            "data":admins
-        },
+    {
+        "title": "clients",
+        "headers": ["id", "username", "is_blocked", "is_signed_in", "warnings", "email", "profile_image"],
+        "data": [
+            {
+                "id": user.id,
+                "username": user.username,
+                "is_blocked": user.is_blocked,
+                "is_signed_in": user.is_signed_in,
+                "warnings": user.warnings,
+                "email": user.email,
+                "profile_image": user.profile_image
+            }
+            for user in clients
+        ]
+    },
+    {
+        "title": "staff",
+        "headers": ["id", "name", "username", "is_signed_in", "email", "phone_number", "address", "pay_rate", "specialty", "profile_image"],
+        "data": [
+            {
+                "id": user.id,
+                "name": user.name,
+                "username": user.username,
+                "is_signed_in": user.is_signed_in,
+                "email": user.email,
+                "phone_number": user.phone_number,
+                "address": user.address,
+                "pay_rate": user.pay_rate,
+                "specialty": user.specialty,
+                "profile_image": user.profile_image
+            }
+            for user in staff
+        ]
+    },
+    {
+        "title": "admins",
+        "headers": ["id", "username", "is_signed_in", "admin_type", "access_level", "email", "phone_number", "name", "pay_rate", "profile_image"],
+        "data": [
+            {
+                "id": user.id,
+                "username": user.username,
+                "is_signed_in": user.is_signed_in,
+                "admin_type": user.user_type,
+                "access_level": user.access_level,
+                "email": user.email,
+                "phone_number": user.phone_number,
+                "name": user.name,
+                "pay_rate": user.pay_rate,
+                "profile_image": user.profile_image
+            }
+            for user in admins
+        ]
+    },
         {
             "title": "appointments",
             "headers": ["id", "date", "client", "professional"], 

@@ -25,11 +25,18 @@
                             </tr>
                         </thead>
                         <tbody>
-                            {% for data in tab.data %}
+                            {% for row in tab.data %}
                                 <tr> 
-                                    {% for item in data%}
-                                        <td> {{ item}} </td>
-                                    {% endfor%}
+                                    {% for header in tab.headers %}
+                                    <td>
+                                        {% if header == 'is_blocked' %}
+                                            <button class="block-button"> Block </button>
+                                        {% else %}  
+                                            {{ row[header] }}
+                                        {%endif%}
+
+                                    </td>
+                                    {%endfor%}
                                 </tr> 
                             {% endfor %}
 
