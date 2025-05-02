@@ -20,21 +20,22 @@ def sign_in():
         user_db = db.get_user_by_username(given_username)
 
         if user_db is None:
-            flash('Invalid user_db is None')
-        user_obj = None
-        try:
-            user_obj = User(*user_db)
-        except Exception as e:
-            flash('Invalid trying to create user_obj')
-        if user_obj is None:
-            flash('Invalid user_obj is None')
-        elif given_password != user_obj.password:
-            flash('Invalid password incorrect')
+            flash('There was an error connecting to our servers, please try again later.', 'danger')
         else:
-            login_user(user_obj)
-            return redirect(url_for('authentication.profile'))
-            
-    
+            user_obj = None
+            try:
+                user_obj = User(*user_db)
+            except Exception as e:
+                flash('Invalid credentials', 'error')
+            if user_obj is None:
+                flash('Invalid credentials', 'error')
+            elif given_password != user_obj.password:
+                flash('Invalid crendentials', 'error')
+            else:
+                login_user(user_obj)
+                flash('Logged in successfully!', 'success')
+                return redirect(url_for('authentication.profile'))
+
     return render_template('sign_in.html', form=form)
 
 @authentication.route('/sign_up', methods=['GET', 'POST'])
@@ -45,7 +46,7 @@ def sign_up():
         # Check if the username already exists
         existing_user = db.get_user_by_username(form.username.data)
         if existing_user:
-            flash('Username already exists. Please choose a different one.')
+            flash('Username already exists. Please choose a different one.', 'error')
             return redirect(url_for('authentication.sign_up'))
         # Create a new user object
         new_user = User(
@@ -67,10 +68,10 @@ def sign_up():
         try:
             db.add_user(new_user)
         except Exception as e:
-            flash('Error creating account. Please try again.')
+            flash('Error creating account. Please try again.', 'error')
             return redirect(url_for('authentication.sign_up'))
         
-        flash('Account created successfully. Please sign in.')
+        flash('Account created successfully. Please sign in.', 'success')
         return redirect(url_for('authentication.sign_in'))
     return render_template('sign_up.html', form=form)
 
@@ -78,7 +79,7 @@ def sign_up():
 @login_required
 def sign_out():
     logout_user()
-    return redirect(url_for('main.home'))
+    return redirect(url_for('authentication.sign_in'))
 
 @authentication.route('/profile', methods=['GET', 'POST'])
 @login_required
@@ -87,6 +88,7 @@ def profile():
     form = ProfileForm( obj = current_user )
 
     is_staff = True if current_user.user_type == 'staff' else False
+    is_admin = True if current_user.access_level > 0 else False
 
     if form.validate_on_submit():
         current_user.name = form.name.data
@@ -97,6 +99,6 @@ def profile():
         current_user.specialty = form.specialty.data
 
         db.update_user(current_user)
-        flash('Profile updated successfully.')
+        flash('Profile updated successfully!', 'success')
         return redirect(url_for('authentication.profile'))
-    return render_template('profile.html', form=form, user=current_user, is_staff=is_staff)
+    return render_template('profile.html', form=form, user=current_user, is_staff=is_staff, is_admin=is_admin)

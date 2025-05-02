@@ -11,11 +11,13 @@
 	--light-gray: #F8F9FA;
 	--dark-gray: #333333;
 
-	/* appointment labels */
+	/* labels */
 	--label-background-green: #E8F5E9;
 	--label-text-green: #2E7D32;
 	--label-background-blue: #E3F2FD;
 	--label-text-blue: #1976D2;
 	--label-background-red: #FFEBEE;
 	--label-text-red: #C62828;
+	--label-background-orange: #FFF3DF;
+	--label-text-orange: #CD8B32;
 }

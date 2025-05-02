@@ -93,7 +93,7 @@ class AdminSuper (User):
     def __init__(self, user_id, is_active, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age):
         super().__init__(self, user_id, is_active, user_type, access_level, username, email, name, profile_image, password, phone_number, address, age)
         self.user_type = 'admin_super'
-        self.access_level = 3
+        self.access_level = 4
 
 
 # ------------------- Service class -----------------
