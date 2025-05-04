@@ -1,4 +1,4 @@
-from flask import jsonify, request, url_for
+from flask import jsonify, request, url_for, render_template
 from flask_login import current_user
 from . import api
 from models.database import db
@@ -6,52 +6,69 @@ from models.data_classes import Report, User, Appointment
 import datetime
 
 
+### Commands to get JSON using curl
+## GET: curl -X GET http://127.0.0.1:5008/api/reports 
+## POST: curl http://127.0.0.1:5008/api/reports  -X "POST"  -d '{"rating":"3", "feedback":"bad", "appointment_id": "1", "writer_id":"1"}' -H "Content-Type: application/json"
 
+### API Page
+@api.route('/list', methods=["GET"])
+def user_api():
+    return render_template("api.html")
 
 ### Report API
-@api.route('/reports', methods="GET")
+@api.route('/reports', methods=["GET"])
 def reports():
     '''function that returns a list of all reports'''
-    reports = [Report(report_db) for report_db in db.get_reports()]
+    reports = [Report(*report_db) for report_db in db.get_reports()]
 
     if not reports:
         return jsonify({"error": "no reports exist"}), 404
-    reports = [{"report_id": report[0], "appointment_id": report[1], "date": report[2], "feedback": report[3], "rating": report[4], "writer_id": report[5]} for report in reports]
+    reports = [{"report_id": report.report_id, "appointment_id": report.appointment_id, "date": report.date, "feedback": report.feedback, "rating": report.rating, "writer_id": report.writer_id} for report in reports]
 
     return jsonify(reports),200
 
 
-@api.route('/reports/<int:id>', methods="GET")
+@api.route('/reports/<int:id>', methods=["GET"])
 def report(id):
     '''function that returns one report'''
-    report = Report(**db.get_report(f"report_id = {id}"))
+    report = Report(*db.get_report(f"report_id = {id}"))
 
     if not report:
         return jsonify({"error": f"report with id {id} not found"}), 404
-    report = {"report_id": report[0], "appointment_id": report[1], "date": report[2], "feedback": report[3], "rating": report[4], "writer_id": report[5]}
+    report = {"report_id": report.report_id, "appointment_id": report.appointment_id, "date": report.date, "feedback": report.feedback, "rating": report.rating, "writer_id": report.writer_id}
 
     return jsonify(report),200
 
 
-@api.route('/reports', methods="POST")
-def create_report(id):
+@api.route('/reports', methods=["POST"])
+def create_report():
     '''function that creates a report'''
     data = request.json
-    if "appointment_id" not in data:
+    print(data)
+    if "appointment_id" not in data or "writer_id" not in data:
         return jsonify({"error": "invalid data"}), 400
     
-    data['writer_id'] = current_user.user_id
+    ## Check if user and appointment exist
+    if db.get_user(f"user_id = {data['writer_id']}") == False:
+        return jsonify({"error": "user not found"}), 404
+    
+    if db.get_appointment(f"appointment_id = {id}") == False:
+        return jsonify({"error": "appointment not found"}), 404
+    
+
     fields = f"appointment_id, date, feedback, rating, writer_id"
     values = f"{data.get("appointment_id")}, '{datetime.date.today()}', '{data.get("feedback")}', '{data.get("rating")}', {data.get("writer_id")}"
         
+    print(values)
+    
     report_added = db.add_report(fields, values)
 
     if (report_added):
-        return jsonify({"message": f"Report added succesfully!", "id": id}), 201, {
+        return jsonify({"message": f"Report added succesfully!"}), 201, {
             "Location": url_for("api.reports")
         }
     else:
-        return jsonify({"error", "Failed to create report"}), 500
+        return jsonify({"error": "Failed to create report"}), 500
 
 @api.route('/reports/<int:id>', methods=["DELETE"])
 def delete_report(id):
@@ -68,10 +85,10 @@ def delete_report(id):
             "Location": url_for("api.reports")
         }
     else:
-        return jsonify({"error", "Failed to delete report"}), 500
+        return jsonify({"error": "Failed to delete report"}), 500
 
     
-@api.routes('/reports/<int:id>', methods=["PUT"])
+@api.route('/reports/<int:id>', methods=["PUT"])
 def edit_report(id):
     '''function that edits a report'''
     report = Report(**db.get_report(f"report_id = {id}"))
@@ -89,14 +106,9 @@ def edit_report(id):
             "Location": url_for("api.reports")
         }
     else:
-        return jsonify({"error", "Failed to update report"}), 500
+        return jsonify({"error": "Failed to update report"}), 500
 
     
-
-
-
-
-
 
 
 
