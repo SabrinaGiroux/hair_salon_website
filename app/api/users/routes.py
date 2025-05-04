@@ -5,7 +5,7 @@ from . import api_users
 from models.database import db
 from models.data_classes import User
 
-@api_users.route('/', methods="GET")
+@api_users.route('/', methods=["GET"])
 def get_all_users():
 	''' returns a list of all users '''
 
@@ -62,9 +62,8 @@ def get_user(user_id):
 	return jsonify(user), 200
 
 @api_users.route('/<int:user_id>', methods=['PUT'])
-def modify_user_account(user_id):
-    '''Modifies an existing user's account.'''
-    
+def modify_user(user_id):
+    '''Modifies an existing user's account details and/or access level.'''
     user = db.get_user_by_id(user_id)
     if not user:
         return jsonify({"message": "User not found"}), 404
@@ -73,55 +72,47 @@ def modify_user_account(user_id):
     if not data:
         return jsonify({"message": "Invalid request body"}), 400
 
-    # Update the user's attributes based on the provided data
+	# Check if any fields are provided for modification
+    updated = False
+    # Update account details
     if 'name' in data:
         user.name = data['name']
-    elif 'email' in data:
+        updated = True
+    if 'email' in data:
         user.email = data['email']
-    elif 'phone_number' in data:
+        updated = True
+    if 'phone_number' in data:
         user.phone_number = data['phone_number']
-    elif 'address' in data:
+        updated = True
+    if 'address' in data:
         user.address = data['address']
-    elif 'age' in data:
+        updated = True
+    if 'age' in data:
         user.age = data['age']
-    elif 'specialty' in data:
+        updated = True
+    if 'specialty' in data:
         user.specialty = data['specialty']
-    elif 'password' in data:
+        updated = True
+    if 'password' in data:
         user.set_password(data['password'])
-    else:
+        updated = True
+
+    # Update access levels
+    if 'warnings' in data:
+        user.warnings = data['warnings']
+        updated = True
+    if 'is_blocked' in data:
+        user.is_blocked = data['is_blocked']
+        updated = True
+
+    if not updated:
         return jsonify({"message": "Given field(s) cannot be modified"}), 400
 
     try:
         db.update_user(user)
         return jsonify(user), 200
     except Exception as e:
-         return jsonify({"message": "Could not update user", "error": str(e)}), 500
-
-
-@api_users.route('/<int:user_id>', methods=['PUT'])
-def modify_user_access(user_id):
-    '''Modifies an existing user's access: block/unblock/warn.'''
-    user = db.get_user_by_id(user_id)
-    if not user:
-        return jsonify({"message": "User not found"}), 404
-
-    data = request.get_json()
-    if not data:
-        return jsonify({"message": "Invalid request body"}), 400
-
-    # Update the user's access attributes
-    if 'warnings' in data:
-        user.warnings = data['warnings']
-    elif 'is_blocked' in data:
-        user.is_blocked = data['is_blocked']
-    else:
-        return jsonify({"message": "Given field(s) cannot be modified"}), 400
-
-    try:
-        db.update_user(user)
-        return jsonify(user), 200
-    except Exception:
-        return jsonify({"message": "Could not update user"}), 500
+        return jsonify({"message": "Could not update user", "error": str(e)}), 500
 
 @api_users.route('/<int:user_id>', methods=['DELETE'])
 def delete_user(user_id):
