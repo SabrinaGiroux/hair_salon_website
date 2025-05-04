@@ -75,6 +75,10 @@
     gap: 1rem;
 }
 
+#checkbox-label label{
+    color: var(--dark-gray);
+}
+
 select{
     padding: 0.8rem;
     border-radius: 4px;
