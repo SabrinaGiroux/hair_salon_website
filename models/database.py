@@ -186,10 +186,10 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def delete_user(self, cond):
+    def delete_user(self, user_id):
         '''Delete a user from the database'''
 
-        qry = f'DELETE FROM users WHERE {cond}'
+        qry = f"DELETE FROM users WHERE user_id = '{user_id}'"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
