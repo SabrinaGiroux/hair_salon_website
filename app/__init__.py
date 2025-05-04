@@ -7,6 +7,7 @@ from app.appointment import routes as appointment_routes
 from app.authentication import routes as auth_routes
 from app.report import routes as report_routes
 from app.administration import routes as admin_routes
+from app.api import routes as api_routes
 
 from models.database import Database
 db_instance = Database()
@@ -29,4 +30,5 @@ def create_app():
     app.register_blueprint(auth_routes.authentication)
     app.register_blueprint(report_routes.report)
     app.register_blueprint(admin_routes.admin)
+    app.register_blueprint(api_routes.api)
     return app
