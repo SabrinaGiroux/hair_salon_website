@@ -124,7 +124,7 @@ class Database:
 
     def update_report(self, fields_values, cond):
         '''Update a report'''
-        qry = f'ALTER TABLE reports SET {fields_values} WHERE {cond}'
+        qry = f'UPDATE reports SET {fields_values} WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -284,7 +284,7 @@ class Database:
 
     def update_appointment(self, fields_values, cond):
         '''Update an appointment'''
-        qry = f'ALTER TABLE appointments SET {fields_values} WHERE {cond}'
+        qry = f'UPDATE appointments SET {fields_values} WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
