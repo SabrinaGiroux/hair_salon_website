@@ -49,10 +49,10 @@ def create_report():
         return jsonify({"error": "invalid data"}), 400
     
     ## Check if user and appointment exist
-    if db.get_user(f"user_id = {data['writer_id']}") == False:
+    if db.get_user(f"user_id = {data['writer_id']}") == None:
         return jsonify({"error": "user not found"}), 404
     
-    if db.get_appointment(f"appointment_id = {id}") == False:
+    if db.get_appointment(f"appointment_id = {data.get('appointment_id')}") == None:
         return jsonify({"error": "appointment not found"}), 404
     
 
@@ -73,12 +73,12 @@ def create_report():
 @api.route('/reports/<int:id>', methods=["DELETE"])
 def delete_report(id):
     '''function that deletes a report'''
-    report = Report(**db.get_report(f"report_id = {id}"))
+    report_db = db.get_report(f"report_id = {id}")
 
-    if not report:
+    if not report_db:
         return jsonify({"error": f"report with id {id} not found"}), 404
     
-    report_deleted = db.delete_report(id)
+    report_deleted = db.delete_report(f'report_id = {id}')
 
     if (report_deleted):
         return jsonify({"message": f"Report deleted succesfully!", "id": id}), 204, {
@@ -91,18 +91,18 @@ def delete_report(id):
 @api.route('/reports/<int:id>', methods=["PUT"])
 def edit_report(id):
     '''function that edits a report'''
-    report = Report(**db.get_report(f"report_id = {id}"))
+    report = db.get_report(f"report_id = {id}")
     if not report:
         return jsonify({"error": f"report with id {id} not found"}), 404
     
     data = request.get_json()
     
-    fields_values = f"feedback='{data.get("feedback")}', rating='{data.get("rating")}'"
+    fields_values = f"feedback='{data.get("feedback")}', rating={data.get("rating")}"
 
     updated = db.update_report(fields_values, f"report_id={id}")
 
     if (updated):
-        return jsonify({"message": f"Report updated succesfully!", "id": id}), 204, {
+        return jsonify({"message": f"Report updated succesfully!", "id": id}), 201, {
             "Location": url_for("api.reports")
         }
     else:
