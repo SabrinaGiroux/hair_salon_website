@@ -120,3 +120,16 @@ def modify_user_access(user_id):
         return jsonify(user), 200
     except Exception:
         return jsonify({"message": "Could not update user"}), 500
+
+@api_users.route('/<int:user_id>', methods=['DELETE'])
+def delete_user(user_id):
+    '''Deletes a specific user based on their ID.'''
+    user = db.get_user_by_id(user_id)
+    if not user:
+        return jsonify({"message": "User not found"}), 404
+    else:
+        try:
+              db.delete_user(user_id)
+              return jsonify({"message": "Account successfully deleted"}), 200
+        except Exception:
+            return jsonify({"message": "Could not delete user"}), 500
