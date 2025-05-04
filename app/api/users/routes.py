@@ -9,12 +9,12 @@ from models.data_classes import User
 def get_all_users():
 	''' returns a list of all users '''
 
-	users = [User(user_db) for user_db in db.get_users()]
+	users = [User(*user_db) for user_db in db.get_users()]
 	if not users:
 		return jsonify({"message": "No users found"}), 204
 	users = [
 		{
-    		"user_id": user.user_id,
+    		"id": user.id,
     		"is_active": user.is_signed_in,
     		"user_type": user.user_type,
 			"access_level": user.access_level,
@@ -42,7 +42,7 @@ def get_user(user_id):
 	if not user:
 		return jsonify({"message": "User not found"}), 404
 	user = {
-		"user_id": user.user_id,
+		"id": user.id,
 		"is_active": user.is_signed_in,
 		"user_type": user.user_type,
 		"access_level": user.access_level,
