@@ -199,7 +199,7 @@ Body
 }
 ```
 
-Response  (202 - Accepted)
+Response  (201 - Created)
 ```
 {
   "user_id": "4"
@@ -219,7 +219,8 @@ Response  (400 - Bad Request)
 Response  (409 - Conflict)
 ```
 {
-  "message" : "Username or email already exists"
+  "message" : "User could not be created",
+  "error" : "Username or email already exists"
 }
 ```
 ---
