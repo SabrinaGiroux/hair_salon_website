@@ -92,6 +92,7 @@ def modify_user_account(user_id):
 
     try:
         db.update_user(user)
+        return jsonify(user), 200
     except Exception as e:
         return jsonify({"message": "Could not update user"}), 500
 
@@ -116,5 +117,6 @@ def modify_user_access(user_id):
 
     try:
         db.update_user(user)
-    except Exception as e:
+        return jsonify(user), 200
+    except Exception:
         return jsonify({"message": "Could not update user"}), 500
