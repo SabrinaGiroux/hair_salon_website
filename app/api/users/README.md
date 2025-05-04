@@ -61,6 +61,13 @@ Response (200 - OK)
 ]
 ```
 
+Response (204 - No Content)
+```
+{
+  "message": "No users found"
+}
+```
+
 ## Get a specific user
 
 `GET` `/api/users/:id`
