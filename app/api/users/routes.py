@@ -59,3 +59,39 @@ def get_user(user_id):
    }
 	
 	return jsonify(user), 200
+
+@api_users.route('/<int:user_id>', methods=['PUT'])
+def modify_user_account(user_id):
+    """
+    Modifies an existing user's account.
+    """
+    user = db.get_user_by_id(user_id)
+    if not user:
+        return jsonify({"message": "User not found"}), 404
+
+    data = request.get_json()
+    if not data:
+        return jsonify({"message": "Invalid request body"}), 400
+
+    # Update the user's attributes based on the provided data
+    if 'name' in data:
+        user.name = data['name']
+    elif 'email' in data:
+        user.email = data['email']
+    elif 'phone_number' in data:
+        user.phone_number = data['phone_number']
+    elif 'address' in data:
+        user.address = data['address']
+    elif 'age' in data:
+        user.age = data['age']
+    elif 'specialty' in data:
+        user.specialty = data['specialty']
+    elif 'password' in data:
+        user.set_password(data['password'])
+    else:
+        return jsonify({"message": "Given field(s) cannot be modified"}), 400
+
+    try:
+        db.update_user(user)
+    except Exception as e:
+        return jsonify({"message": "Could not update user"}), 500
