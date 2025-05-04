@@ -62,9 +62,8 @@ def get_user(user_id):
 
 @api_users.route('/<int:user_id>', methods=['PUT'])
 def modify_user_account(user_id):
-    """
-    Modifies an existing user's account.
-    """
+    '''Modifies an existing user's account.'''
+    
     user = db.get_user_by_id(user_id)
     if not user:
         return jsonify({"message": "User not found"}), 404
@@ -88,6 +87,30 @@ def modify_user_account(user_id):
         user.specialty = data['specialty']
     elif 'password' in data:
         user.set_password(data['password'])
+    else:
+        return jsonify({"message": "Given field(s) cannot be modified"}), 400
+
+    try:
+        db.update_user(user)
+    except Exception as e:
+        return jsonify({"message": "Could not update user"}), 500
+
+@api_users.route('/<int:user_id>', methods=['PUT'])
+def modify_user_access(user_id):
+    '''Modifies an existing user's access: block/unblock/warn.'''
+    user = db.get_user_by_id(user_id)
+    if not user:
+        return jsonify({"message": "User not found"}), 404
+
+    data = request.get_json()
+    if not data:
+        return jsonify({"message": "Invalid request body"}), 400
+
+    # Update the user's access attributes
+    if 'warnings' in data:
+        user.warnings = data['warnings']
+    elif 'is_blocked' in data:
+        user.is_blocked = data['is_blocked']
     else:
         return jsonify({"message": "Given field(s) cannot be modified"}), 400
 
