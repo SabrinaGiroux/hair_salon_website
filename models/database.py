@@ -183,6 +183,11 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                new_user_id = curr.fetchone()[0]
+                return new_user_id
+            except psycopg2.errors.UniqueViolation as e:
+                self.__connection.rollback()
+                raise psycopg2.IntegrityError("Username or email already exists") from e
             except Exception as e:
                 print(e)
 
