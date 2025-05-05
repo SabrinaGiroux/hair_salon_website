@@ -1,11 +1,9 @@
 //check if all profile fields are filled
 export function checkProfileFields() {
-	let profileComplete = false;
+	let profileComplete = true;
 	let profileFormInputs = document.querySelectorAll(".user-profile .profile-form .input-label input");
 	profileFormInputs.forEach(input => {
-		if(input.value !== "" && input.value != null) {
-			profileComplete = true;
-		} else {
+		if(input.value === "" || input.value === null || input.value === undefined) {
 			profileComplete = false;
 		}
 	});
