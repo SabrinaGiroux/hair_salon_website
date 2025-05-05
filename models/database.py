@@ -178,18 +178,23 @@ class Database:
     def add_user(self, user):
         '''Add a user to the database'''
 
-        qry = f"INSERT INTO users(is_active, user_type, access_level, username, email, name, user_image, password, phone_number, address, pay_rate, specialty, warnings, is_blocked) VALUES ('{user.is_signed_in}', '{user.user_type}', '{user.access_level}', '{user.username}', '{user.email}', null, null, '{user.password}', null, null, null, null, 0, false)"
+        qry = f"INSERT INTO users(is_active, user_type, access_level, username, email, name, user_image, password, phone_number, address, pay_rate, specialty, warnings, is_blocked) VALUES ('{user.is_signed_in}', '{user.user_type}', '{user.access_level}', '{user.username}', '{user.email}', null, null, '{user.password}', null, null, null, null, 0, false) RETURNING user_id"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                new_user_id = curr.fetchone()[0]
+                return new_user_id
+            except psycopg2.errors.UniqueViolation as e:
+                self.__connection.rollback()
+                raise psycopg2.IntegrityError("Username or email already exists") from e
             except Exception as e:
                 print(e)
 
-    def delete_user(self, cond):
+    def delete_user(self, user_id):
         '''Delete a user from the database'''
 
-        qry = f'DELETE FROM users WHERE {cond}'
+        qry = f"DELETE FROM users WHERE user_id = '{user_id}'"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
