@@ -43,26 +43,8 @@ def get_user(user_id):
 		return jsonify({"message": "User not found"}), 404
     
 	user = User(*db_user)
-
-	user = {
-		"id": user.id,
-		"is_active": user.is_signed_in,
-		"user_type": user.user_type,
-		"access_level": user.access_level,
-		"username": user.username,
-		"email": user.email,
-		"name": user.name,
-		"user_image": user.profile_image,
-		"phone_number": user.phone_number,
-		"address": user.address,
-		"age": user.age,
-		"pay_rate": user.pay_rate,
-		"specialty": user.specialty,
-		"warnings": user.warnings,
-		"is_blocked": user.is_blocked
-   }
 	
-	return jsonify(user), 200
+	return jsonify(user.__dict__()), 200
 
 @api_users.route('/<int:user_id>', methods=['PUT'])
 def modify_user(user_id):
@@ -137,9 +119,9 @@ def create_user():
     '''Creates a new user'''
     data = request.get_json()
     if not data:
-        return jsonify({"message": "Invalid request body"}), 400
+        return jsonify({"message": "No data sent"}), 400
 
-    required_fields = ['user_type', 'access_level', 'username', 'email', 'password']
+    required_fields = ['user_type', 'username', 'email', 'password']
     if not all(field in data for field in required_fields):
         return jsonify({"message": "Missing required fields"}), 400
 
@@ -153,8 +135,8 @@ def create_user():
         age = None,
         user_type = data['user_type'],
         access_level = None,
-        is_active = 1,
-        user_image = None,
+        is_signed_in = 1,
+        profile_image = None,
         specialty = None,
         warnings = 0,
         is_blocked = False
@@ -174,8 +156,7 @@ def create_user():
         new_user.access_level = 4 
     
     try:
-        db.session.add(new_user)
-        db.session.commit()
+        db.add_user(new_user)
         return jsonify({"user_id": new_user.id}), 201
     except IntegrityError as e:
         db.session.rollback()

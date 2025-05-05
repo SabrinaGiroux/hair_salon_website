@@ -78,7 +78,7 @@ class User (UserMixin):
     def __dict__(self):
         return {
             "id": self.id,
-            "is_active": self.is_signed_in,
+            "is_signed_in": self.is_signed_in,
             "user_type": self.user_type,
             "access_level": self.access_level,
             "username": self.username,
