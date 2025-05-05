@@ -143,7 +143,7 @@ Response (404 - Not Found)
 Response (400 - Bad Request)
 ```
 {
-  "message": "Invalid data provided"
+  "message": "Given field(s) cannot be modified"
 }
 ```
 
