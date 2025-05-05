@@ -5,6 +5,6 @@ if (window.location.pathname.includes("admin")) {
 	setupTabs();
 }
 
-if (window.location.pathname.includes("login")) {
+if (window.location.pathname.includes("authentication")) {
 	checkProfileFields();
 }
