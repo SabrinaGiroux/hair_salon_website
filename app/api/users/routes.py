@@ -67,13 +67,15 @@ def get_user(user_id):
 @api_users.route('/<int:user_id>', methods=['PUT'])
 def modify_user(user_id):
     '''Modifies an existing user's account details and/or access level.'''
-    user = db.get_user_by_id(user_id)
-    if not user:
+    db_user = db.get_user_by_id(user_id)
+    if not db_user:
         return jsonify({"message": "User not found"}), 404
+    
+    user = User(*db_user)
 
     data = request.get_json()
     if not data:
-        return jsonify({"message": "Invalid request body"}), 400
+        return jsonify({"message": "No data sent"}), 400
 
 	# Check if any fields are provided for modification
     updated = False
@@ -113,7 +115,7 @@ def modify_user(user_id):
 
     try:
         db.update_user(user)
-        return jsonify(user), 200
+        return jsonify(user.__dict__()), 200
     except Exception as e:
         return jsonify({"message": "Could not update user", "error": str(e)}), 500
 
