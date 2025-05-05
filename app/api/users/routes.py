@@ -35,9 +35,21 @@ def get_all_users():
 	return jsonify(users),200
 
 @api_users.route('/<int:user_id>', methods=['GET'])
-def get_user(user_id):
+def get_user_by_id(user_id):
 	''' Returns a specific user based on their ID.'''
 	db_user = db.get_user_by_id(user_id)
+     
+	if not db_user:
+		return jsonify({"message": "User not found"}), 404
+    
+	user = User(*db_user)
+	
+	return jsonify(user.__dict__()), 200
+
+@api_users.route('/<username>', methods=['GET'])
+def get_user_by_username(username):
+	''' Returns a specific user based on their ID.'''
+	db_user = db.get_user_by_username(username)
      
 	if not db_user:
 		return jsonify({"message": "User not found"}), 404
