@@ -126,6 +126,7 @@ def create_user():
         return jsonify({"message": "Missing required fields"}), 400
 
     new_user = User(
+		id = None,  # ID will be set by the database
         username = data['username'],
         email = data['email'],
         password = None,
