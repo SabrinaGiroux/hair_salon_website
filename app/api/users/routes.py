@@ -157,10 +157,9 @@ def create_user():
         new_user.access_level = 4 
     
     try:
-        db.add_user(new_user)
-        return jsonify({"user_id": new_user.id}), 201
+        new_user_id = db.add_user(new_user)
+        return jsonify({"user_id": new_user_id}), 201
     except IntegrityError as e:
-        db.session.rollback()
         return jsonify({"message": "User could not be created", "error": "Username or email already exists"}), 409
     except Exception as e:
         return jsonify({"message": "Could not create user", "error": str(e)}), 500
