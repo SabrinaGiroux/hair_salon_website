@@ -181,21 +181,10 @@ Only admins or the specific user can delete the user's account
 Body
 ```
 {
-  "is_active": 0,
-  "user_type": "staff",
-  "access_level": 0,
-  "username": "JaneDoe",
-  "email": "jane.doe@yahoo.com",
-  "name": "Jane Doe",
-  "user_image": "my_profile_picture.png",
-  "password" : "scrypt:32768:8:1$LaamFZo2AWIncxx4$42e245f156b0"
-  "phone_number": "438-987-6543",
-  "address": "789 Blvd, Montreal, CA",
-  "age": 21,
-  "pay_rate": 19.75,
-  "specialty": "Manicurist",
-  "warnings": 0,
-  "is_blocked": false
+    "user_type" : "client",
+    "username" : "client_user",
+    "email" : "client@email.com",
+    "password" : "scrypt:32768:8:1$LaamFZo2AWIncxx4$42e245f156b010ccd4bc5684e8e4c79995777f48202b56fda97f2cbd63498d2a8f129d88e9624a2351d45a8dabf9e6099dfd97588f26d03d98f28caa3cae9695"
 }
 ```
 
