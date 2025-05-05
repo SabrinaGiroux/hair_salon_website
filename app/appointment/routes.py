@@ -4,18 +4,18 @@ from app.appointment.forms import NewAppointment, Appointment
 
 
 ''' function that registers the routes for appointment '''
-@appointment.route('/appointments')
+@appointment.route('/')
 def appointments():
     ''' renders the home page '''
     return render_template('appointments.html')
 
-@appointment.route('/appointment')
+@appointment.route('/<int:appointment_id>')
 def user_appointment():
     ''' renders the home page '''
     form = Appointment()
     return render_template('appointment.html', form=form)
 
-@appointment.route('/new_appointment')
+@appointment.route('/new')
 def new_appointment():
     ''' renders the home page '''
     form = NewAppointment()
