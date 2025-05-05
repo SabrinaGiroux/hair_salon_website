@@ -19,16 +19,18 @@ export function checkProfileFields() {
 }
 
 // check if phone number has a valid format
-export function checkPhoneNumber() {
+export function checkPhoneNumber(e, form) {
+	e.preventDefault();
 	const phoneRegexPattern = /^(?:\(\d{3}\)|\d{3})[- ]?\d{3}[- ]?\d{4}$/;
 
 	let phoneInputValue = document.querySelector(".user-profile #phone_number").value;
 
 	if (phoneRegexPattern.test(phoneInputValue)) {
-		warningSection.style.display = "none";
-	} else {
-		warningSection.textContent = "Please enter a valid phone number.";
-		warningSection.style.display = "block";
-	}
-	
+        warningSection.textContent = "";
+        warningSection.style.display = "none";
+        form.requestSubmit();
+    } else {
+        warningSection.innerHTML = "Please enter a valid phone number. <br> (123) 456-7890  or  123-456-7890  or 123 456 7890";
+        warningSection.style.display = "block";
+    }
 }
