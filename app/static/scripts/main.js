@@ -6,9 +6,12 @@ if (window.location.pathname.includes("admin")) {
 }
 
 if (window.location.pathname.includes("authentication")) {
-	checkProfileFields();
-
-	let userProfileForm = document.querySelector(".user-profile .profile-form");
-	let userProfileFormBtn = document.querySelector(".user-profile .profile-form input[type='submit']");
-	userProfileFormBtn.addEventListener("click", e => {checkPhoneNumber(e, userProfileForm)});
+	
+	if (window.location.pathname.includes("profile")) {
+		checkProfileFields();
+		
+		let userProfileForm = document.querySelector(".user-profile .profile-form");
+		let userProfileFormBtn = document.querySelector(".user-profile .profile-form input[type='submit']");
+		userProfileFormBtn.addEventListener("click", e => {checkPhoneNumber(e, userProfileForm)});
+	}
 }
