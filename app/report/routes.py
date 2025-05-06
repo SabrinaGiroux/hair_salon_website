@@ -62,7 +62,7 @@ def report_summary(appointment_id):
             client_report = report
 
 
-    return render_template('report_summary.html', client=client_report, staff=staff_report)
+    return render_template('appointment_feedback.html', client=client_report, staff=staff_report)
 
 @report.route('/<int:appointment_id>/new_report', methods=["GET","POST"])
 def new_report(appointment_id):
@@ -96,6 +96,6 @@ def report_details(report_id):
     ''' shows the details of a report given the report id'''
     
     report_db = db.get_report(f"report_id = {report_id}") 
-    report = Report(**{"report_id":report_db[0], "appointment_id":report_db[1], "date":report_db[2], "feedback":report_db[3], "rating":report_db[4], "writer_id":report_db[5]})
+    report = Report(*report)
 
-    return render_template('report_details.html', report=report)
+    return render_template('report.html', report=report)

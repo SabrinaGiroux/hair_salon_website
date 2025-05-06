@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    Report Details
+{% endblock %}
+
+{% block content %}
+    <section id="report"> 
+        <section>
+            <h1> Report {{ report.report_id }} </h1>
+            <p> Appointment id: <a href="{{url_for("report.report_summary", appointment_id=report.appointment_id)}}"> {{ report.appointment_id }} </a> </p>
+            <p> Date submitted: {{ report.date }} </p>
+            <p> Feedback: {{ report.feedback }} </p>
+            <p> Rating: {{ report.rating }} </p>
+            <p> Created by: {{report.writer_id }}</p>
+            </tr>
+        </tbody>
+    <span>
+        <button> Delete </button>
+        <button> Modify </button> 
+    </span>
+    </section>  
+{% endblock %}
