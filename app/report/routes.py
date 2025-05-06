@@ -8,7 +8,7 @@ import datetime
 
 
 ''' function that registers the routes for report '''
-@report.route('/reports')
+@report.route('/')
 def reports():
     ''' renders a list of all reports '''
     reports=[]
@@ -21,7 +21,7 @@ def reports():
 
 
 
-@report.route('/<int:user_id>/reports')
+@report.route('/user<int:user_id>')
 def user_reports(user_id):
     ''' renders a list of reports a user is involved in '''
     reports=[]
@@ -49,7 +49,7 @@ def report_summary(appointment_id):
     # Get a list includes both the client and hairdresser feedback
     reports_db = db.get_reports(f"appointment_id = {appointment_id}") 
     for report in reports_db:
-        reports.append(Report(**{"report_id":report[0], "appointment_id":report[1], "date":report[2], "feedback":report[3], "rating":report[4], "writer_id":report[5]}))
+        reports.append(Report(**report))
 
     # Get both client and hairdresser report seperately
     client_report = None
@@ -91,7 +91,7 @@ def new_report(appointment_id):
 
     return render_template('new_report.html', form=report_form, appointment=current_appointment)
 
-@report.route("/<int:report_id>/report-details")
+@report.route("/<int:report_id>")
 def report_details(report_id):
     ''' shows the details of a report given the report id'''
     
