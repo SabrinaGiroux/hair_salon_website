@@ -1,22 +1,16 @@
 from flask import jsonify, request, url_for, render_template
-from flask_login import current_user
-from . import api
+from . import api_reports
 from models.database import db
-from models.data_classes import Report, User, Appointment
+from models.data_classes import Report
 import datetime
 
 
 ### Commands to get JSON using curl
 ## GET: curl -X GET http://127.0.0.1:5008/api/reports 
-## POST: curl http://127.0.0.1:5008/api/reports  -X "POST"  -d '{"rating":"3", "feedback":"bad", "appointment_id": "1", "writer_id":"1"}' -H "Content-Type: application/json"
-
-### API Page
-@api.route('/list', methods=["GET"])
-def user_api():
-    return render_template("api.html")
+## POST: curl http://127.0.0.1:5008/api/reports  -X "POST"  -d '{"rating":3, "feedback":"bad", "appointment_id": 1, "writer_id":1}' -H "Content-Type: application/json"
 
 ### Report API
-@api.route('/reports', methods=["GET"])
+@api_reports.route('/reports', methods=["GET"])
 def reports():
     '''function that returns a list of all reports'''
     reports = [Report(*report_db) for report_db in db.get_reports()]
@@ -28,7 +22,7 @@ def reports():
     return jsonify(reports),200
 
 
-@api.route('/reports/<int:id>', methods=["GET"])
+@api_reports.route('/reports/<int:id>', methods=["GET"])
 def report(id):
     '''function that returns one report'''
     report = Report(*db.get_report(f"report_id = {id}"))
@@ -40,7 +34,7 @@ def report(id):
     return jsonify(report),200
 
 
-@api.route('/reports', methods=["POST"])
+@api_reports.route('/reports', methods=["POST"])
 def create_report():
     '''function that creates a report'''
     data = request.json
@@ -70,7 +64,7 @@ def create_report():
     else:
         return jsonify({"error": "Failed to create report"}), 500
 
-@api.route('/reports/<int:id>', methods=["DELETE"])
+@api_reports.route('/reports/<int:id>', methods=["DELETE"])
 def delete_report(id):
     '''function that deletes a report'''
     report_db = db.get_report(f"report_id = {id}")
@@ -88,7 +82,7 @@ def delete_report(id):
         return jsonify({"error": "Failed to delete report"}), 500
 
     
-@api.route('/reports/<int:id>', methods=["PUT"])
+@api_reports.route('/reports/<int:id>', methods=["PUT"])
 def edit_report(id):
     '''function that edits a report'''
     report = db.get_report(f"report_id = {id}")
