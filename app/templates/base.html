@@ -23,7 +23,7 @@
 				</span>
 				{% if current_user.is_authenticated %}|
 				<span class="nav-section">
-					<span><a href="{{ url_for('appointment.appointments') }}">My Appointments</a></span>
+					<span><a href="{{ url_for('appointment.appointments', user_id = current_user.id) }}">My Appointments</a></span>
 					<span><a href="{{ url_for('report.reports') }}">My Reports</a></span>
 					{% if is_admin %}
 						<span><a href="{{ url_for('admin.admin_panel') }}">Admin panel</a></span>
