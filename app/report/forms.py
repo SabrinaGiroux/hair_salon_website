@@ -31,5 +31,4 @@ class ReportForm(FlaskForm):
         choices=[("1", " "), ("2", " "), ("3", " "), ("4", " "), ("5", " ")]
     )
     
-    submit = SubmitField('Save changes')
-    delete = SubmitField('Delete report')
+    save = SubmitField('Save changes')
