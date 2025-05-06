@@ -7,11 +7,17 @@
 
 {% block content %}
     <section id="report"> 
+        <h1> Submit your feedback </h1>
+        <span>
+            <select>
+                {% for app in appointments %}
+                    <option id="appointment_id"> {{app.client_name}} on {{app.date}} with {{app.staff_name}}</option>
+                {% endfor %}
+            </select>
+        </span>
         <form method="post">
             {{form.hidden_tag()}}
-            <h1> Submit your feedback </h1>
-                <p> How was your appointment with {{appointment.staff_name}} on {{appointment.date}}? </p>
-
+                <p> Please select your appointment first </p>
             {{ render_field(form.feedback) }}
             <div id="star-rating">
                 {% for choice in form.rating%}
@@ -21,7 +27,6 @@
                     </span> 
                 {% endfor %}
             </div>
-
             {{ render_field(form.submit) }}
         </form>
     </section>
