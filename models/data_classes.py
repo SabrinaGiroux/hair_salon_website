@@ -73,6 +73,25 @@ class User (UserMixin):
 
     def check_password(self, given_password):
         return check_password_hash(self.password, given_password)
+    
+    def __dict__(self):
+        return {
+            "id": self.id,
+            "is_signed_in": self.is_signed_in,
+            "user_type": self.user_type,
+            "access_level": self.access_level,
+            "username": self.username,
+            "email": self.email,
+            "name": self.name,
+            "profile_image": self.profile_image,
+            "phone_number": self.phone_number,
+            "address": self.address,
+            "age": self.age,
+            "pay_rate": self.pay_rate,
+            "specialty": self.specialty,
+            "warnings": self.warnings,
+            "is_blocked": self.is_blocked
+        }
 
 class AdminUser (User):
     ''' Class representing an admin user'''

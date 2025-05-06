@@ -20,7 +20,7 @@ def sign_in():
         user_db = db.get_user_by_username(given_username)
 
         if user_db is None:
-            flash('There was an error connecting to our servers, please try again later.', 'danger')
+            flash('Invalid credentials', 'error')
         else:
             user_obj = None
             try:
