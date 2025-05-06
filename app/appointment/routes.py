@@ -12,11 +12,15 @@ db = Database()
 def appointments():
     ''' renders the home page '''
     appointments = []
+    specialists = []
 
     for appointment_db in db.get_appointments():
         appointments.append(Appointment(*appointment_db))
 
-    return render_template('appointments.html', appointments = appointments)
+    for specialist_db in db.get_specialists():
+        specialists.append(specialist_db[0])
+
+    return render_template('appointments.html', appointments = appointments, specialists = specialists)
 
 @appointment.route('/<int:appointment_id>')
 def user_appointment():

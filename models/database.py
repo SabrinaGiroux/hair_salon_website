@@ -233,7 +233,7 @@ class Database:
 
     def get_appointment(self, cond="true"):
         '''Returns an appointment'''
-        qry = f'SELECT * from appointments WHERE {cond}'
+        qry = f'SELECT * from appointments1 WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -243,7 +243,7 @@ class Database:
 
     def get_appointments(self, cond="true"): 
         '''Returns a list of appointments'''
-        qry = f'SELECT * from appointments WHERE {cond}'
+        qry = f'SELECT * from appointments1 WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -254,7 +254,7 @@ class Database:
     def add_appointment(self, fields, values):
         '''Add an appointment to the database'''
 
-        qry = f'INSERT INTO appointments ({fields}) VALUES ({values})'
+        qry = f'INSERT INTO appointments1 ({fields}) VALUES ({values})'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -265,7 +265,7 @@ class Database:
     def delete_appointment(self, cond):
         '''Delete an appointment from the database'''
 
-        qry = f'DELETE FROM appointments WHERE {cond}'
+        qry = f'DELETE FROM appointments1 WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -275,11 +275,21 @@ class Database:
 
     def update_appointment(self, fields_values, cond):
         '''Update an appointment'''
-        qry = f'ALTER TABLE appointments SET {fields_values} WHERE {cond}'
+        qry = f'ALTER TABLE appointments1 SET {fields_values} WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+            except Exception as e:
+                print(e)
+
+    def get_specialists(self, cond="true"):
+        '''Returns an appointment'''
+        qry = f'SELECT DISTINCT staff_name from appointments1 WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
             except Exception as e:
                 print(e)
 

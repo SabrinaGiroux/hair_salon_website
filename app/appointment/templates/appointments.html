@@ -31,22 +31,12 @@
 			</section>
 			<section class="filter-type">
 				<h3>Specialist</h3>
-				<span class="filter-option">
-					<label for="filter-specialist__all">All</label>
-					<input type="checkbox" name="filter-specialist" value="all" id="filter-specialist__all" checked>
-				</span>
-				<span class="filter-option">
-					<label for="filter-specialist__sarah">Sarah</label>
-					<input type="checkbox" name="filter-specialist" value="sarah" id="filter-specialist__sarah">
-				</span>
-				<span class="filter-option">
-					<label for="filter-specialist__mike">Mike</label>
-					<input type="checkbox" name="filter-specialist" value="mike" id="filter-specialist__mike">
-				</span>
-				<span class="filter-option">
-					<label for="filter-specialist__emma">Emma</label>
-					<input type="checkbox" name="filter-specialist" value="emma" id="filter-specialist__emma">
-				</span>
+				{%  for specialist in specialists %}
+					<span class="filter-option">
+						<label for="filter-specialist__{{ specialist.id }}">{{ specialist }}</label>
+						<input type="checkbox" name="filter-specialist" value="{{ specialist.id }}" id="filter-specialist__{{ specialist.id }}">
+					</span>
+				{% endfor %}
 			</section>
 			<section class="filter-type">
 				<h3>Date Range</h3>
