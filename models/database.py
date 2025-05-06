@@ -231,7 +231,7 @@ class Database:
     # -- Appointments --
     # ------------------
 
-    def get_appointment(self, cond):
+    def get_appointment(self, cond="true"):
         '''Returns an appointment'''
         qry = f'SELECT * from appointments WHERE {cond}'
         with self.get_cursor() as curr:

@@ -8,7 +8,7 @@
 <!-- page content -->
 {% block content %}
 	<section class="appointments">
-		<h1>All appointments</h1>
+		<h1>All appointments </h1>
 		<section class="appointments-filters">
 			<section class="filter-type">
 				<h3>Status</h3>
@@ -106,7 +106,7 @@
 						</th>
 						<th>
 							<div>
-								<span>Service</span>
+								<span>Number of Services</span>
 								<span class="sort-arrows">
 									<img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
 									<img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
@@ -125,38 +125,16 @@
 					</tr>
 				</thead>
 				<tbody>
-					<tr>
-						<td>2025-04-15</td>
-						<td>10:00 AM</td>
-						<td>John Doe</td>
-						<td>Sarah</td>
-						<td>Haircut & Styling</td>
-						<td><span class="status-label status-label__open">Open</span></td>
-					</tr>
-					<tr>
-						<td>2025-04-23</td>
-						<td>11:30 AM</td>
-						<td>Jane Smith</td>
-						<td>Mike</td>
-						<td>Color & Highlights</td>
-						<td><span class="status-label status-label__closed">Closed</span></td>
-					</tr>
-					<tr>
-						<td>2025-05-01</td>
-						<td>01:30 PM</td>
-						<td>Julie Johnson</td>
-						<td>Emma</td>
-						<td>Manicure</td>
-						<td><span class="status-label status-label__open">Open</span></td>
-					</tr>
-					<tr>
-						<td>2025-05-01</td>
-						<td>02:30 PM</td>
-						<td>Marie Walsh</td>
-						<td>Emma</td>
-						<td>Pedicure</td>
-						<td><span class="status-label status-label__cancelled">Cancelled</span></td>
-					</tr>
+					{% for appointment in appointments %}
+						<tr>
+							<td>{{ appointment.date }}</td>
+							<td>{{ appointment.start_time.strftime('%I:%M %p') }}</td>
+							<td>{{ appointment.client_name }}</td>
+							<td>{{ appointment.staff_name }}</td>
+							<td>{{ appointment.nbr_services }}</td>
+							<td><span class="status-label status-label__{{ appointment.status }}">{{ appointment.status }}</span></td>
+						</tr>
+					{% endfor %}
 				</tbody>
 			</table>
 		</section>

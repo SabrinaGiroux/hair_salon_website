@@ -36,8 +36,8 @@ class NewAppointment(FlaskForm):
     
     submit = SubmitField('Book Appointment')
 
-class Appointment(FlaskForm):
-    '''Form for registering a new user.'''
+class AppointmentForm(FlaskForm):
+    '''Form for modifying an appointment.'''
     client_fname = StringField(
         "client_fname",
         validators=[
