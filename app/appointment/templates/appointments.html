@@ -10,7 +10,7 @@
 	<section class="appointments">
 		<h1>All appointments </h1>
 		<section class="appointments-filters">
-			<section class="filter-type">
+			<section class="filter-type filter-type__status">
 				<h3>Status</h3>
 				<span class="filter-option">
 					<label for="filter-status__all">All</label>
@@ -29,7 +29,7 @@
 					<input type="checkbox" name="filter-status" value="cancelled" id="filter-status__cancelled">
 				</span>
 			</section>
-			<section class="filter-type">
+			<section class="filter-type filter-type__specialists">
 				<h3>Specialist</h3>
 				{%  for specialist in specialists %}
 					<span class="filter-option">
@@ -38,7 +38,7 @@
 					</span>
 				{% endfor %}
 			</section>
-			<section class="filter-type">
+			<section class="filter-type filter-type__date">
 				<h3>Date Range</h3>
 				<span class="filter-option">
 					<label for="filter-date__all">All</label>
