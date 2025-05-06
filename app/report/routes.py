@@ -2,7 +2,7 @@ from flask import render_template, redirect, url_for, flash
 from flask_login import current_user, login_required
 from models.data_classes import Report, Appointment
 from models.database import db
-from app.report.forms import NewReport
+from app.report.forms import NewReport, ReportForm
 from . import report
 import datetime
 
@@ -98,4 +98,6 @@ def report_details(report_id):
     report_db = db.get_report(f"report_id = {report_id}") 
     report = Report(**{"report_id":report_db[0], "appointment_id":report_db[1], "date":report_db[2], "feedback":report_db[3], "rating":report_db[4], "writer_id":report_db[5]})
 
-    return render_template('report_details.html', report=report)
+    report_form = ReportForm(feedback=report.feedback, rating=report.rating)
+
+    return render_template('report_details.html', report=report, form=report_form)
