@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    Report Details
+{% endblock %}
+
+{% block content %}
+<section id="appointment"> 
+    <form method="post" class="forms-container">
+        {{ form.hidden_tag() }}
+        <section class="report-details">
+                <h1>Report Details</h1>
+                <p>Report ID: {{ report.report_id }} </p>
+                <p><label for="report_feedback">Feedback:</label> {{ form.feedback }}</p>
+                <p><label for="report_rating">Rating:</label> {{ form.rating }}</p>
+        </section>
+
+        <section class="report-buttons">
+            {{ form.submit }}
+            {{ form.delete }}
+        </section>
+    </form>
+</section>
+
+{% endblock %}
