@@ -104,8 +104,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def delete_report(self, cond):
         '''Delete a report from the database'''
@@ -115,18 +117,22 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def update_report(self, fields_values, cond):
         '''Update a report'''
-        qry = f'ALTER TABLE reports SET {fields_values} WHERE {cond}'
+        qry = f'UPDATE reports SET {fields_values} WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     # -----------
     # -- Users --
@@ -190,6 +196,7 @@ class Database:
                 raise psycopg2.IntegrityError("Username or email already exists") from e
             except Exception as e:
                 print(e)
+                return False
 
     def delete_user(self, user_id):
         '''Delete a user from the database'''
@@ -199,8 +206,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def update_user(self, user):
         '''Update a user'''
@@ -221,8 +230,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
 
 
@@ -270,18 +281,22 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def update_appointment(self, fields_values, cond):
         '''Update an appointment'''
-        qry = f'ALTER TABLE appointments SET {fields_values} WHERE {cond}'
+        qry = f'UPDATE appointments SET {fields_values} WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     # --------------
     # -- Services --
