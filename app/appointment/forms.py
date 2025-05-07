@@ -42,7 +42,14 @@ class AppointmentForm(FlaskForm):
         "client_name",
         validators=[
             InputRequired(),
-            Length(min=3, max=15, message="Name must be between 3 and 15 characters"),
+            ReadOnly()
+        ]
+    )
+
+    staff_name = StringField(
+        "staff_name",
+        validators=[
+            InputRequired(),
             ReadOnly()
         ]
     )
