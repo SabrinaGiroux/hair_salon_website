@@ -2,44 +2,56 @@
 
 <!-- page title -->
 {% block title %}
-	Appointment
+	Appointment {{ appointment.id }}
 {% endblock %}
 
 {% block content %}
     <section id="appointment"> 
         <section class="appointment-header">
             <h1> Appointment Details </h1>
-            <span class="status-label status-label__open">Open</span>
+            <span class="status-label status-label__{{ appointment.status }}">{{ appointment.status }}</span>
         </section>
 
         <form method="post" class="forms-container">
             {{ form.hidden_tag() }}
             <section class="appointment-details">
                 <section class="info-group">
-                    <h3>Client Information</h3>
-                    <p><label for="client_fname">First Name:</label> {{ form.client_fname }} </p>
-                    <p><label for="client_lname">Last Name:</label> {{ form.client_lname }} </p>
-                    <p><label for="client_phone">Phone number:</label> {{ form.client_phone }}</p>
-                    <p><label for="client_email">Email:</label> {{ form.client_email }}</p>
+                    <h3>Overall Information</h3>
+                    <p><label for="client_name">Name:</label> {{ form.client_name }} </p>
+                    <p><label for="specialist">Specialist:</label> {{ form.staff_name }}</p>
+                    <p><label for="updated">Last Updated By:</label> {{ form.updated }} </p>
                 </section>
     
                 <section class="info-group">
                     <h3>Appointment Details</h3>
                     <p><label for="date">Date:</label> {{ form.date}}</p>
-                    <p><lable for="time">Time:</lable> {{ form.time }}</p>
+                    <p><lable for="start_time">Time:</lable> {{ form.start_time }}</p>
                     <p><label for="duration">Duration:</label> {{ form.duration }}</p>
                 </section>
     
                 <section class="info-group">
-                    <h3>Service Information</h3>
-                    <p><label for="service">Service:</label> {{ form.service }}</p>
-                    <p><label for="specialist">Specialist:</label> {{ form.specialist }}</p>
-                </section>
-    
-                <section class="info-group">
-                    <h3>Additional Information</h3>
-                    <p><label for="created">Created:</label> {{ form.created }}</p>
-                    <p><label for="updated">Last Updated:</label> {{ form.updated }} </p>
+                    <h3>Services Information</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Price</th>
+                                <th>Duration</th>
+                                <th>Delete service</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for service in services %}
+                                <tr>
+                                    <td>{{ service.service_name }}</td>
+                                    <td>{{ service.service_price }}</td>
+                                    <td>{{ service.service_duration }}</td>
+                                    <td><a href="#">delete</a></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    
                 </section>
             </section>
 
