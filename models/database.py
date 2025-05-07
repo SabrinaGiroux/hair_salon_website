@@ -273,9 +273,10 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def update_appointment(self, fields_values, cond):
+    def update_appointment(self, appointment):
         '''Update an appointment'''
-        qry = f'ALTER TABLE appointments SET {fields_values} WHERE {cond}'
+        cancel_initiator_id = "'" + appointment.cancel_initiator_id + "'" if appointment.cancel_initiator_id else 'NULL'
+        qry = f"UPDATE appointments SET status = '{appointment.status}', approved = '{appointment.approved}', date = '{appointment.date}', start_time = '{appointment.start_time}', duration = '{appointment.duration}', venue = '{appointment.venue}', client_id = '{appointment.client_id}', staff_id = '{appointment.staff_id}', client_name = '{appointment.client_name}', staff_name = '{appointment.staff_name}', nber_services = '{appointment.nbr_services}', update_initiator_id = '{appointment.update_initiator_id}', cancel_initiator_id = {cancel_initiator_id} WHERE appointment_id = {appointment.id}"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)

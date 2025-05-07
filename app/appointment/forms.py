@@ -69,12 +69,6 @@ class AppointmentForm(FlaskForm):
         validators=[ReadOnly(), InputRequired() ]
 	)
     
-    service = SelectField(
-        "service",
-        choices=[('', "--Select service--"),("haircut", "Haircut and Styling"), ("pedicure", "Pedicure"), ("manicure", "Manicure"), ("colour", "Colour and styling"), ("treatment", "Hair treatment")],
-        validators=[InputRequired()]
-    )
-    
     save = SubmitField('Save Changes')
 
     delete = SubmitField('Delete appointment')

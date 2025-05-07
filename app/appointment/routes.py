@@ -1,3 +1,4 @@
+from datetime import timedelta
 import pdb
 from flask import abort, redirect, render_template, flash, url_for
 from flask_login import current_user, login_required
@@ -49,7 +50,7 @@ def user_appointments(user_id = None):
 
     return render_template('appointments.html', appointments = appointments, specialists = specialists)
 
-@appointment.route('/appointment/<int:appointment_id>')
+@appointment.route('/appointment/<int:appointment_id>', methods=['GET', 'POST'])
 @login_required
 def user_appointment(appointment_id):
     ''' renders the home page '''
@@ -66,6 +67,69 @@ def user_appointment(appointment_id):
         services.append(Service(*service_db))
 
     form = AppointmentForm(obj=appointment)
+    if form.validate_on_submit():
+        # Calculate the duration
+        duration_timedelta = timedelta()
+        for service in services:
+            hours = 0
+            minutes = 0
+            just_hours = False
+            just_minutes = False
+            hours_and_minutes = False
+
+            service_duration = service.service_duration.lower()
+            if 'h' in service_duration and 'min' in service_duration:
+                hours_and_minutes = True
+            elif 'h' in service_duration:
+                just_hours = True
+            elif 'min' in service_duration:
+                just_minutes = True
+
+            if just_hours:
+                parts = service_duration.split('h')
+                hours = int(parts[0]) if parts else 0
+                minutes = 0
+            elif just_minutes:
+                parts = service_duration.split('min')
+                minutes = int(parts[0]) if parts else 0
+                hours = 0
+            elif hours_and_minutes:
+                parts = service_duration.split('h')
+                parts[1] = parts[1].replace('min', '')
+                hours = int(parts[0]) if parts else 0
+                minutes = int(parts[1]) if parts[1] else 0
+
+            duration_timedelta += timedelta(hours=hours, minutes=minutes)
+        
+        updated_appointment = Appointment(
+            appointment_id = appointment.id,
+            status = appointment.status,
+            approved = appointment.approved,
+            date = form.date.data,
+            start_time = form.start_time.data,
+            duration = duration_timedelta,
+            venue = appointment.venue,
+            client_id = appointment.client_id,
+            staff_id = appointment.staff_id,
+            client_name = appointment.client_name,
+            staff_name = appointment.staff_name,
+            nbr_services = None,
+            update_initiator_id = current_user.id,
+            cancel_initiator_id = appointment.cancel_initiator_id
+        )
+
+            
+        # Calculate the number of services
+        updated_appointment.nbr_services = len(services)
+
+        try:
+            db.update_appointment(updated_appointment)
+            flash('Appointment updated successfully!', 'success')
+        except Exception as e:
+            flash(f'{e.__str__()}', 'danger')
+            
+        return redirect(url_for('appointment.user_appointments', user_id=current_user.id))
+    
     return render_template('appointment.html', form=form, appointment=appointment, services=services)
 
 @appointment.route('/new')
