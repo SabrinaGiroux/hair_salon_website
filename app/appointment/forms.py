@@ -75,11 +75,6 @@ class AppointmentForm(FlaskForm):
         validators=[InputRequired()]
     )
     
-    updated = StringField(
-        "updated",
-        validators=[ReadOnly()]
-    )
-    
     save = SubmitField('Save Changes')
 
     delete = SubmitField('Delete appointment')
