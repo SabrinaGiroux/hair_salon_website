@@ -141,4 +141,20 @@ class Service:
         self.appointment_id = appointment_id
         self.service_name = service_name
         self.service_duration = service_duration
+
+        # Format the duration
+        total_seconds = int(self.service_duration.total_seconds())
+        minutes = (total_seconds // 60) % 60
+        hours = total_seconds // 3600
+        
+        if hours > 0:
+            if minutes > 0:
+                self.service_duration = f"{hours}h{minutes}min"
+            else:
+                self.service_duration = f"{hours}h"
+        elif minutes > 0:
+            self.service_duration = f"{minutes}min"
+        else:
+            self.service_duration = "0min"
+
         self.service_price = service_price
