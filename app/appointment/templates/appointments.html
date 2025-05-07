@@ -111,19 +111,25 @@
 									<img src="../static/images/filter-desc.svg" class="arrow-down arrow-down__status" alt="arrow pointing down" title="sort descending">
 								</span>
 							</div>
+							<th>
+								<div>
+									<span>Details</span>
+								</div>
+							</th>
 						</th>
 					</tr>
 				</thead>
 				<tbody>
 					{% for appointment in appointments %}
-						<tr>
-							<td>{{ appointment.date }}</td>
-							<td>{{ appointment.start_time.strftime('%I:%M %p') }}</td>
-							<td>{{ appointment.client_name }}</td>
-							<td>{{ appointment.staff_name }}</td>
-							<td>{{ appointment.nbr_services }}</td>
-							<td><span class="status-label status-label__{{ appointment.status }}">{{ appointment.status }}</span></td>
-						</tr>
+					<tr>
+						<td>{{ appointment.date }}</td>
+						<td>{{ appointment.start_time.strftime('%I:%M %p') }}</td>
+						<td>{{ appointment.client_name }}</td>
+						<td>{{ appointment.staff_name }}</td>
+						<td>{{ appointment.nbr_services }}</td>
+						<td><span class="status-label status-label__{{ appointment.status }}">{{ appointment.status }}</span></td>
+						<td><a href="{{ url_for('appointment.user_appointment', appointment_id = appointment.id) }}">See details</a></td>
+					</tr>
 					{% endfor %}
 				</tbody>
 			</table>
