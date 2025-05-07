@@ -29,7 +29,7 @@ CREATE TABLE appointments (
     approved BOOLEAN,
     date DATE,
     start_time TIME,
-    end_date TIME,
+    duration TIME,
     venue VARCHAR(25),
     client_id INT,
     staff_id INT,
@@ -57,9 +57,8 @@ CREATE TABLE services (
     service_id serial primary key,
     appointment_id integer references appointments(appointment_id),
     service_name varchar(35),
-    service_duration numeric,
+    service_duration INTERVAL,
     service_price numeric(5,2),
-    service_materials varchar(35)
 );
 
 CREATE TABLE reports (
