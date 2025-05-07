@@ -3,7 +3,7 @@ from flask import abort, redirect, render_template, flash, url_for
 from flask_login import current_user, login_required
 from . import appointment
 from app.appointment.forms import NewAppointment, AppointmentForm
-from models.data_classes import Appointment
+from models.data_classes import Appointment, Service
 from models.database import Database
 db = Database()
 
@@ -49,11 +49,24 @@ def user_appointments(user_id = None):
 
     return render_template('appointments.html', appointments = appointments, specialists = specialists)
 
-@appointment.route('/<int:appointment_id>')
-def user_appointment():
+@appointment.route('/appointment/<int:appointment_id>')
+@login_required
+def user_appointment(appointment_id):
     ''' renders the home page '''
-    form = AppointmentForm()
-    return render_template('appointment.html', form=form)
+    db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
+    if db_appointment is None:
+        flash('Appointment not found', 'danger')
+        return redirect(url_for('appointment.appointments'))
+    
+    appointment = Appointment(*db_appointment)
+    
+    db_services = db.get_services(f'appointment_id = {appointment_id}')
+    services = []
+    for service_db in db_services:
+        services.append(Service(*service_db))
+
+    form = AppointmentForm(obj=appointment)
+    return render_template('appointment.html', form=form, appointment=appointment, services=services)
 
 @appointment.route('/new')
 def new_appointment():
