@@ -299,7 +299,7 @@ class Database:
 
     def get_service(self, cond):
         '''Returns an service'''
-        qry = f'SELECT * from services1 WHERE {cond}'
+        qry = f'SELECT * from services WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -309,7 +309,7 @@ class Database:
 
     def get_services(self, cond="true"): 
         '''Returns a list of services'''
-        qry = f'SELECT * from services1 WHERE {cond}'
+        qry = f'SELECT * from services WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -320,7 +320,7 @@ class Database:
     def add_service(self, service):
         '''Add an service to the database'''
 
-        qry = f'INSERT INTO services1 (appointment_id, service_name, service_duration, service_price, service_materials) VALUES ({service.appointment_id}, {service.service_name}, {service.service_duration}, {service.service_price}, {service.service_materials})'
+        qry = f'INSERT INTO services (appointment_id, service_name, service_duration, service_price, service_materials) VALUES ({service.appointment_id}, {service.service_name}, {service.service_duration}, {service.service_price}, {service.service_materials})'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
