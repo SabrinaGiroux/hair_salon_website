@@ -38,30 +38,13 @@ class NewAppointment(FlaskForm):
 
 class AppointmentForm(FlaskForm):
     '''Form for modifying an appointment.'''
-    client_fname = StringField(
-        "client_fname",
+    client_name = StringField(
+        "client_name",
         validators=[
             InputRequired(),
-            Length(min=3, max=15, message="Name must be between 3 and 15 characters")
+            Length(min=3, max=15, message="Name must be between 3 and 15 characters"),
+            ReadOnly()
         ]
-    )
-    
-    client_lname = StringField(
-        "client_lname",
-        validators=[
-            InputRequired(),
-            Length(min=3, max=15, message="Name must be between 3 and 15 characters")
-        ]
-    )
-    
-    client_phone = TelField(
-        "client_phone",
-        validators=[InputRequired()]
-    )
-    
-    client_email = EmailField(
-        "client_email",
-        validators=[InputRequired()]
     )
     
     date = DateField(
@@ -69,8 +52,8 @@ class AppointmentForm(FlaskForm):
         validators=[InputRequired()]
 	)
     
-    time = TimeField(
-        "time",
+    start_time = TimeField(
+        "start_time",
         validators=[InputRequired()]
 	)
     
@@ -83,17 +66,6 @@ class AppointmentForm(FlaskForm):
         "service",
         choices=[('', "--Select service--"),("haircut", "Haircut and Styling"), ("pedicure", "Pedicure"), ("manicure", "Manicure"), ("colour", "Colour and styling"), ("treatment", "Hair treatment")],
         validators=[InputRequired()]
-    )
-    
-    hairdresser = SelectField(
-        "hairdresser",
-        choices=[('', "--Select hairdresser--"),("Mike", "Mike"), ("Sarah", "Sarah"), ("Emma", "Emma")],
-        validators=[InputRequired()]
-    )
-    
-    created = StringField(
-        "created",
-        validators=[ReadOnly()]
     )
     
     updated = StringField(
