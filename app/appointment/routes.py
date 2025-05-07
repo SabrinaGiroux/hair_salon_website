@@ -1,17 +1,33 @@
 import pdb
-from flask import render_template, flash
+from flask import abort, redirect, render_template, flash, url_for
+from flask_login import current_user, login_required
 from . import appointment
 from app.appointment.forms import NewAppointment, AppointmentForm
 from models.data_classes import Appointment
 from models.database import Database
 db = Database()
 
-
-''' function that registers the routes for appointment '''
 @appointment.route('/')
-@appointment.route('/<int:user_id>')
-def appointments(user_id = None):
+def appointments():
     ''' renders the appointments page '''
+    appointments = []
+    specialists = []
+
+    for specialist_db in db.get_specialists():
+        specialists.append(specialist_db[0])
+
+    for appointment_db in db.get_appointments():
+        appointments.append(Appointment(*appointment_db))
+
+    return render_template('appointments.html', appointments = appointments, specialists = specialists)
+
+@appointment.route('/<int:user_id>')
+@login_required
+def user_appointments(user_id = None):
+    ''' renders the appointments page for a specific user '''
+    if current_user.id is not user_id:
+        abort(403)
+    
     appointments = []
     specialists = []
 
