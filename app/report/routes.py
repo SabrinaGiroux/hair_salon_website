@@ -71,24 +71,30 @@ def new_report():
     report_form = NewReport()
 
     appointments = []
-    appointments_db = db.get_appointment(f"client_id = {current_user.id} or staff_id = {current_user.id}")
+    appointments_db = db.get_appointments(f"client_id = {current_user.id} or staff_id = {current_user.id}")
 
     if (appointments_db is not None):
-        appointments = Appointment(*appointments_db)
+        for app in appointments_db: 
+            appointments.append(Appointment(*app))
 
     if report_form.validate_on_submit():
         ## Create new report
         fields = f"appointment_id, date, feedback, rating, writer_id"
-        values = f"{report_form.appointment_id}, '{datetime.date.today()}', '{report_form.feedback.data}', '{report_form.rating.data}', 1"
+        values = f"{report_form.appointment_id.data}, '{datetime.date.today()}', '{report_form.feedback.data}', '{report_form.rating.data}', 1"
         
         ## Add it to the database
-        db.add_report(fields, values)
-        flash("Your feedback has been submitted")
+        added = db.add_report(fields, values)
+        if (added):
+            flash("Your feedback has been submitted")
 
-        ## redirect to list of user reports
-        return redirect(url_for("report.user_reports", user_id='1'))
+            ## redirect to list of user reports
+            return redirect(url_for("report.user_reports", user_id='1'))
+        else:
+            flash("There was a server error and your report was not submitted")
 
     return render_template('new_report.html', form=report_form, appointments=appointments)
+
+
 
 @report.route("/<int:report_id>", methods=["GET","POST"])
 @login_required
