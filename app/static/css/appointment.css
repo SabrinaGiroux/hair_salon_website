@@ -53,3 +53,8 @@
 	justify-content: center;
 	gap: 3rem;
 }
+
+.add-service{
+	display: grid;
+	place-items: center;
+}
