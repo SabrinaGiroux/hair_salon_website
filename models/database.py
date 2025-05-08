@@ -307,6 +307,16 @@ class Database:
             except Exception as e:
                 print(e)
                 return False
+            
+    def get_appointments_without_report(self, cond="true"): 
+        '''Returns a list of appointments without a report'''
+        qry = f'SELECT a.* from appointments as a LEFT JOIN reports as r on a.appointment_id = r.appointment_id WHERE r.appointment_id is null and {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
+            except Exception as e:
+                print(e)
 
     # --------------
     # -- Services --
