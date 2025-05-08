@@ -151,7 +151,9 @@ def delete_service(appointment_id, service_id):
         refresh_db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
         refresh_appointment = Appointment(*refresh_db_appointment)
 
-        refresh_appointment.duration = calculateAppointmentDuration(refresh_appointment)
+        (new_duration, new_nbr_services) = calculateAppointmentDurationAndServices(refresh_appointment)
+        refresh_appointment.duration = new_duration
+        refresh_appointment.nbr_services = new_nbr_services
 
         db.update_appointment(refresh_appointment)
         flash('Service deleted successfully!', 'success')
@@ -159,7 +161,7 @@ def delete_service(appointment_id, service_id):
 
     return render_template('delete_service.html', appointment=appointment, service=service, form=form)
 
-def calculateAppointmentDuration(appointment):
+def calculateAppointmentDurationAndServices(appointment):
         db_services = db.get_services(f'appointment_id = {appointment.id}')
         services = []
         for service_db in db_services:
@@ -196,4 +198,8 @@ def calculateAppointmentDuration(appointment):
                 minutes = int(parts[1]) if parts[1] else 0
 
             duration_timedelta += timedelta(hours=hours, minutes=minutes)
-        return duration_timedelta
+
+        # Calculate the number of services
+        nbr_services = len(services)
+
+        return (duration_timedelta, nbr_services)
