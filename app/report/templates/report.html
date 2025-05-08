@@ -10,29 +10,38 @@
     <form method="post" class="forms-container">
         {{ form.hidden_tag() }}
         <section class="report-details">
-                <h1>Report {{report.report_id}}</h1>
-                <p><label for="report_appointment_id">Appointment id:</label> {{ report.report_id }}</p>
-                <p><label for="report.writer_id">Created by:</label> {{ report.writer_id }}</p>
-                <p><label for="report_feedback">Feedback:</label> {{ form.feedback }}</p>
-                <p><label for="report_rating">Rating:</label> 
-                    <div id="star-rating">
-                        {% for choice in form.rating%}
-                            <span class="star"> 
-                                {{ render_field(choice, class="star-radio") }}
-                                <img src="{{ url_for('static', filename='images/star.svg') }}" class="star-icon" id='icon-{{choice.id}}'>
-                            </span> 
-                        {% endfor %}
-                    </div>
-                </p>
+            <h1>Report {{report.report_id}}</h1>
+                <div class="form-group">
+                    <label for="report_appointment_id">Appointment id:</label> <p>{{ report.report_id }}</p>
+                </div>
+                <div class="form-group">
+                    <label for="report_writer_id">Created by:</label> <p> {{writer.username}} </p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="report_feedback">Feedback:</label> <p>{{ form.feedback }}</p>
+                </div>
+                <div class="form-group">
+                    <label for="report-rating">Rating:  <p id="report-rating"> ({{report.rating}}/5) </p></label> 
+                        <div id="star-rating">
+                            {% for choice in form.rating%}
+                                <span class="star"> 
+                                    {{ render_field(choice, class="star-radio") }}
+                                    <img src="{{ url_for('static', filename='images/star.svg') }}" alt="rating-{{choice.data}}" class="star-icon" id='icon-{{choice.id}}'>
+                                </span> 
+                            {% endfor %}
+                           
+                        </div>
+                </div>
+               
         </section>
 
         <section class="report-button">
             {{ form.save }}
-        </section>
-        <form action="{{url_for('report.delete_report')}}"> 
-            <button> Delete report </button>
-        </form>
-       
+        </section>       
+    </form>
+    <form action="{{url_for('report.delete_report')}}"> 
+        <button> Delete report </button>
     </form>
 </section>
 
