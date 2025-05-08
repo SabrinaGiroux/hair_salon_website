@@ -19,7 +19,6 @@ export function toggleStar() {
         
     )
     
-
     function resetStarIcons(){
         starIcons.forEach(star => {
             star.src="../static/images/star.svg"
@@ -28,3 +27,40 @@ export function toggleStar() {
     }
 }
     
+export function checkAppointment(){
+    let select = document.getElementById("appointment-select")
+    let reportForm = document.getElementById("new-report-form")
+    let selectOptions = document.getElementsByClassName("appointment-option")
+
+    let userType = document.getElementById("user-type").textContent
+    
+    let appointmentMsg = document.getElementById('new-report-title')
+    let clientMsg = document.getElementById('client-msg')
+    let staffMsg = document.getElementById('staff-msg')
+    let hiddenAppointmentField = document.getElementById('appointment_id')
+    
+
+    select.addEventListener('change', (event)=> {
+        reportForm.style.display = 'flex'
+
+        let option = selectOptions[select.selectedIndex-1]
+        let date = option.dataset.date
+        let name = ""
+        
+        if (userType.trim() == "client"){
+            name = "with " + option.dataset.staff
+            clientMsg.textContent = `How was your appointment ${name} on ${date}?`
+            clientMsg.style.display = 'block'
+        }
+        else if (userType.trim() == "staff"){
+            name = "with " + option.dataset.client
+            staffMsg.textContent = `How was your appointment ${name} on ${date}?`
+            staffMsg.style.display = 'block'
+        }
+
+
+
+        hiddenAppointmentField.value = option.id
+        appointmentMsg.textContent = `Appointment ${option.id}`
+    })
+}
