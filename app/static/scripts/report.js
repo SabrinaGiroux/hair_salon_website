@@ -3,16 +3,20 @@
 export function toggleStar() {
     let starIcons = document.querySelectorAll('.star-icon')
     let starRadios = document.querySelectorAll('.star-radio')
+    let reportRating = document.getElementById('report-rating')
 
-    starRadios.forEach(radio => 
+    starRadios.forEach((radio, index) => 
         radio.addEventListener('click', ()=>{
             resetStarIcons()
-            // find appropiate star
-            let starIcon = document.getElementById("icon-"+radio.id)
-            starIcon.src="../static/images/star-filled.svg"
-            starIcon.style.opacity='100%'
-        
+  
+            // fill in each star from clicked index to index 0
+            for(let i=index+1; i>0, i--;){
+                starIcons[i].src="../static/images/star-filled.svg"
+                starIcons[i].style.opacity='100%'
+            }
+            reportRating.textContent = `(${starRadios[index].value}/5)`
         })
+        
     )
     
 
