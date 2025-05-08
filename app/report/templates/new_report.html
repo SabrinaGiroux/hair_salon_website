@@ -6,14 +6,13 @@
 {% endblock %}
 
 {% block content %}
-    <section id="report"> 
+    <section id="new-report"> 
         <h1> Submit your feedback </h1>
-        <section class="new-report-sections">
-            <div class="form-group">
+        <section class="new-report-sections" id="choose-appointment-section">
             <h3> Select an appointment:</h3>
-
+            <div class="form-group">
             {% if appointments | length == 0 %}
-                <p> You have not had any appointments yet. </p>
+                <p> You have no appointments you can submit a report for.</p>
             {% else %} 
             <select id="appointment-select">
                 <option disabled selected> -- Choose what appointment you'd like to give feedback on --</option>
@@ -25,7 +24,7 @@
         </div>
         </section>
 
-        <section class="new-report-sections" >
+        <section class="new-report-sections" id="new-report-info">
             <p id="user-type" hidden> {{current_user.user_type}} </p>
             <h3 id="new-report-title"> </h3> 
             <p class="report-msg" id="client-msg"> </p>

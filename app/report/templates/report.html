@@ -9,7 +9,6 @@
 <section id="report"> 
     <form method="post" class="forms-container">
         {{ form.hidden_tag() }}
-        <section class="report-details">
             <h1>Report {{report.report_id}}</h1>
                 <div class="form-group">
                     <label for="report_appointment_id">Appointment id:</label> <p>{{ report.report_id }}</p>
@@ -19,7 +18,7 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="report_feedback">Feedback:</label> <p>{{ form.feedback }}</p>
+                    <label for="report_feedback">Feedback:</label> <p>{{ render_field(form.feedback) }}</p>
                 </div>
                 <div class="form-group">
                     <label for="report-rating">Rating:  <p id="report-rating"> ({{report.rating}}/5) </p></label> 
@@ -33,16 +32,13 @@
                            
                         </div>
                 </div>
-               
-        </section>
-
-        <section class="report-button">
-            {{ form.save }}
-        </section>       
+    <div id="report-buttons">
+        {{ render_field(form.save, class="report-button") }}      
     </form>
     <form action="{{url_for('report.delete_report', report_id=report.report_id)}}"> 
-        <button> Delete report </button>
+        <button class="report-button"> Delete report </button>
     </form>
+    </div>  
 </section>
 
 {% endblock %}

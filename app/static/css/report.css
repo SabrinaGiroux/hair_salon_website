@@ -1,10 +1,21 @@
-#report {
+#report, #new-report, #report-summary {
     max-width: 800px;
     margin: 2rem auto;
     padding: 2rem;
     background: white;
     border-radius: 8px;
     box-shadow: 0 2px 10px var(--shadow-color);
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+#report {
+    align-items: center;
+}
+
+#report-summary a {
+    text-decoration: none;
 }
 
 
@@ -17,7 +28,7 @@
 
 .new-report-sections {
     max-width: 100%;
-    border: 1px solid blue;
+    border: 1px solid var(--shadow-color);
 }
 
 #report-list {
@@ -75,13 +86,61 @@
     gap: 1em;
 }
 
+#new-report-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+}
+
 #new-report-form {
+    border: 1px solid black;
+    min-width: 50%;
     display: none;
     flex-direction: column;
     align-items: center;
     gap: 0.5em;
+    padding: 1em;
 }
 
 .report-msg {
     display: none;
+}
+
+textarea {
+    min-width: 100px;
+    min-height: 25px;
+    max-height: 200px;
+    max-width: 400px;
+    font-size:medium;
+}
+#choose-appointment-section {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+
+}
+
+#appointments-reports {
+    display: flex;
+    justify-content: center;
+    gap: 10em;
+}
+
+#appointment-details {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#report-buttons {
+    display: flex;
+}
+
+.report-button {
+    height: 50px;
+    width: 134px;
+    padding: 0;
+    border: 2px solid var(--light-gray);
 }
