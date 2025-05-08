@@ -6,8 +6,15 @@
 {% endblock %}
 
 {% block content %}
-    <section id="user-reports"> 
-        <table> 
+    <section id="reports"> 
+        <h1> Reports </h1> 
+        {% if reports | length == 0 %}
+            <span>
+                You currently have not provided any feedback. To help us improve, <a href="{{url_for("report.new_report")}}"> create a report  </a> or <a href="{{url_for('appointment.new_appointment')}}"> book an appointment </a> with one of professionals!
+            </span>
+
+        {% else %}
+        <table id="report-list"> 
             <thead>
 
                 <tr>
@@ -25,5 +32,9 @@
             </tbody>
            
         </table>
+        <form action="{{url_for('report.new_report')}}">
+            <button> Create new report </button> 
+        </form>
+        {% endif %}
     </section>
 {% endblock %}

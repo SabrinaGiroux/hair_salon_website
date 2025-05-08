@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% from "_formhelpers.html" import render_field %}
+
+{% block title %}
+    Report {{report.report_id}}
+{% endblock %}
+
+{% block content %}
+<section id="report"> 
+    <form method="post" class="forms-container">
+        {{ form.hidden_tag() }}
+            <h1>Report {{report.report_id}}</h1>
+                <div class="form-group">
+                    <label for="report_appointment_id">Appointment id:</label> <p>{{ report.report_id }}</p>
+                </div>
+                <div class="form-group">
+                    <label for="report_writer_id">Created by:</label> <p> {{writer.username}} </p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="report_feedback">Feedback:</label> <p>{{ render_field(form.feedback) }}</p>
+                </div>
+                <div class="form-group">
+                    <label for="report-rating">Rating:  <p id="report-rating"> ({{report.rating}}/5) </p></label> 
+                        <div id="star-rating">
+                            {% for choice in form.rating%}
+                                <span class="star"> 
+                                    {{ render_field(choice, class="star-radio") }}
+                                    <img src="{{ url_for('static', filename='images/star.svg') }}" alt="rating-{{choice.data}}" class="star-icon" id='icon-{{choice.id}}'>
+                                </span> 
+                            {% endfor %}
+                           
+                        </div>
+                </div>
+    <div id="report-buttons">
+        {{ render_field(form.save, class="report-button") }}      
+    </form>
+    <form action="{{url_for('report.delete_report', report_id=report.report_id)}}"> 
+        <button class="report-button"> Delete report </button>
+    </form>
+    </div>  
+</section>
+
+{% endblock %}

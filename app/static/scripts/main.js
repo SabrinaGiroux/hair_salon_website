@@ -1,5 +1,14 @@
 import { setupTabs } from './admin.js';
+import { toggleStar, checkAppointment } from './report.js';
 import { checkPhoneNumber, checkProfileFields } from './authentication.js';
+
+
+if (window.location.pathname.includes("report")){
+	toggleStar()
+	if (window.location.pathname.includes("new")){
+		checkAppointment()
+	}
+}
 
 if (window.location.pathname.includes("admin")) {
 	setupTabs();
