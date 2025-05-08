@@ -10,6 +10,7 @@
     <section id="delete-report"> 
 
         <h3> Are you sure you'd like to delete this report? </h3> 
+        <div id="delete-options"> 
         <form action="{{url_for('report.report_details', report_id=report.report_id)}}"> 
             <button> No (Keep this Report) </button>
         </form>
@@ -17,5 +18,6 @@
         <form method="POST"> 
             <button> Yes (Delete this Report) </button>
         </form>
+        </div>
     </section>
 {% endblock %}

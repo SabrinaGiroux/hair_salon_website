@@ -23,6 +23,20 @@
     max-width: 900px;
 }
 
+#delete-report {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5em;
+    align-items: center;
+}
+
+#delete-options {
+    display: flex; 
+    gap: 1.5em;
+}
+
 #star-rating {
     display: flex;
     gap: 0.5em;
