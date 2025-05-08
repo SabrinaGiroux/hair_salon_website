@@ -45,7 +45,7 @@
                                     <td>{{ service.service_name }}</td>
                                     <td>{{ service.service_price }}</td>
                                     <td>{{ service.service_duration }}</td>
-                                    <td><a href="#">delete</a></td>
+                                    <td><a href="{{ url_for('appointment.delete_service', appointment_id=appointment.id, service_id=service.id) }}">delete</a></td>
                                 </tr>
                             {% endfor %}
                         </tbody>

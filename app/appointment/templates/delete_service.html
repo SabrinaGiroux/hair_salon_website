@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="delete-service">
+	<h1>Delete service</h1>
+
+	<p>
+		Please confirm that you wish to delete the <strong><em>{{ service.service_name }}</em></strong> service from the appointment.
+	</p>
+
+	<section>
+		<button onclick="history.back()">No, Go Back</button>
+		<form method="post">
+			{{ form.delete }}
+		</form>
+	</section>
+</section>
+{% endblock %}

@@ -3,7 +3,7 @@ import pdb
 from flask import abort, redirect, render_template, flash, url_for
 from flask_login import current_user, login_required
 from . import appointment
-from app.appointment.forms import NewAppointment, AppointmentForm
+from app.appointment.forms import NewAppointment, AppointmentForm, DeleteService
 from models.data_classes import Appointment, Service
 from models.database import Database
 db = Database()
@@ -137,3 +137,21 @@ def new_appointment():
     ''' renders the home page '''
     form = NewAppointment()
     return render_template('new_appointment.html', form=form)
+
+@appointment.route("/appointment/<int:appointment_id>service/delete/<int:service_id>", methods=['GET', 'POST'])
+def delete_service(appointment_id, service_id):
+    db_service = db.get_service(f'service_id = {service_id}')
+    service = Service(*db_service)
+    db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
+    appointment = Appointment(*db_appointment)
+
+    form = DeleteService()
+    if form.is_submitted():
+        db.delete_service(service_id)
+        refresh_db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
+        refresh_appointment = Appointment(*refresh_db_appointment)
+        db.update_appointment(refresh_appointment)
+        flash('Service deleted successfully!', 'success')
+        return redirect(url_for('appointment.user_appointment', appointment_id=service.appointment_id))
+
+    return render_template('delete_service.html', appointment=appointment, service=service, form=form)

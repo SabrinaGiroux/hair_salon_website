@@ -328,6 +328,17 @@ class Database:
                 self.__connection.commit()
             except Exception as e:
                 print(e)
+    
+    def delete_service(self, service_id):
+        '''Delete a service from the database'''
+
+        qry = f'DELETE FROM services WHERE service_id = {service_id}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
 
 # ===========================================================================
 # Run 'python -m models.database' to update our database structure

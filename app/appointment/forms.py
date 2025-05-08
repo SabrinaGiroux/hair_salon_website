@@ -72,3 +72,6 @@ class AppointmentForm(FlaskForm):
     save = SubmitField('Save Changes')
 
     delete = SubmitField('Delete appointment')
+
+class DeleteService(FlaskForm):
+    delete = SubmitField('Yes, Delete service')
