@@ -33,23 +33,24 @@ def user_reports(user_id):
     return render_template('reports.html', reports=reports)
 
 
-@report.route('/<int:appointment_id>/feedback')
+@report.route('/<int:appointment_id>/summary')
+@login_required
 def report_summary(appointment_id):
     ''' renders the individual report page with both the hairdresser and client report'''
     reports=[]
 
     appointment_db = db.get_appointment(f"appointment_id = {appointment_id}")
-    current_appointment = Appointment(**{"appointment_id":appointment_db[0],"status":appointment_db[1], "approved":appointment_db[2],
-                                       "date":appointment_db[3], "start_time":appointment_db[4], "end_time":appointment_db[5], "venue":appointment_db[6],
-                                       "client_id": appointment_db[7], "staff_id":appointment_db[8], "client_name":appointment_db[9], "staff_name":appointment_db[10], 
-                                       "nbr_services": appointment_db[11], "update_initiator_id":appointment_db[12], "cancel_initiator_id":appointment_db[13]})
 
+    if appointment_db is None:
+        abort(404, "Appointment not found!")
+
+    current_appointment = Appointment(*appointment_db)
 
 
     # Get a list includes both the client and hairdresser feedback
     reports_db = db.get_reports(f"appointment_id = {appointment_id}") 
     for report in reports_db:
-        reports.append(Report(**report))
+        reports.append(Report(*report))
 
     # Get both client and hairdresser report seperately
     client_report = None
@@ -62,7 +63,7 @@ def report_summary(appointment_id):
             client_report = report
 
 
-    return render_template('appointment_reports.html', client=client_report, staff=staff_report)
+    return render_template('appointment_reports.html', app=current_appointment, client=client_report, staff=staff_report)
 
 @report.route('/new_report', methods=["GET","POST"])
 @login_required
@@ -70,12 +71,14 @@ def new_report():
     ''' renders the page to create a new report'''
     report_form = NewReport()
 
+    ## get a list of appointments
     appointments = []
-    appointments_db = db.get_appointments(f"client_id = {current_user.id} or staff_id = {current_user.id}")
+    appointments_db = db.get_appointments_without_report(f"(a.client_id = {current_user.id} or a.staff_id = {current_user.id})")
 
     if (appointments_db is not None):
         for app in appointments_db: 
             appointments.append(Appointment(*app))
+
 
     if report_form.validate_on_submit():
         ## Create new report
