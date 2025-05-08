@@ -14,6 +14,11 @@
     gap: 1em;
 }
 
+.new-report {
+    max-width: 100%;
+    border: 1px solid blue;
+}
+
 #report-list {
     max-width: 900px;
 }
@@ -55,3 +60,6 @@
     gap: 1em;
 }
 
+#new-report-form {
+    display: none;
+}

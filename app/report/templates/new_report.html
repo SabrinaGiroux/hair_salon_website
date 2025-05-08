@@ -8,26 +8,44 @@
 {% block content %}
     <section id="report"> 
         <h1> Submit your feedback </h1>
-        <span>
-            <select>
+        <section class="new-report">
+            <div class="form-group">
+            <h3> Select an appointment:</h3>
+
+            {% if appointments | length == 0 %}
+                <p> You have not had any appointments yet. </p>
+            {% else %}
+            <select id="appointment-select">
                 {% for app in appointments %}
                     <option id="appointment_id"> {{app.client_name}} on {{app.date}} with {{app.staff_name}}</option>
                 {% endfor %}
             </select>
-        </span>
-        <form method="post">
+            {% endif %}
+        </div>
+        </section>
+
+        <section class="new-report"> 
+        <form method="post" id="new-report-form">
             {{form.hidden_tag()}}
-                <p> Please select your appointment first </p>
-            {{ render_field(form.feedback) }}
-            <div id="star-rating">
-                {% for choice in form.rating%}
-                    <span class="star"> 
-                        {{ render_field(choice, class="star-radio") }}
-                        <img src="{{ url_for('static', filename='images/star.svg') }}" class="star-icon">
-                    </span> 
-                {% endfor %}
-            </div>
-            {{ render_field(form.submit) }}
+                
+                <div class="form-group">
+                    <label for="report-feedback">Feedback:</label> {{ render_field(form.feedback)}}
+                </div>
+                <div class="form-group">
+                    <label for="report-rating">Rating: <p id="report-rating">  </p></label> 
+                    <div id="star-rating">
+                        {% for choice in form.rating%}
+                            <span class="star"> 
+                                {{ render_field(choice, class="star-radio") }}
+                                <img src="{{ url_for('static', filename='images/star.svg') }}" alt="rating-{{choice.data}}" class="star-icon" id='icon-{{choice.id}}'>
+                            </span> 
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="form-group">
+                    {{ render_field(form.submit) }}
+                </div>
         </form>
+        </section>
     </section>
 {% endblock %}
