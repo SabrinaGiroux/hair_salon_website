@@ -17,21 +17,21 @@ class Report:
 
 class Appointment:
     ''' Class representing a appointment'''
-    def __init__(self, **kwargs):
-        self.appointment_id = kwargs.get("appointment_id")
-        self.status = kwargs.get("status")
-        self.approved = kwargs.get("approved")
-        self.date = kwargs.get("date")
-        self.start_time = kwargs.get("start_time")
-        self.end_time = kwargs.get("end_time")
-        self.venue = kwargs.get("venue")
-        self.client_id = kwargs.get("client_id")
-        self.staff_id = kwargs.get("staff_id")
-        self.client_name = kwargs.get("client_name")
-        self.staff_name = kwargs.get("staff_name")
-        self.nbr_services = kwargs.get("nbr_services")
-        self.update_initiator_id = kwargs.get("update_initiator_id")
-        self.cancel_initiator_id = kwargs.get("cancel_initiator_id")
+    def __init__(self, appointment_id, status, approved, date, start_time, end_time, venue, client_id, staff_id, client_name, staff_name, nbr_services, update_initiator_id, cancel_initiator_id):
+        self.appointment_id = appointment_id
+        self.status = status
+        self.approved = approved
+        self.date = date
+        self.start_time = start_time
+        self.end_time = end_time
+        self.venue = venue
+        self.client_id = client_id
+        self.staff_id = staff_id
+        self.client_name = client_name
+        self.staff_name = staff_name
+        self.nbr_services = nbr_services
+        self.update_initiator_id = update_initiator_id
+        self.cancel_initiator_id = cancel_initiator_id
 
 # ------------------- User class -----------------
 class User (UserMixin):

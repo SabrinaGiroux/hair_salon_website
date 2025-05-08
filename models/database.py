@@ -133,6 +133,16 @@ class Database:
             except Exception as e:
                 print(e)
                 return False
+            
+    def get_report_writer(self, report_id):
+        '''Returns a report'''
+        qry = f'SELECT u.* FROM users as u JOIN reports as r on r.writer_id = u.user_id WHERE r.report_id = {report_id}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchone()
+            except Exception as e:
+                print(e)
 
     # -----------
     # -- Users --
@@ -297,6 +307,16 @@ class Database:
             except Exception as e:
                 print(e)
                 return False
+            
+    def get_appointments_without_report(self, cond="true"): 
+        '''Returns a list of appointments without a report'''
+        qry = f'SELECT a.* from appointments as a LEFT JOIN reports as r on a.appointment_id = r.appointment_id WHERE r.appointment_id is null and {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
+            except Exception as e:
+                print(e)
 
     # --------------
     # -- Services --

@@ -1,6 +1,6 @@
 
 from flask_wtf import FlaskForm
-from wtforms import TextAreaField, SubmitField, RadioField
+from wtforms import TextAreaField, SubmitField, RadioField, HiddenField
 from wtforms.validators import InputRequired, Optional, NumberRange
 
 class NewReport(FlaskForm):
@@ -15,8 +15,10 @@ class NewReport(FlaskForm):
          validators=[InputRequired()],
          choices=[("1", " "), ("2", " "), ("3", " "), ("4", " "), ("5", " ")]
     )
+
+    appointment_id = HiddenField('appointment_id')
     
-    submit = SubmitField('Submit')
+    submit = SubmitField('Submit report')
 
 class ReportForm(FlaskForm):
     '''Form for updating/modifying report.'''
@@ -31,5 +33,4 @@ class ReportForm(FlaskForm):
         choices=[("1", " "), ("2", " "), ("3", " "), ("4", " "), ("5", " ")]
     )
     
-    submit = SubmitField('Save changes')
-    delete = SubmitField('Delete report')
+    save = SubmitField('Save changes')
