@@ -128,7 +128,7 @@ def user_appointment(appointment_id):
         except Exception as e:
             flash(f'{e.__str__()}', 'danger')
             
-        return redirect(url_for('appointment.user_appointments', user_id=current_user.id))
+        return redirect(url_for('appointment.user_appointment', appointment_id=appointment.id))
     
     return render_template('appointment.html', form=form, appointment=appointment, services=services)
 
@@ -150,8 +150,50 @@ def delete_service(appointment_id, service_id):
         db.delete_service(service_id)
         refresh_db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
         refresh_appointment = Appointment(*refresh_db_appointment)
+
+        refresh_appointment.duration = calculateAppointmentDuration(refresh_appointment)
+
         db.update_appointment(refresh_appointment)
         flash('Service deleted successfully!', 'success')
         return redirect(url_for('appointment.user_appointment', appointment_id=service.appointment_id))
 
     return render_template('delete_service.html', appointment=appointment, service=service, form=form)
+
+def calculateAppointmentDuration(appointment):
+        db_services = db.get_services(f'appointment_id = {appointment.id}')
+        services = []
+        for service_db in db_services:
+            services.append(Service(*service_db))
+        
+        duration_timedelta = timedelta()
+        for service in services:
+            hours = 0
+            minutes = 0
+            just_hours = False
+            just_minutes = False
+            hours_and_minutes = False
+
+            service_duration = service.service_duration.lower()
+            if 'h' in service_duration and 'min' in service_duration:
+                hours_and_minutes = True
+            elif 'h' in service_duration:
+                just_hours = True
+            elif 'min' in service_duration:
+                just_minutes = True
+
+            if just_hours:
+                parts = service_duration.split('h')
+                hours = int(parts[0]) if parts else 0
+                minutes = 0
+            elif just_minutes:
+                parts = service_duration.split('min')
+                minutes = int(parts[0]) if parts else 0
+                hours = 0
+            elif hours_and_minutes:
+                parts = service_duration.split('h')
+                parts[1] = parts[1].replace('min', '')
+                hours = int(parts[0]) if parts else 0
+                minutes = int(parts[1]) if parts[1] else 0
+
+            duration_timedelta += timedelta(hours=hours, minutes=minutes)
+        return duration_timedelta
