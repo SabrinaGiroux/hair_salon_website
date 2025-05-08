@@ -1,6 +1,6 @@
 from flask import render_template, redirect, url_for, flash, abort
 from flask_login import current_user, login_required
-from models.data_classes import Report, Appointment
+from models.data_classes import Report, Appointment, User
 from models.database import db
 from app.report.forms import NewReport, ReportForm
 from . import report
@@ -70,6 +70,12 @@ def new_report():
     ''' renders the page to create a new report'''
     report_form = NewReport()
 
+    appointments = []
+    appointments_db = db.get_appointment(f"client_id = {current_user.id} or staff_id = {current_user.id}")
+
+    if (appointments_db is not None):
+        appointments = Appointment(*appointments_db)
+
     if report_form.validate_on_submit():
         ## Create new report
         fields = f"appointment_id, date, feedback, rating, writer_id"
@@ -82,7 +88,7 @@ def new_report():
         ## redirect to list of user reports
         return redirect(url_for("report.user_reports", user_id='1'))
 
-    return render_template('new_report.html', form=report_form)
+    return render_template('new_report.html', form=report_form, appointments=appointments)
 
 @report.route("/<int:report_id>", methods=["GET","POST"])
 @login_required
@@ -95,6 +101,7 @@ def report_details(report_id):
         abort(404, description="Report not found")
     
     report = Report(*report_db)
+    writer = User(*db.get_report_writer(report.report_id))
 
     report_form = ReportForm(feedback=report.feedback, rating=report.rating)
 
@@ -111,10 +118,18 @@ def report_details(report_id):
             flash("There was an error updating your report")
 
 
-    return render_template('report.html', report=report, form=report_form)
+    return render_template('report.html', report=report, form=report_form, writer=writer)
 
 
-@report.route("/delete")
+@report.route("/delete/<int:report_id>")
 @login_required
 def delete_report(report_id):
     ''' shows a page to delete your report'''
+    report_db = db.get_report(f"report_id = {report_id}")
+
+    if report_db is None:
+        abort(404, "could not find report")
+
+    report = Report(*report_db)
+
+    return render_template('delete_report.html', report=report)
