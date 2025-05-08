@@ -8,26 +8,34 @@
 {% block content %}
     <section id="report"> 
         <h1> Submit your feedback </h1>
-        <section class="new-report">
+        <section class="new-report-sections">
             <div class="form-group">
             <h3> Select an appointment:</h3>
 
             {% if appointments | length == 0 %}
                 <p> You have not had any appointments yet. </p>
-            {% else %}
+            {% else %} 
             <select id="appointment-select">
+                <option disabled selected> -- Choose what appointment you'd like to give feedback on --</option>
                 {% for app in appointments %}
-                    <option id="appointment_id"> {{app.client_name}} on {{app.date}} with {{app.staff_name}}</option>
+                    <option id="{{app.appointment_id}}" data-date="{{app.date}}" data-staff="{{app.staff_name}}" data-client="{{app.client_name}}" value="{{app.appointment_id}}"class="appointment-option"> {{app.client_name}} on {{app.date}} with {{app.staff_name}}</option>
                 {% endfor %}
             </select>
             {% endif %}
         </div>
         </section>
 
-        <section class="new-report"> 
+        <section class="new-report-sections" >
+            <p id="user-type" hidden> {{current_user.user_type}} </p>
+            <h3 id="new-report-title"> </h3> 
+            <p class="report-msg" id="client-msg"> </p>
+            <p class="report-msg" id="staff-msg"> </p>
+        </section>
+
+        <section class="new-report-sections">
         <form method="post" id="new-report-form">
             {{form.hidden_tag()}}
-                
+                {{render_field(form.appointment_id)}}
                 <div class="form-group">
                     <label for="report-feedback">Feedback:</label> {{ render_field(form.feedback)}}
                 </div>
