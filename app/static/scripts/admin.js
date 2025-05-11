@@ -6,13 +6,18 @@ export function setupTabs() {
         button.addEventListener('click', (event)=>{
             hide_tabs()
             let currentTab = document.getElementById("tab-"+event.currentTarget.id)
-            currentTab.style.display='flex' 
+            currentTab.classList.add('active');
+            button.classList.add('selected');
+        
         })
     })
     
     function hide_tabs(){
         tabs.forEach((tab)=>{
-            tab.style.display='none' 
+            tab.classList.remove('active');
+        })
+        tab_buttons.forEach(button=>{
+            button.classList.remove('selected');
         })
     }    
 } 

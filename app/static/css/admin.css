@@ -1,9 +1,16 @@
 .tab {
     display: none;
+    max-width: 95%;
+    overflow: scroll;
 }
 
-#tab-clients {
-    display: flex;
+.tab.active {
+    display: block;
+}
+
+.tab-button {
+    background-color: var(--light-blue);
+    border: 1px solid var(--navy)
 }
 
 #block-button {
@@ -16,4 +23,19 @@
 
 #warning-button {
     background-color: rgb(247, 186, 128);
+}
+
+#list-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#list-options {
+    display: flex;
+    justify-content: space-between;
+}
+
+.selected {
+    background-color: var(--light-yellow);
 }
