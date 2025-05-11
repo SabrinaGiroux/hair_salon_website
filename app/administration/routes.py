@@ -3,6 +3,7 @@ from . import admin
 from models.database import db
 from flask_login import login_required, current_user
 from app.authentication.forms import ProfileForm
+from app.administration.forms import CreateUserForm
 from models.data_classes import User, Appointment, Service
 
 @admin.route('/admin')
@@ -176,7 +177,45 @@ def create_user():
     if current_user.user_type != 'admin_super':
         abort(403)
 
-    return render_template("sign_up.html")
+    form = CreateUserForm()
+
+    if form.validate_on_submit():
+        # The below code is mostly copied from authentication.sign_up
+        # Check if the username already exists
+        existing_user = db.get_user_by_username(form.username.data)
+        if existing_user:
+            flash('Username already exists. Please choose a different one.', 'error')
+            return redirect(url_for('admin.create_user'))
+        # Create a new user object
+        user_type = form.user_type.data
+        new_user = User(
+            id = None,  # ID will be set by the database
+            is_signed_in = 1,
+            user_type = user_type,
+            access_level = 0,
+            username = form.username.data,
+            email = form.email.data,
+            name = None,
+            profile_image = None,
+            password = None, 
+            phone_number = None,
+            address = None,
+            age = None
+        )
+
+        new_user.set_password(form.password.data)
+
+        try:
+            db.add_user(new_user)
+        except Exception as e:
+            flash('Error creating account. Please try again.', 'error')
+            return redirect(url_for('authentication.sign_up'))
+        
+        flash('Account created successfully. ', 'success')
+        return redirect(url_for('admin.admin_panel'))
+
+
+    return render_template("new_user.html", form=form)
 
 @admin.route("/admin/profile/<int:id>",  methods=["POST", "GET"])
 @login_required
@@ -190,7 +229,7 @@ def profile(id):
         abort(404)
         
     user = User(*user_db)
-    
+
     form = ProfileForm(obj=user)
 
     return render_template("profile.html", form=form)

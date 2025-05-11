@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+<!-- page title -->
+{% block title %}
+	Create a user
+{% endblock %}
+
+<!-- page content -->
+{% block content %}
+	<section class="auth-section">
+		<section class="auth-container">
+			<h2>Create an account</h2>
+			<form method="post" class="forms-container">
+				{{ form.hidden_tag() }}
+                <label for="username">User Type</label>
+                {{ form.user_type}}
+
+				<label for="username">Username</label>
+				{{ form.username() }}
+	
+				<label for="email">Email</label>
+				{{ form.email() }}
+	
+				<label for="password">Password</label>
+				{{ form.password() }}
+	
+				<label for="confirm-password">Confirm Password</label>
+				{{ form.password_confirm() }}
+	
+				{{ form.submit() }}
+			</form>
+		</section>
+	</section>
+
+{% endblock %}
