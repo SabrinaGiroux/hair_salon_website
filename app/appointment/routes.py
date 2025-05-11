@@ -3,7 +3,7 @@ import pdb
 from flask import abort, redirect, render_template, flash, url_for
 from flask_login import current_user, login_required
 from . import appointment
-from app.appointment.forms import NewAppointment, AppointmentForm, DeleteService
+from app.appointment.forms import NewAppointment, AppointmentForm, DeleteService, AddService
 from models.data_classes import Appointment, Service
 from models.database import Database
 db = Database()
@@ -160,6 +160,78 @@ def delete_service(appointment_id, service_id):
         return redirect(url_for('appointment.user_appointment', appointment_id=service.appointment_id))
 
     return render_template('delete_service.html', appointment=appointment, service=service, form=form)
+
+@appointment.route("/appointment/<int:appointment_id>/service", methods=['GET', 'POST'])
+def add_service(appointment_id):
+    form = AddService()
+    if form.validate_on_submit and form.services.data is not None:
+        service_option = form.services.data
+        service_name = form.services.label
+        selected_service_name = ""
+        for service_id, service_name in form.services.choices:
+            if str(service_id) == service_option:
+                selected_service_name = service_name
+        
+        new_service = createService(service_option, selected_service_name, appointment_id)
+        db.add_service(new_service)
+        refresh_db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
+        refresh_appointment = Appointment(*refresh_db_appointment)
+
+        (new_duration, new_nbr_services) = calculateAppointmentDurationAndServices(refresh_appointment)
+        refresh_appointment.duration = new_duration
+        refresh_appointment.nbr_services = new_nbr_services
+
+        db.update_appointment(refresh_appointment)
+        return redirect(url_for('appointment.user_appointment', appointment_id=appointment_id))
+    return render_template('add_service.html', form=form)
+
+def createService(service_option, service_name, appointment_id):
+    service_id = None
+    appointment_id = appointment_id
+    service_name = service_name
+    service_duration = timedelta()
+    service_price = 0
+    match int(service_option):
+        case 0: 
+            service_duration = timedelta(minutes=45)
+            service_price = 70
+        case 1: 
+            service_duration = timedelta(minutes=60)
+            service_price = 90
+        case 2: 
+            service_duration = timedelta(minutes=75) 
+            service_price = 100
+        case 3: 
+            service_duration = timedelta(minutes=45)
+            service_price = 60
+        case 4: 
+            service_duration = timedelta(hours=3, minutes=30)
+            service_price = 200
+        case 5: 
+            service_duration = timedelta(hours=2, minutes=30)
+            service_price = 150
+        case 6: 
+            service_duration = timedelta(hours=3)
+            service_price = 250
+        case 7: 
+            service_duration = timedelta(hours=2)
+            service_price = 175
+        case 8: 
+            service_duration = timedelta(minutes=30)
+            service_price = 40
+        case 9: 
+            service_duration = timedelta(minutes=20)
+            service_price = 25
+        case 10:
+            service_duration = timedelta(minutes=45)
+            service_price = 45
+        case 11:
+            service_duration = timedelta(minutes=60)
+            service_price = 65
+    
+    service = Service(service_id, appointment_id, service_name, service_duration, service_price)
+    return service
+        
 
 def calculateAppointmentDurationAndServices(appointment):
         db_services = db.get_services(f'appointment_id = {appointment.id}')

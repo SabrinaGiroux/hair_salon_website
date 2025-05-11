@@ -66,7 +66,7 @@
 }
 
 
-.delete-service{
+.delete-service, .add-service{
 	max-width: 800px;
     margin: 2rem auto;
     padding: 2rem;
@@ -79,21 +79,53 @@
 	gap: 2rem;
 }
 
-.delete-service section{
-	/* background-color: rgba(255, 0, 0, .3); */
+.delete-service section, .add-service section{
 	display: flex;
 	justify-content: center;
 	gap: 1rem;
 }
 
-.delete-service section .back{
-	background-color: var(--label-background-red);
-	color: var(--label-text-red);
-	border: 2px solid var(--label-text-red);
-}
 
 .delete-service section input{
 	background-color: var(--label-background-green);
 	color: var(--label-text-green);
 	border: 2px solid var(--label-text-green);
+}
+
+.add-service a{
+	color: var(--dark-gray);
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+	background-color: var(--light-yellow);
+	text-decoration: none;
+}
+
+.add-service a:hover {
+	background-color: var(--dark-yellow);
+}
+
+.add-service section {
+    display: flex;
+	gap: 1rem;
+	flex-direction: column;
+}
+
+.add-service section form{
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+
+.back:hover, #appointment #delete:hover {
+	background-color: #F4BBC2;
+}
+
+#delete:hover {
+	background-color: #C4E3C4;
 }

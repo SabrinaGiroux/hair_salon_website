@@ -75,3 +75,25 @@ class AppointmentForm(FlaskForm):
 
 class DeleteService(FlaskForm):
     delete = SubmitField('Yes, Delete service')
+
+class AddService(FlaskForm):
+    services = SelectField(
+        'service',
+        choices=[
+            ('', "-- Select service --"),
+            (0, "Hair styling (short hair)"),
+            (1, "Hair styling (long hair)"),
+            (2, "Haircut (long hair)"),
+            (3, "Haircut (short hair)"),
+            (4, "Hair coloring (long hair)"),
+            (5, "Hair coloring (short hair)"),
+            (6, "Highlights (long hair)"),
+            (7, "Highlights (short hair)"),
+            (8, "Scalp massage"),
+            (9, "Hair wash"),
+            (10, "Manicure"),
+            (11, "Pedicure")
+        ],
+        validators=[InputRequired()]
+    )
+    add = SubmitField('Add service')
