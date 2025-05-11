@@ -1,4 +1,4 @@
-from flask import render_template, redirect, url_for, flash, abort
+from flask import render_template, redirect, url_for, flash, abort, request
 from . import admin
 from models.database import db
 from flask_login import login_required, current_user
@@ -39,7 +39,7 @@ def admin_panel():
     tabs = [
     {
         "title": "clients",
-        "headers": ["user_id", "username", "name", "is_blocked", "is_signed_in", "warnings", "email", "profile_image"],
+        "headers": ["user_id", "username", "name", "is_blocked", "is_signed_in", "warnings", "email", "profile_image", "deletion"],
         "data": [
             {
                 "user_id": user.id,
@@ -59,7 +59,7 @@ def admin_panel():
     },
     {
         "title": "staff",
-        "headers": ["user_id", "name", "username", "is_signed_in", "email", "phone_number", "address", "pay_rate", "specialty", "profile_image"],
+        "headers": ["user_id", "name", "username", "is_signed_in", "email", "phone_number", "address", "pay_rate", "specialty", "profile_image", "deletion"],
         "data": [
             {
                 "user_id": user.id,
@@ -78,7 +78,7 @@ def admin_panel():
     },
     {
         "title": "admins",
-        "headers": ["user_id", "username", "is_signed_in", "admin_type", "access_level", "email", "phone_number", "name", "pay_rate", "profile_image"],
+        "headers": ["user_id", "username", "is_signed_in", "admin_type", "access_level", "email", "phone_number", "name", "pay_rate", "profile_image", "deletion"],
         "data": [
             {
                 "user_id": user.id,
@@ -233,3 +233,24 @@ def profile(id):
     form = ProfileForm(obj=user)
 
     return render_template("profile.html", form=form)
+
+
+@admin.route('/admin/delete-user/<int:id>', methods=["POST", "GET"])
+@login_required
+def delete_user(id):
+    if current_user.user_type != 'admin_super':
+        abort(403)
+
+    user = User(*db.get_user_by_id(id))
+
+    if request.method == "POST":
+        deleted = db.delete_user(user.id)
+
+        if (deleted):
+            ## Add a message to say it was successful
+            flash(f"User {id}'s account was succesfully deleted!")
+            return redirect(url_for('admin.admin_panel'))
+        else:
+            flash(f"Error: User {id}'s account was not deleted")
+
+    return render_template('delete_user.html', user=user)
