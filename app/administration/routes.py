@@ -1,13 +1,16 @@
-from flask import render_template, redirect, url_for, flash
+from flask import render_template, redirect, url_for, flash, abort
 from . import admin
 from models.database import db
-from flask_login import login_required
+from flask_login import login_required, current_user
+from app.authentication.forms import ProfileForm
 from models.data_classes import User, Appointment, Service
 
 @admin.route('/admin')
 @login_required
 def admin_panel():
     ''' renders the admin panel page '''
+    if current_user.user_type != 'admin_super':
+        abort(403)
 
     ## Get data for clients, staff, admins, appointments and services
     clients = []
@@ -26,7 +29,7 @@ def admin_panel():
         admins.append(User(*user_db))
 
     for appointment_db in db.get_appointments():
-        appointments.append(appointment_db)
+        appointments.append(Appointment(*appointment_db))
 
     for service_db in db.get_services():
         services.append(service_db)
@@ -35,15 +38,19 @@ def admin_panel():
     tabs = [
     {
         "title": "clients",
-        "headers": ["id", "username", "is_blocked", "is_signed_in", "warnings", "email", "profile_image"],
+        "headers": ["user_id", "username", "name", "is_blocked", "is_signed_in", "warnings", "email", "profile_image"],
         "data": [
             {
-                "id": user.id,
+                "user_id": user.id,
                 "username": user.username,
                 "is_blocked": user.is_blocked,
-                "is_signed_in": user.is_signed_in,
                 "warnings": user.warnings,
+                "name": user.name,
+                "is_signed_in": user.is_signed_in,
                 "email": user.email,
+                "age": user.age,
+                "phone_number": user.phone_number,
+                "address": user.address,
                 "profile_image": user.profile_image
             }
             for user in clients
@@ -51,10 +58,10 @@ def admin_panel():
     },
     {
         "title": "staff",
-        "headers": ["id", "name", "username", "is_signed_in", "email", "phone_number", "address", "pay_rate", "specialty", "profile_image"],
+        "headers": ["user_id", "name", "username", "is_signed_in", "email", "phone_number", "address", "pay_rate", "specialty", "profile_image"],
         "data": [
             {
-                "id": user.id,
+                "user_id": user.id,
                 "name": user.name,
                 "username": user.username,
                 "is_signed_in": user.is_signed_in,
@@ -70,10 +77,10 @@ def admin_panel():
     },
     {
         "title": "admins",
-        "headers": ["id", "username", "is_signed_in", "admin_type", "access_level", "email", "phone_number", "name", "pay_rate", "profile_image"],
+        "headers": ["user_id", "username", "is_signed_in", "admin_type", "access_level", "email", "phone_number", "name", "pay_rate", "profile_image"],
         "data": [
             {
-                "id": user.id,
+                "user_id": user.id,
                 "username": user.username,
                 "is_signed_in": user.is_signed_in,
                 "admin_type": user.user_type,
@@ -104,6 +111,9 @@ def admin_panel():
 @admin.route('/admin/warn-user/<int:id>', methods=["POST"])
 @login_required
 def warn_user(id):
+    if current_user.user_type != 'admin_super':
+        abort(403)
+
     user = User(*db.get_user_by_id(id))
 
     ## If the user's warnings are at three, reset it and block them
@@ -126,6 +136,8 @@ def warn_user(id):
 @admin.route('/admin/activate-user/<int:id>', methods=["POST"])
 @login_required
 def activate_user(id):
+    if current_user.user_type != 'admin_super':
+        abort(403)
     user = User(*db.get_user_by_id(id))
     user.is_blocked = False
 
@@ -143,6 +155,9 @@ def activate_user(id):
 @admin.route('/admin/deactivate-user/<int:id>', methods=["POST"])
 @login_required
 def deactivate_user(id):
+    if current_user.user_type != 'admin_super':
+        abort(403)
+
     user = User(*db.get_user_by_id(id))
     user.is_blocked = True
 
@@ -154,3 +169,28 @@ def deactivate_user(id):
         flash(f"Error: {id} was not blocked")
 
     return redirect(url_for('admin.admin_panel'))
+
+@admin.route('/admin/create-user', methods=["POST", "GET"])
+@login_required
+def create_user():
+    if current_user.user_type != 'admin_super':
+        abort(403)
+
+    return render_template("sign_up.html")
+
+@admin.route("/admin/profile/<int:id>",  methods=["POST", "GET"])
+@login_required
+def profile(id):
+    if current_user.user_type != 'admin_super':
+        abort(403)
+
+    user_db = db.get_user_by_id(id)
+
+    if (user_db is None):
+        abort(404)
+        
+    user = User(*user_db)
+    
+    form = ProfileForm(obj=user)
+
+    return render_template("profile.html", form=form)

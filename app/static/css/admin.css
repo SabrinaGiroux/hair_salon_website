@@ -1,6 +1,8 @@
 .tab {
     display: none;
     max-width: 95%;
+    min-width: 95%;
+    margin-bottom: 1em;
     overflow: scroll;
 }
 
@@ -34,8 +36,16 @@
 #list-options {
     display: flex;
     justify-content: space-between;
+    margin: 2.5%;
 }
 
 .selected {
     background-color: var(--light-yellow);
+}
+
+#warning-info {
+    display: flex;
+    gap: 0.5em;
+    justify-content: center;
+    align-items: center;
 }

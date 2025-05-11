@@ -14,8 +14,7 @@
                 <button id="{{tab.title}}" class="tab-button"> {{tab.title}} </button>
             {% endfor %}
             </span>
-            <button id="create-user" class="tab-button"> Manage users </button>
-
+            <a href="{{url_for('admin.create_user')}}"> <button id="create-user"> Create user </button></a>
         </section>
         <section id="list-info">
             {% for tab in tabs %}
@@ -35,22 +34,24 @@
                                     <td>
                                         {% if header == 'is_blocked' %}
                                             {% if row['is_blocked'] == True %}
-                                            <form method="POST" action="{{ url_for('admin.activate_user', id=row.id) }}">
+                                            <form method="POST" action="{{ url_for('admin.activate_user', id=row.user_id) }}">
                                                 <button type="submit" id="activate-button">Activate</button>
                                             </form>
                                             {% elif row['is_blocked'] == False%}
 
-                                            <form method="POST" action="{{ url_for('admin.deactivate_user', id=row.id) }}">
+                                            <form method="POST" action="{{ url_for('admin.deactivate_user', id=row.user_id) }}">
                                                     <button type="submit" id="block-button">Block</button>
                                             </form>
                                             {%endif%}
                                         {% elif header == 'warnings'%}
-                                            <span>
+                                            <span id="warning-info">
                                                 {{row[header]}}
-                                                <form method="POST" action="{{ url_for('admin.warn_user', id=row.id) }}">
+                                                <form method="POST" action="{{ url_for('admin.warn_user', id=row.user_id) }}">
                                                     <button type="submit" id="warning-button">Warn</button>
                                                 </form>
                                             </span>
+                                        {% elif header == 'user_id'%}
+                                            <a href="{{url_for('admin.profile', id=row[header])}}"> {{row [header] }} </a>
                                         {% else %}   
                                             {{ row[header] }}
                                          {%endif%}
