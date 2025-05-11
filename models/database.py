@@ -275,7 +275,7 @@ class Database:
 
     def update_appointment(self, appointment):
         '''Update an appointment'''
-        cancel_initiator_id = "'" + appointment.cancel_initiator_id + "'" if appointment.cancel_initiator_id else 'NULL'
+        cancel_initiator_id = "'" + str(appointment.cancel_initiator_id) + "'" if appointment.cancel_initiator_id else 'NULL'
         qry = f"UPDATE appointments SET status = '{appointment.status}', approved = '{appointment.approved}', date = '{appointment.date}', start_time = '{appointment.start_time}', duration = '{appointment.duration}', venue = '{appointment.venue}', client_id = '{appointment.client_id}', staff_id = '{appointment.staff_id}', client_name = '{appointment.client_name}', staff_name = '{appointment.staff_name}', nber_services = '{appointment.nbr_services}', update_initiator_id = '{appointment.update_initiator_id}', cancel_initiator_id = {cancel_initiator_id} WHERE appointment_id = {appointment.id}"
         with self.get_cursor() as curr:
             try:
@@ -287,6 +287,16 @@ class Database:
     def get_specialists(self, cond="true"):
         '''Returns an appointment'''
         qry = f'SELECT DISTINCT staff_name from appointments WHERE {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
+            except Exception as e:
+                print(e)
+    
+    def get_appointmemt_owners(self, appointment):
+        '''Returns owners (client and specialist) of given appointment'''
+        qry = f'SELECT DISTINCT client_id, staff_id from appointments WHERE appointment_id = {appointment.id}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)

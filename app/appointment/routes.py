@@ -3,7 +3,7 @@ import pdb
 from flask import abort, redirect, render_template, flash, url_for
 from flask_login import current_user, login_required
 from . import appointment
-from app.appointment.forms import NewAppointment, AppointmentForm, DeleteService, AddService
+from app.appointment.forms import NewAppointment, AppointmentForm, DeleteService, AddService, AppointmentFormOtherMember
 from models.data_classes import Appointment, Service
 from models.database import Database
 db = Database()
@@ -60,13 +60,15 @@ def user_appointment(appointment_id):
         return redirect(url_for('appointment.appointments'))
     
     appointment = Appointment(*db_appointment)
+    appointment_owners = db.get_appointmemt_owners(appointment)
+    is_appointment_owner = True if current_user.id is appointment_owners[0][0] or current_user.id is appointment_owners[0][1] else False
     
     db_services = db.get_services(f'appointment_id = {appointment_id}')
     services = []
     for service_db in db_services:
         services.append(Service(*service_db))
 
-    form = AppointmentForm(obj=appointment)
+    form = AppointmentForm(obj=appointment) if is_appointment_owner else AppointmentFormOtherMember(obj=appointment)
     if form.validate_on_submit():
         # Calculate the duration
         duration_timedelta = timedelta()
@@ -130,7 +132,7 @@ def user_appointment(appointment_id):
             
         return redirect(url_for('appointment.user_appointment', appointment_id=appointment.id))
     
-    return render_template('appointment.html', form=form, appointment=appointment, services=services)
+    return render_template('appointment.html', form=form, appointment=appointment, services=services, is_appointment_owner=is_appointment_owner)
 
 @appointment.route('/new')
 def new_appointment():

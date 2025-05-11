@@ -73,6 +73,49 @@ class AppointmentForm(FlaskForm):
 
     delete = SubmitField('Delete appointment')
 
+class AppointmentFormOtherMember(FlaskForm):
+    '''Form for modifying an appointment.'''
+    client_name = StringField(
+        "client_name",
+        validators=[
+            InputRequired(),
+            ReadOnly()
+        ]
+    )
+
+    staff_name = StringField(
+        "staff_name",
+        validators=[
+            InputRequired(),
+            ReadOnly()
+        ]
+    )
+    
+    date = DateField(
+        "date",
+        validators=[
+            InputRequired(),
+            ReadOnly()
+        ]
+	)
+    
+    start_time = TimeField(
+        "start_time",
+        validators=[
+            InputRequired(),
+            ReadOnly()
+        ]
+	)
+    
+    duration = StringField(
+        "duration",
+        validators=[
+            InputRequired(),
+            ReadOnly()
+        ]
+	)
+
+
 class DeleteService(FlaskForm):
     delete = SubmitField('Yes, Delete service')
 

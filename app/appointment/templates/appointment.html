@@ -36,7 +36,9 @@
                                 <th>Service</th>
                                 <th>Price</th>
                                 <th>Duration</th>
-                                <th>Delete service</th>
+                                {% if is_appointment_owner %}
+                                    <th>Delete service</t>
+                                {% endif %}
                             </tr>
                         </thead>
                         <tbody>
@@ -45,17 +47,21 @@
                                     <td>{{ service.service_name }}</td>
                                     <td>{{ service.service_price }}</td>
                                     <td>{{ service.service_duration }}</td>
-                                    <td><a href="{{ url_for('appointment.delete_service', appointment_id=appointment.id, service_id=service.id) }}">delete</a></td>
+                                    {% if is_appointment_owner %}
+                                        <td><a href="{{ url_for('appointment.delete_service', appointment_id=appointment.id, service_id=service.id) }}">delete</a></td>
+                                    {% endif %}
                                 </tr>
                             {% endfor %}
                         </tbody>
                     </table>
                 </section>
-                <section class="info-group add-service">
-                    <a href="{{ url_for('appointment.add_service', appointment_id=appointment.id) }}">
-                        Add service
-                    </a>
-                </section>
+                {% if is_appointment_owner %}
+                    <section class="info-group add-service">
+                        <a href="{{ url_for('appointment.add_service', appointment_id=appointment.id) }}">
+                            Add service
+                        </a>
+                    </section>
+                {% endif %}
             </section>
 
             <section class="appointment-buttons">
