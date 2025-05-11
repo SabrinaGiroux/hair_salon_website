@@ -9,11 +9,15 @@
     <section id="admin-panel"> 
         <h1> Admin Panel </h1> 
         <section id="list-options">
+            <span>
             {% for tab in tabs %}
                 <button id="{{tab.title}}" class="tab-button"> {{tab.title}} </button>
             {% endfor %}
+            </span>
+            <button id="create-user" class="tab-button"> Manage users </button>
+
         </section>
-        <section id="tabs">
+        <section id="list-info">
             {% for tab in tabs %}
                 <section id="tab-{{tab.title}}" class="tab">
                     <table>
