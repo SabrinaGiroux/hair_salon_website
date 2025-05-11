@@ -57,3 +57,7 @@
 #delete-user {
     background: rgb(242, 183, 183);
 }
+
+.sortable-header {
+    display: flex;
+}

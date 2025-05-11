@@ -23,7 +23,19 @@
                         <thead> 
                             <tr>
                             {% for header in tab.headers %}
-                                <th> {{ header }} </th>
+                                {% if header in ('user_id', 'warnings', 'is_blocked', 'is_signed_in', 'id') %}
+                                    <th>
+                                        <div class='sortable-header'>
+                                        {{header}}
+                                        <span class="sort-arrows">
+                                            <img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+                                            <img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+                                        </span> 
+                                        </div>
+                                    </th>
+                                {%else %}
+                                    <th> {{ header }} </th>
+                                {%endif%}
                             {% endfor %}
                             </tr>
                         </thead>
