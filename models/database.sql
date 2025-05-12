@@ -19,6 +19,7 @@ CREATE TABLE users (
     pay_rate numeric(5,2),
     specialty varchar,
     warnings numeric(1),
+    venue varchar default null,
     is_blocked boolean default false
     CONSTRAINT check_warnings CHECK (warnings >= 0 and warnings < 4)
 );
