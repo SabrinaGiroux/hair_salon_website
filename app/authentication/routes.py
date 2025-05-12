@@ -4,6 +4,7 @@ from app.authentication.forms import RegisterForm, LoginForm, ProfileForm, Chang
 from flask_login import login_user, logout_user, login_required, current_user
 from models.data_classes import User
 from models.database import Database
+from utils import save_image
 db = Database()
 
 import pdb
@@ -93,6 +94,14 @@ def profile():
     is_admin = True if current_user.access_level > 0 else False
 
     if form.validate_on_submit():
+        if form.profile_image.data != 'profile-placeholder.jpeg':
+            new_img_name = save_image(form.profile_image.data)
+
+            if new_img_name == False:
+                flash('This file cannot be used as a profile image')
+            else:
+                current_user.profile_image = new_img_name
+
         current_user.name = form.name.data
         current_user.email = form.email.data
         current_user.phone_number = form.phone_number.data
