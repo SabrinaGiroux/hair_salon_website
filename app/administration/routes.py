@@ -39,7 +39,7 @@ def admin_panel():
     tabs = [
     {
         "title": "clients",
-        "headers": ["user_id", "username", "name", "is_blocked", "is_signed_in", "warnings", "email", "profile_image", "deletion"],
+        "headers": ["user_id", "username", "name", "is_blocked", "is_signed_in", "warnings", "email", "profile_image", "actions"],
         "data": [
             {
                 "user_id": user.id,
@@ -97,8 +97,18 @@ def admin_panel():
     },
         {
             "title": "appointments",
-            "headers": ["id", "date", "client", "professional"], 
-            "data":appointments
+            "headers": ["id", "date", "status", "approved", "client", "professional", "actions"], 
+            "data": [
+                {
+                    "id": app.appointment_id,
+                    'date': app.date,
+                    "status": app.status,
+                    "approved": app.approved,
+                    "client": f'{app.client_name} ({app.client_id})',
+                    "professional": f'{app.staff_name} ({app.staff_id})'
+                }
+                
+            for app in appointments]
         },
         {
             "title": "services",
