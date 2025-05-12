@@ -10,11 +10,11 @@
         <section class="appointment-header">
             <h1> Appointment Details </h1>
             <span class="status-label status-label__{{ appointment.status }}">{{ appointment.status }}</span>
-                    <a href="{{ url_for('appointment.delete_appointment', appointment_id=appointment.id) }}">
-            <button>
-                Delete appointment
-            </button>
-        </a>
+            <a href="{{ url_for('appointment.delete_appointment', appointment_id=appointment.id) }}">
+                <button>
+                    Delete appointment
+                </button>
+            </a>
         </section>
 
         <form method="post" class="forms-container">
