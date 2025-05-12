@@ -342,6 +342,20 @@ class Database:
             except Exception as e:
                 print(e)
 
+    # --------------
+    # -- Admin Log -
+    # --------------
+
+     def add_log(self, values):
+        '''Adds a log to admin log table'''
+        qry = f'INSERT INTO admin_log (user_id, message) VALUES ({values})'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+
 # ===========================================================================
 # Run 'python -m models.database' to update our database structure
 
