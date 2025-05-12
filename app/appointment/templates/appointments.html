@@ -8,7 +8,14 @@
 <!-- page content -->
 {% block content %}
 	<section class="appointments">
-		<h1>All appointments </h1>
+		<section class="appointments_header">
+			<h1>All appointments</h1>
+			{% if is_signed_in%}
+				<a href="{{ url_for('appointment.new_appointment') }}">
+					<button>Add a new appointment</button>
+				</a>
+			{% endif %}
+		</section>
 		<section class="appointments-filters">
 			<section class="filter-type filter-type__status">
 				<h3>Status</h3>

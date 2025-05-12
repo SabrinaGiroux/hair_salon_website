@@ -3,7 +3,7 @@ import pdb
 from flask import abort, redirect, render_template, flash, url_for
 from flask_login import current_user, login_required
 from . import appointment
-from app.appointment.forms import NewAppointment, AppointmentForm, DeleteService, AddService, AppointmentFormOtherMember
+from app.appointment.forms import NewAppointmentStaff, NewAppointmentClient, NewAppointmentAdmin, AppointmentForm, DeleteService, AddService, AppointmentFormOtherMember
 from models.data_classes import Appointment, Service
 from models.database import Database
 db = Database()
@@ -19,12 +19,15 @@ def appointments():
 
     for appointment_db in db.get_appointments():
         appointments.append(Appointment(*appointment_db))
+    
+    is_signed_in = True if current_user.is_authenticated else False
 
-    return render_template('appointments.html', appointments = appointments, specialists = specialists)
+
+    return render_template('appointments.html', appointments = appointments, specialists = specialists, is_signed_in=is_signed_in)
 
 @appointment.route('/<int:user_id>')
 @login_required
-def user_appointments(user_id = None):
+def user_appointments(user_id):
     ''' renders the appointments page for a specific user '''
     if current_user.id is not user_id:
         abort(403)
@@ -48,7 +51,7 @@ def user_appointments(user_id = None):
         for appointment_db in db.get_appointments():
             appointments.append(Appointment(*appointment_db))
 
-    return render_template('appointments.html', appointments = appointments, specialists = specialists)
+    return render_template('appointments.html', appointments = appointments, specialists = specialists, is_signed_in = True, user_id=user_id)
 
 @appointment.route('/appointment/<int:appointment_id>', methods=['GET', 'POST'])
 @login_required
@@ -134,11 +137,22 @@ def user_appointment(appointment_id):
     
     return render_template('appointment.html', form=form, appointment=appointment, services=services, is_appointment_owner=is_appointment_owner)
 
-@appointment.route('/new')
+@appointment.route('/new', methods=['GET', 'POST'])
+@login_required
 def new_appointment():
     ''' renders the home page '''
-    form = NewAppointment()
-    return render_template('new_appointment.html', form=form)
+    user_type = current_user.user_type
+    form = NewAppointmentClient()
+    if user_type == 'staff':
+        form = NewAppointmentStaff()
+    elif user_type == 'user_appoint':
+        form = NewAppointmentAdmin()
+    
+    if form.validate_on_submit():
+        validate_new_appointment_form(form)
+        return redirect(url_for('appointment.user_appointments', user_id=current_user.id))
+    
+    return render_template('new_appointment.html', form=form, user_type=user_type)
 
 @appointment.route("/appointment/<int:appointment_id>service/delete/<int:service_id>", methods=['GET', 'POST'])
 def delete_service(appointment_id, service_id):
@@ -277,3 +291,9 @@ def calculateAppointmentDurationAndServices(appointment):
         nbr_services = len(services)
 
         return (duration_timedelta, nbr_services)
+
+def validate_new_appointment_form(form):
+    # validate that the date is in the future
+    flash(form.date)
+    # validate that the time is within working hours
+    # validate that client exists
