@@ -142,11 +142,16 @@ def user_appointment(appointment_id):
 def new_appointment():
     ''' renders the home page '''
     user_type = current_user.user_type
-    form = NewAppointmentClient()
+
+    specialists = []
+    for specialist_db in db.get_specialists():
+        specialists.append(specialist_db[0])
+
+    form = NewAppointmentClient(specialists=specialists)
     if user_type == 'staff':
         form = NewAppointmentStaff()
     elif user_type == 'user_appoint':
-        form = NewAppointmentAdmin()
+        form = NewAppointmentAdmin(specialists=specialists)
     
     if form.validate_on_submit():
         validate_new_appointment_form(form)

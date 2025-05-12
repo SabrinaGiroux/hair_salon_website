@@ -43,6 +43,13 @@ class NewAppointmentStaff(FlaskForm):
 
 class NewAppointmentClient(FlaskForm):
     '''Form for registering a new user.'''
+    def __init__(self, specialists=None):
+        super(NewAppointmentClient, self).__init__()
+        self.specialists.choices = [('', "--Select specialist--")]
+        if specialists:
+            # If get_all_specialists() returns a list of names:
+            self.specialists.choices.extend([(name, name) for name in specialists])
+    
     date = DateField(
         "date",
         validators=[InputRequired()]
@@ -56,7 +63,6 @@ class NewAppointmentClient(FlaskForm):
     
     specialists = SelectField(
         "specialists",
-        choices=[('', "--Select specialist--"),("Mike", "Mike"), ("Sarah", "Sarah"), ("Emma", "Emma")],
         validators=[InputRequired()]
     )
     
@@ -89,6 +95,13 @@ class NewAppointmentClient(FlaskForm):
 
 class NewAppointmentAdmin(FlaskForm):
     '''Form for registering a new user.'''
+    def __init__(self, specialists=None):
+        super(NewAppointmentClient, self).__init__()
+        self.specialists.choices = [('', "--Select specialist--")]
+        if specialists:
+            # If get_all_specialists() returns a list of names:
+            self.specialists.choices.extend([(name, name) for name in specialists])
+
     date = DateField(
         "date",
         validators=[InputRequired()]
@@ -102,7 +115,6 @@ class NewAppointmentAdmin(FlaskForm):
     
     specialists = SelectField(
         "specialists",
-        choices=[('', "--Select specialist--"),("Mike", "Mike"), ("Sarah", "Sarah"), ("Emma", "Emma")],
         validators=[InputRequired()]
     )
     
