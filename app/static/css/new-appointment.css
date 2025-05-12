@@ -36,3 +36,8 @@
 .simple-label label{
 	font-weight: normal;
 }
+
+.input-label--services__header{
+	display: flex;
+	align-items: center;
+}

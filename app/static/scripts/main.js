@@ -1,6 +1,7 @@
 import { setupTabs } from './admin.js';
 import { checkPhoneNumber, checkProfileFields } from './authentication.js';
 import { filterAppointments, sortAppointments } from './appointments.js';
+import { expandServices, minimizeServices } from './new_appointment.js';
 
 if (window.location.pathname.includes("admin")) {
 	setupTabs();
@@ -20,4 +21,12 @@ if (window.location.pathname.includes("authentication")) {
 if (window.location.pathname.includes("appointments")) {
 	filterAppointments();
 	sortAppointments();
+}
+
+if (window.location.pathname.includes("new")) {
+	let minimizeServicesBtn = document.querySelector(".input-label__services .minimize");
+	let expandServicesBtn = document.querySelector(".input-label__services .expand")
+
+	minimizeServicesBtn.addEventListener('click', minimizeServices);
+	expandServicesBtn.addEventListener('click', expandServices);
 }

@@ -108,43 +108,49 @@
                             {{ form.date }}
                         </div>
                         <div class="input-label input-label__services">
-                            <label> Services </label>
-                            <div class="input-label simple-label">
-                                {{ form.hair_styling_short() }} {{ form.hair_styling_short.label }}
-                            </div>
-                            <div class="input-label simple-label">
-                                {{ form.hair_styling_long() }} {{ form.hair_styling_long.label }}
-                            </div>
-                            <div class="input-label simple-label">
-                                {{ form.haircut_long() }} {{ form.haircut_long.label }}
-                            </div>
-                            <div class="input-label simple-label">
-                                {{ form.haircut_short() }} {{ form.haircut_short.label }}
-                            </div>
-                            <div class="input-label simple-label">
-                                {{ form.hair_coloring_long() }} {{ form.hair_coloring_long.label }}
-                            </div>
-                            <div class="input-label simple-label">
-                                {{ form.hair_coloring_short() }} {{ form.hair_coloring_short.label }}
-                            </div>
-                            <div class="input-label simple-label">
-                                {{ form.highlights_long() }} {{ form.highlights_long.label }}
-                            </div>
-                            <div class="input-label simple-label">
-                                {{ form.highlights_short() }} {{ form.highlights_short.label }}
-                            </div>
-                            <div class="input-label simple-label">
-                                {{ form.scalp_massage() }} {{ form.scalp_massage.label }}
-                            </div>
-                            <div class="input-label simple-label">
-                                {{ form.hair_wash() }} {{ form.hair_wash.label }}
-                            </div>
-                            <div class="input-label simple-label">
-                                {{ form.manicure() }} {{ form.manicure.label }}
-                            </div>
-                            <div class="input-label simple-label">
-                                {{ form.pedicure() }} {{ form.pedicure.label }}
-                            </div>
+                            <section class="input-label--services__header">
+                                <label> Services </label>
+                                <img src="../static/images/filter-asc.svg" class="minimize" alt="arrow pointing up" title="minimize" style="display:none;">
+                                <img src="../static/images/filter-desc.svg" class="expand" alt="arrow pointing down" title="expand">
+                            </section>
+                            <section class="input-label--services__list" style="display:none;">
+                                <div class="input-label simple-label">
+                                    {{ form.hair_styling_short() }} {{ form.hair_styling_short.label }}
+                                </div>
+                                <div class="input-label simple-label">
+                                    {{ form.hair_styling_long() }} {{ form.hair_styling_long.label }}
+                                </div>
+                                <div class="input-label simple-label">
+                                    {{ form.haircut_long() }} {{ form.haircut_long.label }}
+                                </div>
+                                <div class="input-label simple-label">
+                                    {{ form.haircut_short() }} {{ form.haircut_short.label }}
+                                </div>
+                                <div class="input-label simple-label">
+                                    {{ form.hair_coloring_long() }} {{ form.hair_coloring_long.label }}
+                                </div>
+                                <div class="input-label simple-label">
+                                    {{ form.hair_coloring_short() }} {{ form.hair_coloring_short.label }}
+                                </div>
+                                <div class="input-label simple-label">
+                                    {{ form.highlights_long() }} {{ form.highlights_long.label }}
+                                </div>
+                                <div class="input-label simple-label">
+                                    {{ form.highlights_short() }} {{ form.highlights_short.label }}
+                                </div>
+                                <div class="input-label simple-label">
+                                    {{ form.scalp_massage() }} {{ form.scalp_massage.label }}
+                                </div>
+                                <div class="input-label simple-label">
+                                    {{ form.hair_wash() }} {{ form.hair_wash.label }}
+                                </div>
+                                <div class="input-label simple-label">
+                                    {{ form.manicure() }} {{ form.manicure.label }}
+                                </div>
+                                <div class="input-label simple-label">
+                                    {{ form.pedicure() }} {{ form.pedicure.label }}
+                                </div>
+                            </section>
                         </div>
                         <div class="input-label input-label__price">
                             <label for="price">Price</label>
