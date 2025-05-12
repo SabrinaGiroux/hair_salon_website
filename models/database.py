@@ -287,9 +287,9 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def get_specialists(self, cond="true"):
+    def get_specialists(self):
         '''Returns an appointment'''
-        qry = f'SELECT DISTINCT staff_name from appointments WHERE {cond}'
+        qry = f"SELECT DISTINCT name from users WHERE user_type = 'staff' "
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
