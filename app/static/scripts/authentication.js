@@ -5,6 +5,8 @@ export function checkProfileFields() {
 	let profileComplete = true;
 	let profileFormInputs = document.querySelectorAll(".user-profile .profile-form .input-label input");
 	profileFormInputs.forEach(input => {
+		if (input.type === "file" || input.name === "profile_image") return;
+
 		if(input.value === "" || input.value === null || input.value === undefined) {
 			profileComplete = false;
 		}
