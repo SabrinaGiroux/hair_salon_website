@@ -259,3 +259,25 @@ def delete_user(id):
             flash(f"Error: User {id}'s account was not deleted")
 
     return render_template('delete_user.html', user=user)
+
+
+
+@admin.route('/admin/admin_log', methods=["POST", "GET"])
+@login_required
+def admin_log():
+    if current_user.user_type != 'admin_super':
+        abort(403)
+
+    logs = db.get_logs()
+    
+    return render_template('admin_log.html', logs=logs)
+
+
+@admin.route('/admin/delete-user/<int:id>', methods=["POST", "GET"])
+@login_required
+def update_user(id):
+    if current_user.user_type != 'admin_super':
+        abort(403)
+
+
+    return render_template('profile.html', user=user)
