@@ -346,7 +346,7 @@ class Database:
     # -- Admin Log -
     # --------------
 
-     def add_log(self, values):
+    def add_log(self, values):
         '''Adds a log to admin log table'''
         qry = f'INSERT INTO admin_log (user_id, message) VALUES ({values})'
         with self.get_cursor() as curr:
