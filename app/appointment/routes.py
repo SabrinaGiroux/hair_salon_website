@@ -164,7 +164,8 @@ def new_appointment():
 @appointment.route("/appointment/<int:appointment_id>service/delete/<int:service_id>", methods=['GET', 'POST'])
 def delete_service(appointment_id, service_id):
     db_service = db.get_service(f'service_id = {service_id}')
-    service = Service(*db_service)    db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
+    service = Service(*db_service)
+    db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
     appointment = Appointment(*db_appointment)
 
     form = DeleteService()
