@@ -20,13 +20,13 @@ def admin_panel():
     appointments = []
     services = []
 
-    for user_db in db.get_users("user_type = 'client'"):
+    for user_db in db.get_users("user_type = 'client' ORDER BY user_id"):
         clients.append(User(*user_db))
 
-    for user_db in db.get_users("user_type = 'staff'"):
+    for user_db in db.get_users("user_type = 'staff'  ORDER BY user_id"):
         staff.append(User(*user_db))
 
-    for user_db in db.get_users("user_type LIKE 'admin%'"):
+    for user_db in db.get_users("user_type LIKE 'admin%'  ORDER BY user_id"):
         admins.append(User(*user_db))
 
     for appointment_db in db.get_appointments():
@@ -112,7 +112,7 @@ def admin_panel():
         },
         {
             "title": "services",
-            "headers": ["id", "name", "duration", "price", "materials"],
+            "headers": ["id", "appointment_id", "name", "duration", "price"],
             "data":services
         }
     ]
