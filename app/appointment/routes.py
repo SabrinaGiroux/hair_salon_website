@@ -5,7 +5,7 @@ from flask import abort, redirect, render_template, flash, url_for
 from flask_login import current_user, login_required
 from . import appointment
 from app.appointment.forms import NewAppointmentStaff, NewAppointmentClient, NewAppointmentAdmin, AppointmentForm, DeleteService, AddService, AppointmentFormOtherMember
-from models.data_classes import Appointment, Service
+from models.data_classes import Appointment, Service, User
 from models.database import Database
 db = Database()
 
@@ -395,46 +395,66 @@ def validate_new_appointment_client(client_username):
 
 
 def create_new_appointment(form):
-    appointment = Appointment(
-        id = None, # will be assigned by db
-        status = 'open',
-        approved = False,
-        date = datetime.datetime(form.date.data),
-        start_time = datetime.timedelta(form.time.data),
-        duration = None, # will be calulated later
-        venue = None,
-        client_id = None,
-        staff_id = None,
-        client_name = None,
-        staff_name = None,
-        nbr_services = 0,
-        update_initiator_id = current_user.id,
-        cancel_initiator_id = None
+    # Convert form.date.data to a datetime object
+    appointment_date = form.date.data
+    appointment_datetime = datetime.datetime(
+        appointment_date.year,
+        appointment_date.month,
+        appointment_date.day,
     )
 
-    # Associate selected services with the appointment
-    selected_services = []
-    if hasattr(form, 'hair_styling_short') and form.hair_styling_short.data:
-        selected_services.append("Hair styling (short hair)")
-    if hasattr(form, 'hair_styling_long') and form.hair_styling_long.data:
-        selected_services.append("Hair styling (long hair)")
-    if hasattr(form, 'haircut_long') and form.haircut_long.data:
-        selected_services.append("Haircut (long hair)")
-    if hasattr(form, 'haircut_short') and form.haircut_short.data:
-        selected_services.append("Haircut (short hair)")
-    if hasattr(form, 'hair_coloring_long') and form.hair_coloring_long.data:
-        selected_services.append("Hair coloring (long hair)")
-    if hasattr(form, 'hair_coloring_short') and form.hair_coloring_short.data:
-        selected_services.append("Hair coloring (short hair)")
-    if hasattr(form, 'highlights_long') and form.highlights_long.data:
-        selected_services.append("Highlights (long hair)")
-    if hasattr(form, 'highlights_short') and form.highlights_short.data:
-        selected_services.append("Highlights (short hair)")
-    if hasattr(form, 'scalp_massage') and form.scalp_massage.data:
-        selected_services.append("Scalp massage")
-    if hasattr(form, 'hair_wash') and form.hair_wash.data:
-        selected_services.append("Hair wash")
-    if hasattr(form, 'manicure') and form.manicure.data:
-        selected_services.append("Manicure")
-    if hasattr(form, 'pedicure') and form.pedicure.data:
-        selected_services.append("Pedicure")
+    hour_value = int(form.time.data)
+    start_time_timedelta = datetime.timedelta( hours = int(hour_value))
+
+    appointment = Appointment(
+        appointment_id = None, # will be assigned by db
+        status = 'open',
+        approved = False,
+        date = appointment_datetime,
+        start_time = start_time_timedelta,
+        duration = datetime.timedelta(minutes=0), # will be calulated when new services are added
+        venue = None, # will be determined later
+        client_id = None, # will be determined later
+        staff_id = None, # will be determined later
+        client_name = None, # will be determined later
+        staff_name = None, # will be determined later
+        nbr_services = 0,
+        update_initiator_id = current_user.id,
+        cancel_initiator_id = 'null'
+    )
+
+
+    # user creating appointment is client
+    if hasattr(form, 'specialists'):
+        # get staff id from db
+        db_staff = db.get_user(f"name = '{form.specialists.data}'")
+        staff = User(*db_staff)
+
+        appointment.staff_id = staff.id
+        appointment.client_id = current_user.id
+
+        appointment.staff_name = staff.name
+        appointment.client_name = current_user.name
+
+        appointment.venue = staff.venue
+        
+    # user creating appointment is specialist
+    if hasattr(form, 'client'):
+        # get client from db
+        db_client = db.get_user(f"username = '{form.client.data}'")
+        client = User(*db_client)
+
+        appointment.staff_id = current_user.id
+        appointment.client_id = client.id
+
+        appointment.staff_name = current_user.name
+        appointment.client_name = client.name
+
+        appointment.venue = current_user.venue
+    
+    try:
+        db.add_appointment(appointment)
+    except Exception as e:
+        flash(e)
+        
+        

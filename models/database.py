@@ -251,10 +251,13 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def add_appointment(self, fields, values):
+    def add_appointment(self, appointment):
         '''Add an appointment to the database'''
 
-        qry = f'INSERT INTO appointments ({fields}) VALUES ({values})'
+        qry = f"""
+        INSERT INTO appointments (status, approved, date, start_time, duration, venue, client_id, staff_id, client_name, staff_name, nber_services, update_initiator_id, cancel_initiator_id)
+        VALUES ('{appointment.status}', {appointment.approved}, '{appointment.date}', '{appointment.start_time}', '{appointment.duration}', '{appointment.venue}', '{appointment.client_id}', '{appointment.staff_id}', '{appointment.client_name}', '{appointment.staff_name}', '{appointment.nbr_services}', '{appointment.update_initiator_id}', {appointment.cancel_initiator_id})
+        """
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
