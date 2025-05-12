@@ -318,3 +318,10 @@ def validate_new_appointment_form(form):
             flash('Sorry, the client you entered does not exist', 'error')
             return False
 
+
+def validate_new_appointment_date(selected_date):
+    today = date.today()
+    if selected_date <= today:
+        return False
+    return True
+
