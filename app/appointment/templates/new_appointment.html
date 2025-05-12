@@ -87,14 +87,6 @@
                 <form method="POST" class="new-appointment-forms">
                     {{ form.hidden_tag() }}
                     <section class="booking-details">
-                        <div class="input-label">
-                            <label for="date">Date</label>
-                            {{ form.date }}
-                        </div>
-                        <div class="input-label">
-                            <label for="time">Time</label>
-                            {{ form.time }}
-                        </div>
                         {% if user_type == 'client' or user_type == 'admin_appoint'%}
                             <div class="input-label">
                                 <label for="specialists">Specialist</label>
@@ -107,6 +99,14 @@
                             {{ form.client }}
                         </div>
                         {% endif%}
+                        <div class="input-label">
+                            <label for="time">Time</label>
+                            {{ form.time }}
+                        </div>
+                        <div class="input-label">
+                            <label for="date">Date</label>
+                            {{ form.date }}
+                        </div>
                         <div class="input-label input-label__services">
                             <label> Services </label>
                             <div class="input-label simple-label">
