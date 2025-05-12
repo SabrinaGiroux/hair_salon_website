@@ -4,7 +4,7 @@ import pdb
 from flask import abort, redirect, render_template, flash, url_for
 from flask_login import current_user, login_required
 from . import appointment
-from app.appointment.forms import NewAppointmentStaff, NewAppointmentClient, NewAppointmentAdmin, AppointmentForm, DeleteService, AddService, AppointmentFormOtherMember
+from app.appointment.forms import NewAppointmentStaff, NewAppointmentClient, NewAppointmentAdmin, AppointmentForm, DeleteService, AddService, AppointmentFormOtherMember, DeleteAppointment
 from models.data_classes import Appointment, Service, User
 from models.database import Database
 db = Database()
@@ -164,7 +164,7 @@ def new_appointment():
     
     return render_template('new_appointment.html', form=form, user_type=user_type)
 
-@appointment.route("/appointment/<int:appointment_id>service/delete/<int:service_id>", methods=['GET', 'POST'])
+@appointment.route("/appointment/<int:appointment_id>/service/delete/<int:service_id>", methods=['GET', 'POST'])
 def delete_service(appointment_id, service_id):
     db_service = db.get_service(f'service_id = {service_id}')
     service = Service(*db_service)
@@ -186,6 +186,27 @@ def delete_service(appointment_id, service_id):
         return redirect(url_for('appointment.user_appointment', appointment_id=service.appointment_id))
 
     return render_template('delete_service.html', appointment=appointment, service=service, form=form)
+
+@appointment.route("/appointment/<int:appointment_id>/delete/", methods=['GET', 'POST'])
+def delete_appointment(appointment_id):
+    db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
+    appointment = Appointment(*db_appointment)
+
+    form = DeleteAppointment()
+    if form.is_submitted():
+        db.delete_appointment(appointment)
+        refresh_db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
+        refresh_appointment = Appointment(*refresh_db_appointment)
+
+        (new_duration, new_nbr_services) = calculateAppointmentDurationAndServices(refresh_appointment)
+        refresh_appointment.duration = new_duration
+        refresh_appointment.nbr_services = new_nbr_services
+
+        db.update_appointment(refresh_appointment)
+        flash('Service deleted successfully!', 'success')
+        return redirect(url_for('appointment.user_appointment', appointment_id=appointment_id))
+
+    return render_template('delete_appointment.html', appointment=appointment, form=form)
 
 @appointment.route("/appointment/<int:appointment_id>/service", methods=['GET', 'POST'])
 def add_service(appointment_id):
