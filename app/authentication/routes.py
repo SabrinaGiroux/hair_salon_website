@@ -96,7 +96,11 @@ def profile():
     if form.validate_on_submit():
         if form.profile_image.data != 'profile-placeholder.jpeg':
             new_img_name = save_image(form.profile_image.data)
-            current_user.profile_image = new_img_name
+
+            if new_img_name == False:
+                flash('This file cannot be used as a profile image')
+            else:
+                current_user.profile_image = new_img_name
 
         current_user.name = form.name.data
         current_user.email = form.email.data

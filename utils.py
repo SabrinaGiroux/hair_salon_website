@@ -18,8 +18,7 @@ def save_image(form_file):
           img = Image.open(form_file)
           img.verify()
      except:
-          app.logger.debug("User added file that wasn't an image. Returning default...")
-          return 'profile-placeholder.jpeg'
+          return false
 
      #resize the image
      image_new_size= (64,64)
