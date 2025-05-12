@@ -10,7 +10,7 @@ from models.data_classes import User, Appointment, Service
 @login_required
 def admin_panel():
     ''' renders the admin panel page '''
-    if current_user.user_type != 'admin_super':
+    if current_user.user_type not in ('admin_super', 'admin_user','admin_appoint'):
         abort(403)
 
     ## Get data for clients, staff, admins, appointments and services
@@ -112,7 +112,7 @@ def admin_panel():
 @admin.route('/admin/warn-user/<int:id>', methods=["POST"])
 @login_required
 def warn_user(id):
-    if current_user.user_type != 'admin_super':
+    if current_user.user_type not in ('admin_super', 'admin_user'):
         abort(403)
 
     user = User(*db.get_user_by_id(id))
@@ -138,8 +138,9 @@ def warn_user(id):
 @admin.route('/admin/activate-user/<int:id>', methods=["POST"])
 @login_required
 def activate_user(id):
-    if current_user.user_type != 'admin_super':
+    if current_user.user_type not in ('admin_super', 'admin_user'):
         abort(403)
+
     user = User(*db.get_user_by_id(id))
     user.is_blocked = False
 
@@ -158,7 +159,7 @@ def activate_user(id):
 @admin.route('/admin/deactivate-user/<int:id>', methods=["POST"])
 @login_required
 def deactivate_user(id):
-    if current_user.user_type != 'admin_super':
+    if current_user.user_type not in ('admin_super', 'admin_user'):
         abort(403)
 
     user = User(*db.get_user_by_id(id))
@@ -177,7 +178,7 @@ def deactivate_user(id):
 @admin.route('/admin/create-user', methods=["POST", "GET"])
 @login_required
 def create_user():
-    if current_user.user_type != 'admin_super':
+    if current_user.user_type not in ('admin_super', 'admin_user'):
         abort(403)
 
     form = CreateUserForm()
@@ -224,7 +225,7 @@ def create_user():
 @admin.route("/admin/profile/<int:id>",  methods=["POST", "GET"])
 @login_required
 def profile(id):
-    if current_user.user_type != 'admin_super':
+    if current_user.user_type not in ('admin_super', 'admin_user'):
         abort(403)
 
     user_db = db.get_user_by_id(id)
@@ -242,7 +243,7 @@ def profile(id):
 @admin.route('/admin/delete-user/<int:id>', methods=["POST", "GET"])
 @login_required
 def delete_user(id):
-    if current_user.user_type != 'admin_super':
+    if current_user.user_type not in ('admin_super', 'admin_user'):
         abort(403)
 
     user = User(*db.get_user_by_id(id))
@@ -271,13 +272,3 @@ def admin_log():
     logs = db.get_logs()
     
     return render_template('admin_log.html', logs=logs)
-
-
-@admin.route('/admin/delete-user/<int:id>', methods=["POST", "GET"])
-@login_required
-def update_user(id):
-    if current_user.user_type != 'admin_super':
-        abort(403)
-
-
-    return render_template('profile.html', user=user)
