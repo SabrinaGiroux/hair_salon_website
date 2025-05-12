@@ -228,6 +228,9 @@ class AppointmentFormOtherMember(FlaskForm):
 class DeleteService(FlaskForm):
     delete = SubmitField('Yes, Delete service')
 
+class DeleteAppointment(FlaskForm):
+    delete = SubmitField('Yes, Delete appointment')
+
 class AddService(FlaskForm):
     services = SelectField(
         'service',
