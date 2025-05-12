@@ -309,14 +309,18 @@ def validate_new_appointment_form(form):
     # validate specialist is available
     if hasattr(form, 'specialists'):
         if form.specialists.data:
-            if not validate_new_appointment_specialist_availability(form.specialists.data, form.date.data, form.time.data):
+            if not validate_new_appointment_user_availability(form.specialists.data, form.date.data, form.time.data, True):
                 flash('Sorry, the specialist you chose if not available at that time.', 'error')
                 return False
     
-    # validate that client exists
+    # validate that client exists and is available
     if hasattr(form, 'client'):
         if not validate_new_appointment_client(form.client.data):
             flash('Sorry, the client you entered does not exist', 'error')
+            return False
+        
+        if not validate_new_appointment_user_availability(form.client.data, form.date.data, form.time.data, False):
+            flash('Sorry, the client you chose if not available at that time.', 'error')
             return False
 
 
@@ -326,21 +330,24 @@ def validate_new_appointment_date(selected_date):
         return False
     return True
 
-def validate_new_appointment_specialist_availability(selected_specialist, selected_date, selected_time):
-    specialist_appointments = []
+def validate_new_appointment_user_availability(selected_user, selected_date, selected_time, is_staff):
+    appointments = []
     available = True
-    db_specialist_appointments = db.get_specialist_appointment_by_name(selected_specialist)
+    if is_staff:
+        db_appointments = db.get_specialist_appointment_by_name(selected_user)
+    else:
+        db_appointments = db.get_specialist_appointment_by_username(selected_user)
 
     # Convert database tuples to Appointment objects, handling potential errors
-    for db_specialist_appointment in db_specialist_appointments:
-        specialist_appointments.append(Appointment(*db_specialist_appointment))
+    for db_appointment in db_appointments:
+        appointments.append(Appointment(*db_appointment))
 
     # Convert selected_time to a datetime object for easier comparison
     transformed_date = datetime.datetime(selected_date.year, selected_date.month, selected_date.day)
     transformed_time = datetime.timedelta(hours = int(selected_time))
     selected_datetime = transformed_date + transformed_time
 
-    for appointment in specialist_appointments:
+    for appointment in appointments:
         # Convert appointment date and start_time to a datetime object
         appointment_datetime = datetime.datetime.combine(appointment.date, appointment.start_time)
 

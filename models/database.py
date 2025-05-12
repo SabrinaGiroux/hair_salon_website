@@ -320,6 +320,22 @@ class Database:
             except Exception as e:
                 print(e)
 
+    def get_specialist_appointment_by_username(self, client_username):
+        '''returns all appointments of a specialist using their name'''
+        qry = f"""
+        SELECT
+            a.*
+        FROM
+            appointments a
+        JOIN users u ON a.client_id = u.user_id
+        WHERE u.username = '{client_username}';"""
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
+            except Exception as e:
+                print(e)
+
     # --------------
     # -- Services --
     # --------------
