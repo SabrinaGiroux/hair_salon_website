@@ -1,9 +1,93 @@
 
 from flask_wtf import FlaskForm
-from wtforms import StringField, SubmitField, SelectField, DateField, TelField, EmailField, TimeField
-from wtforms.validators import InputRequired, ReadOnly, Length
+from wtforms import StringField, SubmitField, SelectField, DateField, TelField, EmailField, TimeField, FieldList, BooleanField
+from wtforms.validators import InputRequired, ReadOnly, Length, Optional
 
-class NewAppointment(FlaskForm):
+class NewAppointmentStaff(FlaskForm):
+    '''Form for registering a new user.'''
+    date = DateField(
+        "date",
+        validators=[InputRequired()]
+	)
+    
+    time = SelectField(
+        "time",
+        choices=[('', "--Select time--"),(9, "9:00"), (10, "10:00"), (11, "11:00"), (12, "12:00"), (13, "13:00"), (14, "14:00"), (15, "15:00"), (16, "16:00"), (17, "17:00"), (18, "18:00")],
+        validators=[InputRequired()]
+	)
+    
+    client = StringField(
+        "client",
+        validators=[InputRequired()]
+    )
+    
+    hair_styling_short = BooleanField("Hair styling (short hair)")
+    hair_styling_long = BooleanField("Hair styling (long hair)")
+    haircut_long = BooleanField("Haircut (long hair)")
+    haircut_short = BooleanField("Haircut (short hair)")
+    hair_coloring_long = BooleanField("Hair coloring (long hair)")
+    hair_coloring_short = BooleanField("Hair coloring (short hair)")
+    highlights_long = BooleanField("Highlights (long hair)")
+    highlights_short = BooleanField("Highlights (short hair)")
+    scalp_massage = BooleanField("Scalp massage")
+    hair_wash = BooleanField("Hair wash")
+    manicure = BooleanField("Manicure")
+    pedicure = BooleanField("Pedicure")
+
+    price = StringField(
+        "price",
+        validators=[ReadOnly()]
+    )
+    
+    submit = SubmitField('Book Appointment')
+
+class NewAppointmentClient(FlaskForm):
+    '''Form for registering a new user.'''
+    date = DateField(
+        "date",
+        validators=[InputRequired()]
+	)
+    
+    time = SelectField(
+        "time",
+        choices=[('', "--Select time--"),(9, "9:00"), (10, "10:00"), (11, "11:00"), (12, "12:00"), (13, "13:00"), (14, "14:00"), (15, "15:00"), (16, "16:00"), (17, "17:00"), (18, "18:00")],
+        validators=[InputRequired()]
+	)
+    
+    specialists = SelectField(
+        "specialists",
+        choices=[('', "--Select specialist--"),("Mike", "Mike"), ("Sarah", "Sarah"), ("Emma", "Emma")],
+        validators=[InputRequired()]
+    )
+    
+    services = SelectField(
+        "services",
+        choices=[("haircut", "Haircut and Styling"), ("pedicure", "Pedicure"), ("manicure", "Manicure"), ("colour", "Colour and styling"), ("treatment", "Hair treatment")],
+        validators=[InputRequired()]
+    )
+    
+    price = StringField(
+        "price",
+        validators=[ReadOnly()]
+    )
+
+    hair_styling_short = BooleanField("Hair styling (short hair)")
+    hair_styling_long = BooleanField("Hair styling (long hair)")
+    haircut_long = BooleanField("Haircut (long hair)")
+    haircut_short = BooleanField("Haircut (short hair)")
+    hair_coloring_long = BooleanField("Hair coloring (long hair)")
+    hair_coloring_short = BooleanField("Hair coloring (short hair)")
+    highlights_long = BooleanField("Highlights (long hair)")
+    highlights_short = BooleanField("Highlights (short hair)")
+    scalp_massage = BooleanField("Scalp massage")
+    hair_wash = BooleanField("Hair wash")
+    manicure = BooleanField("Manicure")
+    pedicure = BooleanField("Pedicure")
+    
+    
+    submit = SubmitField('Book Appointment')
+
+class NewAppointmentAdmin(FlaskForm):
     '''Form for registering a new user.'''
     date = DateField(
         "date",
@@ -32,6 +116,19 @@ class NewAppointment(FlaskForm):
         "price",
         validators=[ReadOnly()]
     )
+
+    hair_styling_short = BooleanField("Hair styling (short hair)")
+    hair_styling_long = BooleanField("Hair styling (long hair)")
+    haircut_long = BooleanField("Haircut (long hair)")
+    haircut_short = BooleanField("Haircut (short hair)")
+    hair_coloring_long = BooleanField("Hair coloring (long hair)")
+    hair_coloring_short = BooleanField("Hair coloring (short hair)")
+    highlights_long = BooleanField("Highlights (long hair)")
+    highlights_short = BooleanField("Highlights (short hair)")
+    scalp_massage = BooleanField("Scalp massage")
+    hair_wash = BooleanField("Hair wash")
+    manicure = BooleanField("Manicure")
+    pedicure = BooleanField("Pedicure")
     
     
     submit = SubmitField('Book Appointment')
