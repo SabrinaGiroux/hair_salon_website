@@ -21,12 +21,6 @@ class NewAppointmentStaff(FlaskForm):
         validators=[InputRequired()]
     )
     
-
-    price = StringField(
-        "price",
-        validators=[ReadOnly()]
-    )
-    
     submit = SubmitField('Book Appointment')
 
 class NewAppointmentClient(FlaskForm):
@@ -58,11 +52,6 @@ class NewAppointmentClient(FlaskForm):
         "services",
         choices=[("haircut", "Haircut and Styling"), ("pedicure", "Pedicure"), ("manicure", "Manicure"), ("colour", "Colour and styling"), ("treatment", "Hair treatment")],
         validators=[InputRequired()]
-    )
-    
-    price = StringField(
-        "price",
-        validators=[ReadOnly()]
     )
 
     submit = SubmitField('Book Appointment')
@@ -96,11 +85,6 @@ class NewAppointmentAdmin(FlaskForm):
         "services",
         choices=[('', "--Select service--"),("haircut", "Haircut and Styling"), ("pedicure", "Pedicure"), ("manicure", "Manicure"), ("colour", "Colour and styling"), ("treatment", "Hair treatment")],
         validators=[InputRequired()]
-    )
-    
-    price = StringField(
-        "price",
-        validators=[ReadOnly()]
     )
     
     submit = SubmitField('Book Appointment')
