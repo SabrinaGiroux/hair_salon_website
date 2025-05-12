@@ -300,6 +300,20 @@ def calculateAppointmentDurationAndServices(appointment):
 
 def validate_new_appointment_form(form):
     # validate that the date is in the future
-    flash(form.date)
-    # validate that the time is within working hours
+    if not validate_new_appointment_date(form.date.data):
+        flash('Cannot book an appointment for today or a past date.', 'error')
+        return False
+    
+    # validate specialist is available
+    if hasattr(form, 'specialists'):
+        if form.specialists.data:
+            if not validate_new_appointment_specialist_availability(form.specialists.data, form.date.data, form.time.data):
+                flash('Sorry, the specialist you chose if not available at that time.', 'error')
+                return False
+    
     # validate that client exists
+    if hasattr(form, 'client'):
+        if not validate_new_appointment_client(form.client.data):
+            flash('Sorry, the client you entered does not exist', 'error')
+            return False
+
