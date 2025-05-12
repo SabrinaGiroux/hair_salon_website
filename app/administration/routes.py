@@ -128,6 +128,7 @@ def warn_user(id):
     if (updatedUser):
         ## Add a message to say it was successful
         flash(f"User {id} was succesfully warned!")
+        db.add_log(f"'{current_user.id}', 'warned user {id}'")
     else:
         flash(f"Error: {id}'s warnings were not updated ")
 
@@ -145,6 +146,7 @@ def activate_user(id):
     updatedUser = db.update_user(user)
     if (updatedUser):
         ## Add a message to say it was successful
+        db.add_log(f"'{current_user.id}', 'activated user {id}'")
         flash(f"User {id}'s account was succesfully activated!")
     else:
         flash(f"Error: {id}'s account was not activated")
@@ -165,6 +167,7 @@ def deactivate_user(id):
     updatedUser = db.update_user(user)
     if (updatedUser):
         ## Add a message to say it was successful
+        db.add_log(f"'{current_user.id}', 'blocked user {id}'")
         flash(f"User {id}'s account was succesfully blocked!")
     else:
         flash(f"Error: {id} was not blocked")
@@ -212,6 +215,7 @@ def create_user():
             return redirect(url_for('authentication.sign_up'))
         
         flash('Account created successfully. ', 'success')
+        db.add_log(f"'{current_user.id}', 'create user {new_user.name}'")
         return redirect(url_for('admin.admin_panel'))
 
 
@@ -249,6 +253,7 @@ def delete_user(id):
         if (deleted):
             ## Add a message to say it was successful
             flash(f"User {id}'s account was succesfully deleted!")
+            db.add_log(f"'{current_user.id}', 'deleted user {id}'")
             return redirect(url_for('admin.admin_panel'))
         else:
             flash(f"Error: User {id}'s account was not deleted")
