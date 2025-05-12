@@ -364,3 +364,10 @@ def validate_new_appointment_specialist_availability(selected_specialist, select
             break
 
     return available
+
+def validate_new_appointment_client(client_username):
+    client = db.get_user_by_username(client_username)
+    if not client:
+        return False
+    else:
+        return True
