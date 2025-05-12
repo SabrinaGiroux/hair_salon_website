@@ -144,6 +144,15 @@ def new_appointment():
     ''' renders the home page '''
     user_type = current_user.user_type
 
+    appointments = []
+    db_user_appointments = db.get_appointments(f'client_id = {current_user.id} OR staff_id = {current_user.id}')
+
+    if db_user_appointments:
+        for appointment_db in db_user_appointments:
+            appointments.append(Appointment(*appointment_db))
+    else :
+        flash('You have no existing appointments.', 'danger')
+
     specialists = []
     for specialist_db in db.get_specialists():
         specialists.append(specialist_db[0])
@@ -162,7 +171,7 @@ def new_appointment():
             flash('Appointment created successfully!', 'success')
             return redirect(url_for('appointment.user_appointments', user_id=current_user.id))
     
-    return render_template('new_appointment.html', form=form, user_type=user_type)
+    return render_template('new_appointment.html', form=form, user_type=user_type, appointments=appointments)
 
 @appointment.route("/appointment/<int:appointment_id>/service/delete/<int:service_id>", methods=['GET', 'POST'])
 def delete_service(appointment_id, service_id):

@@ -9,7 +9,7 @@
 {% block content %}
     <section class="new-appointment-container">
         <section class="all-user-appointments">
-            <h2> My Appointments ( 2 ) </h2>
+            <h2> My Appointments ({{ appointments|length }}) </h2>
             <section class="appointments-list">
                 <table>
                     <thead>
@@ -32,6 +32,18 @@
                                     </span>
                                 </div>
                             </th>
+                            {% if current_user.user_type == 'staff' or current_user.user_type == 'admin_appoint' %}
+                            <th>
+                                <div>
+                                    <span>Client</span>
+                                    <span class="sort-arrows">
+                                        <img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+                                        <img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+                                    </span>
+                                </div>
+                            </th>
+                            {% endif %}
+                            {% if current_user.user_type == 'client' or current_user.user_type == 'admin_appoint' %}
                             <th>
                                 <div>
                                     <span>Specialist</span>
@@ -41,9 +53,10 @@
                                     </span>
                                 </div>
                             </th>
+                            {% endif %}
                             <th>
                                 <div>
-                                    <span>Service</span>
+                                    <span>Services</span>
                                     <span class="sort-arrows">
                                         <img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
                                         <img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
@@ -62,20 +75,20 @@
                         </tr>
                     </thead>
                     <tbody>
+                        {% for appointment in appointments %}
                         <tr>
-                            <td>2025-04-15</td>
-                            <td>10:00 AM</td>
-                            <td>Sarah</td>
-                            <td>Haircut & Styling</td>
-                            <td><span class="status-label status-label__open">Open</span></td>
+                            <td>{{ appointment.date }}</td>
+                            <td>{{ appointment.start_time.strftime('%I:%M %p') }}</td>
+                            {% if current_user.user_type == 'staff' or current_user.user_type == 'admin_appoint' %}
+                                <td>{{ appointment.client_name }}</td>
+                            {% endif %}
+                            {% if current_user.user_type == 'client' or current_user.user_type == 'admin_appoint' %}
+                                <td>{{ appointment.staff_name }}</td>
+                            {% endif %}
+                            <td>{{ appointment.nbr_services }}</td>
+                            <td><span class="status-label status-label__{{ appointment.status }}">{{ appointment.status }}</span></td>
                         </tr>
-                        <tr>
-                            <td>2025-04-15</td>
-                            <td>10:00 AM</td>
-                            <td>Sarah</td>
-                            <td>Haircut & Styling</td>
-                            <td><span class="status-label status-label__open">Open</span></td>
-                        </tr>
+                        {% endfor %}
                     </tbody>
                 </table>
             </section>
