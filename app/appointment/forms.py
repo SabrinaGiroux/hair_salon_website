@@ -180,8 +180,6 @@ class AppointmentForm(FlaskForm):
     
     save = SubmitField('Save Changes')
 
-    delete = SubmitField('Delete appointment')
-
 class AppointmentFormOtherMember(FlaskForm):
     '''Form for modifying an appointment.'''
     client_name = StringField(
