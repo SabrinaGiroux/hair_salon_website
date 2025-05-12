@@ -1,4 +1,5 @@
-from datetime import timedelta
+from datetime import datetime, date, timedelta
+import datetime
 import pdb
 from flask import abort, redirect, render_template, flash, url_for
 from flask_login import current_user, login_required
@@ -325,3 +326,41 @@ def validate_new_appointment_date(selected_date):
         return False
     return True
 
+def validate_new_appointment_specialist_availability(selected_specialist, selected_date, selected_time):
+    specialist_appointments = []
+    available = True
+    db_specialist_appointments = db.get_specialist_appointment_by_name(selected_specialist)
+
+    # Convert database tuples to Appointment objects, handling potential errors
+    for db_specialist_appointment in db_specialist_appointments:
+        specialist_appointments.append(Appointment(*db_specialist_appointment))
+
+    # Convert selected_time to a datetime object for easier comparison
+    transformed_date = datetime.datetime(selected_date.year, selected_date.month, selected_date.day)
+    transformed_time = datetime.timedelta(hours = int(selected_time))
+    selected_datetime = transformed_date + transformed_time
+
+    for appointment in specialist_appointments:
+        # Convert appointment date and start_time to a datetime object
+        appointment_datetime = datetime.datetime.combine(appointment.date, appointment.start_time)
+
+        # Calculate the end time of the existing appointment
+        try:
+            duration_parts = appointment.duration.split('h')
+            duration_hours = int(duration_parts[0])
+            duration_minutes = int(duration_parts[1].strip('min'))  # Remove 'min' and any extra spaces
+        except ValueError:
+            return False
+        appointment_end_datetime = appointment_datetime + timedelta(hours=duration_hours, minutes=duration_minutes)
+
+        # Check for overlap:
+        # 1. New appointment starts during existing appointment
+        # 2. Existing appointment starts at or before the new appointment starts, and ends after the new appointment starts.
+        if (
+            appointment_datetime <= selected_datetime < appointment_end_datetime or
+            appointment_datetime <= selected_datetime < appointment_end_datetime
+        ):
+            available = False
+            break
+
+    return available
