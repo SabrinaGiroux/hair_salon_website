@@ -20,28 +20,28 @@
 			<section class="filter-type filter-type__status">
 				<h3>Status</h3>
 				<span class="filter-option">
-					<label for="filter-status__all">All</label>
-					<input type="checkbox" name="filter-status" value="all" id="filter-status__all" checked>
-				</span>
-				<span class="filter-option">
 					<label for="filter-status__approved">Approved</label>
-					<input type="checkbox" name="filter-status" value="approved" id="filter-status__approved">
+					<input type="checkbox" name="filter-status" value="approved" id="filter-status__approved" checked>
 				</span>
 				<span class="filter-option">
 					<label for="filter-status__closed">Closed</label>
-					<input type="checkbox" name="filter-status" value="closed" id="filter-status__closed">
+					<input type="checkbox" name="filter-status" value="closed" id="filter-status__closed" checked>
 				</span>
 				<span class="filter-option">
 					<label for="filter-status__cancelled">Cancelled</label>
-					<input type="checkbox" name="filter-status" value="cancelled" id="filter-status__cancelled">
+					<input type="checkbox" name="filter-status" value="cancelled" id="filter-status__cancelled" checked>
 				</span>
 				<span class="filter-option">
 					<label for="filter-status__pending">Pending Approval</label>
-					<input type="checkbox" name="filter-status" value="pending" id="filter-status__pending">
+					<input type="checkbox" name="filter-status" value="pending" id="filter-status__pending" checked>
 				</span>
 			</section>
 			<section class="filter-type filter-type__specialists">
 				<h3>Specialist</h3>
+				<span class="filter-option">
+					<label for="filter-status__all">All</label>
+					<input type="checkbox" name="filter-status" value="all" id="filter-status__all" checked>
+				</span>
 				{%  for specialist in specialists %}
 					<span class="filter-option">
 						<label for="filter-specialist__{{ specialist.id }}">{{ specialist }}</label>

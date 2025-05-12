@@ -1,8 +1,70 @@
+let approvedAppointments = [];
+let closedAppointments = [];
+let cancelledAppointments = [];
+let pendingAppointments = [];
+
 export function filterAppointments(){
-	let statusFilter = document.querySelectorAll(".filter-type__status input[type='checkbox']");
 	let specialistsFilter = document.querySelectorAll(".filter-type__specialists input[type='checkbox']");
 	let dateFilter = document.querySelectorAll(".filter-type__date input");
+	let appointmentsTableBody = document.querySelector('.appointments-list table tbody');
+	classAppointmentsByStatus(appointmentsTableBody)
+
+	applyStatusFilter(appointmentsTableBody);
 }
+
+function applyStatusFilter(tableBody){
+	let statusFilter = document.querySelectorAll(".filter-type__status input[type='checkbox']");
+	let allStatusCheckBox = document.getElementById('filter-status__all');
+	let checkedFilters = []
+
+	Array.from(statusFilter).forEach(filter =>{
+		if (filter.checked) checkedFilters.push(filter.value)
+		filter.addEventListener('click', e=>{
+			if (e.target.checked) {
+				checkedFilters.push(e.target.value)
+            } else {
+				//  remove filter value from checkedFilter
+                const index = checkedFilters.indexOf(e.target.value); // returns -1 if filter not found
+                if (index > -1) {
+                    checkedFilters.splice(index, 1);
+                }
+			}
+
+			tableBody.innerHTML = '';
+			checkedFilters.forEach(checkedFilter => {
+				if (checkedFilter == 'approved') displaySelectedStatusAppointment(tableBody, approvedAppointments)
+				if (checkedFilter == 'closed') displaySelectedStatusAppointment(tableBody, closedAppointments)
+				if (checkedFilter == 'cancelled') displaySelectedStatusAppointment(tableBody, cancelledAppointments)
+				if (checkedFilter == 'pending') displaySelectedStatusAppointment(tableBody, pendingAppointments)
+			});
+		});
+	});
+}
+
+
+function classAppointmentsByStatus(tableBody){
+	Array.from(tableBody.children).forEach( row =>{
+		Array.from(Array.from(row.children)).forEach((td, index) => {
+			if (index == 5){
+				let status = td.firstChild.textContent;
+				if (status == 'approved') approvedAppointments.push(row)
+				if (status == 'closed') closedAppointments.push(row)
+				if (status == 'cancelled') cancelledAppointments.push(row)
+				if (status == 'pending') pendingAppointments.push(row)
+			}
+		})
+		
+	});
+}
+
+function displaySelectedStatusAppointment(tableBody, arrayOfRows) {
+    tableBody.innerHTML = tableBody.innerHTML;
+
+    arrayOfRows.forEach(row => {
+        tableBody.appendChild(row);
+    });
+}
+
 
 export function sortAppointments() {
     const tableHeaders = document.querySelectorAll('thead th');
