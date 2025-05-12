@@ -10,11 +10,15 @@
 	padding: 0 5rem 3rem;
 }
 
-.appointments h1 {
+.appointments .appointments_header {
 	grid-area: header;
-	display: grid;
-	place-content: center;
+	display: flex;
+	justify-content: space-between;
 	padding: 1.5rem 0;
+}
+
+.appointments h1 {
+	margin-left: calc(25% + 2.5rem);
 }
 
 /* Filters */
