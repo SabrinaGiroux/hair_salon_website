@@ -310,7 +310,7 @@ def validate_new_appointment_form(form):
     if hasattr(form, 'specialists'):
         if form.specialists.data:
             if not validate_new_appointment_user_availability(form.specialists.data, form.date.data, form.time.data, True):
-                flash('Sorry, the specialist you chose if not available at that time.', 'error')
+                flash('Sorry, the specialist you chose has an other appointment at that time.', 'error')
                 return False
     
     # validate that client exists and is available
@@ -320,8 +320,20 @@ def validate_new_appointment_form(form):
             return False
         
         if not validate_new_appointment_user_availability(form.client.data, form.date.data, form.time.data, False):
-            flash('Sorry, the client you chose if not available at that time.', 'error')
+            flash('Sorry, the client you chose has an other appointment at that time.', 'error')
             return False
+    
+    # validate that current user is available
+    if current_user.user_type == 'client':
+        if not validate_new_appointment_user_availability(current_user.username, form.date.data, form.time.data, False):
+            flash('Sorry, you already have an other appointment at that time.', 'error')
+            return False
+    
+    if current_user.user_type == 'staff':
+        if not validate_new_appointment_user_availability(current_user.name, form.date.data, form.time.data, True):
+            flash('Sorry, you already have an other appointment at that time.', 'error')
+            return False
+
 
 
 def validate_new_appointment_date(selected_date):
