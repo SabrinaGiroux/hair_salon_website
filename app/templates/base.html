@@ -25,7 +25,7 @@
 				<span class="nav-section">
 					<span><a href="{{ url_for('appointment.appointments') }}">My Appointments</a></span>
 					<span><a href="{{ url_for('report.user_reports', user_id=current_user.id) }}">My Reports</a></span>
-					{% if is_admin %}
+					{% if current_user.access_level == 3 %}
 						<span><a href="{{ url_for('admin.admin_panel') }}">Admin panel</a></span>
 					{% endif %}
 				</span>|
