@@ -194,7 +194,7 @@ class Database:
     def add_user(self, user):
         '''Add a user to the database'''
 
-        qry = f"INSERT INTO users(is_active, user_type, access_level, username, email, name, user_image, password, phone_number, address, pay_rate, specialty, warnings, is_blocked) VALUES ('{user.is_signed_in}', '{user.user_type}', '{user.access_level}', '{user.username}', '{user.email}', null, null, '{user.password}', null, null, null, null, 0, false) RETURNING user_id"
+        qry = f"INSERT INTO users(is_active, user_type, access_level, username, email, name, password, phone_number, address, pay_rate, specialty, warnings, is_blocked) VALUES ('{user.is_signed_in}', '{user.user_type}', '{user.access_level}', '{user.username}', '{user.email}', null, '{user.password}', null, null, null, null, 0, false) RETURNING user_id"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -223,7 +223,7 @@ class Database:
 
     def update_user(self, user):
         '''Update a user'''
-        qry = f"UPDATE users SET name='{user.name}', email='{user.email}', phone_number='{user.phone_number}', address='{user.address}', age='{user.age}', warnings='{user.warnings}', is_blocked='{user.is_blocked}', specialty='{user.specialty}' WHERE user_id={user.id}"
+        qry = f"UPDATE users SET name='{user.name}', email='{user.email}', phone_number='{user.phone_number}', address='{user.address}', age='{user.age}', warnings='{user.warnings}', is_blocked='{user.is_blocked}', user_image='{user.profile_image}', specialty='{user.specialty}' WHERE user_id={user.id}"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
