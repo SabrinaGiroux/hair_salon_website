@@ -11,8 +11,7 @@
         <section class="user-profile__header">
             <h1> My Profile </h1> 
             <section class="user-profile__image">
-                <img src="{{ url_for('static', filename='images/profile/'+current_user.user_image) }}" alt="User's profile picture">
-                <input type="file" name="user-image" id="user-image">
+                <img src="{{ url_for('static', filename='images/profile/'+current_user.profile_image) }}" alt="User's profile picture">
             </section> 
             <a href="{{ url_for('authentication.password_change') }}">
                 <button>Change password</button>
@@ -44,6 +43,11 @@
             <div class="input-label">
                 <label for="age">Age</label>
                 {{ form.age() }}
+            </div>
+
+            <div class="input-label">
+                <label for="profile-image"> Profile Image</label>
+                {{ form.profile_image() }}
             </div>
 
             {% if is_staff %}
