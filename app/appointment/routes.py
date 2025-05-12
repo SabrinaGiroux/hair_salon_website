@@ -153,17 +153,18 @@ def new_appointment():
     elif user_type == 'user_appoint':
         form = NewAppointmentAdmin(specialists=specialists)
     
-    if form.validate_on_submit():
-        validate_new_appointment_form(form)
-        return redirect(url_for('appointment.user_appointments', user_id=current_user.id))
+    if form.is_submitted():
+        if not validate_new_appointment_form(form):
+            return render_template('new_appointment.html', form=form, user_type=user_type)
+        else:
+            return redirect(url_for('appointment.user_appointments', user_id=current_user.id))
     
     return render_template('new_appointment.html', form=form, user_type=user_type)
 
 @appointment.route("/appointment/<int:appointment_id>service/delete/<int:service_id>", methods=['GET', 'POST'])
 def delete_service(appointment_id, service_id):
     db_service = db.get_service(f'service_id = {service_id}')
-    service = Service(*db_service)
-    db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
+    service = Service(*db_service)    db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
     appointment = Appointment(*db_appointment)
 
     form = DeleteService()
