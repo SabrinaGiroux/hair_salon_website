@@ -11,7 +11,7 @@ CREATE TABLE users (
     username varchar NOT NULL UNIQUE,
     email varchar,
     name varchar unique,
-    user_image varchar default('default-user.png'),
+    user_image varchar default('profile-placeholder.jpeg'),
     password varchar not null,
     phone_number varchar,
     address varchar default ('Montreal'),
