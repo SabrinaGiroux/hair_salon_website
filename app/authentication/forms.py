@@ -1,7 +1,7 @@
 
 from flask_wtf import FlaskForm
 from wtforms import StringField, IntegerField, SubmitField, PasswordField, EmailField, TelField, BooleanField
-from wtforms.validators import InputRequired, Length, EqualTo, Optional
+from wtforms.validators import InputRequired, Length, EqualTo, Optional, NumberRange
 from flask_wtf.file import FileField, FileAllowed
 
 class RegisterForm(FlaskForm):
@@ -93,7 +93,8 @@ class ProfileForm(FlaskForm):
     age = IntegerField(
         'age', 
         validators=[
-            InputRequired()
+            InputRequired(),
+            NumberRange(1,120)
         ]
     )
     
