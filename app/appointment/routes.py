@@ -440,7 +440,7 @@ def create_new_appointment(form):
 
     appointment = Appointment(
         appointment_id = None, # will be assigned by db
-        status = 'open',
+        status = 'pending',
         approved = False,
         date = appointment_datetime,
         start_time = start_time_timedelta,
