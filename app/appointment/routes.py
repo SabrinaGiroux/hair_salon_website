@@ -1,7 +1,7 @@
 from datetime import datetime, date, timedelta
 import datetime
 import pdb
-from flask import abort, redirect, render_template, flash, url_for
+from flask import abort, redirect, render_template, flash, session, url_for
 from flask_login import current_user, login_required
 from . import appointment
 from app.appointment.forms import NewAppointmentStaff, NewAppointmentClient, NewAppointmentAdmin, AppointmentForm, DeleteService, AddService, AppointmentFormOtherMember, DeleteAppointment
@@ -192,19 +192,21 @@ def delete_appointment(appointment_id):
     db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
     appointment = Appointment(*db_appointment)
 
+    db_services = db.get_services(f'appointment_id = {appointment.id}')
+    services = []
+    for service_db in db_services:
+        services.append(Service(*service_db))
+
     form = DeleteAppointment()
     if form.is_submitted():
+        for service in services:
+            delete_service(appointment.id, service.id)
+        
+        session.pop('_flashes', None)
+
         db.delete_appointment(appointment)
-        refresh_db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
-        refresh_appointment = Appointment(*refresh_db_appointment)
-
-        (new_duration, new_nbr_services) = calculateAppointmentDurationAndServices(refresh_appointment)
-        refresh_appointment.duration = new_duration
-        refresh_appointment.nbr_services = new_nbr_services
-
-        db.update_appointment(refresh_appointment)
-        flash('Service deleted successfully!', 'success')
-        return redirect(url_for('appointment.user_appointment', appointment_id=appointment_id))
+        flash('Appointment deleted successfully!', 'success')
+        return redirect(url_for('appointment.user_appointments', user_id = current_user.id))
 
     return render_template('delete_appointment.html', appointment=appointment, form=form)
 

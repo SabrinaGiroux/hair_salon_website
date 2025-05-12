@@ -265,10 +265,10 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def delete_appointment(self, cond):
+    def delete_appointment(self, appointment):
         '''Delete an appointment from the database'''
 
-        qry = f'DELETE FROM appointments WHERE {cond}'
+        qry = f"DELETE FROM appointments WHERE appointment_id = '{appointment.id}'"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
