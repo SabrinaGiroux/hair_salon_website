@@ -158,6 +158,8 @@ def new_appointment():
         if not validate_new_appointment_form(form):
             return render_template('new_appointment.html', form=form, user_type=user_type)
         else:
+            create_new_appointment(form)
+            flash('Appointment created successfully!', 'success')
             return redirect(url_for('appointment.user_appointments', user_id=current_user.id))
     
     return render_template('new_appointment.html', form=form, user_type=user_type)
@@ -323,6 +325,8 @@ def validate_new_appointment_form(form):
             flash('Sorry, the client you chose has an other appointment at that time.', 'error')
             return False
     
+    return True
+    
     # validate that current user is available
     if current_user.user_type == 'client':
         if not validate_new_appointment_user_availability(current_user.username, form.date.data, form.time.data, False):
@@ -333,8 +337,6 @@ def validate_new_appointment_form(form):
         if not validate_new_appointment_user_availability(current_user.name, form.date.data, form.time.data, True):
             flash('Sorry, you already have an other appointment at that time.', 'error')
             return False
-
-
 
 def validate_new_appointment_date(selected_date):
     today = date.today()
@@ -390,3 +392,49 @@ def validate_new_appointment_client(client_username):
         return False
     else:
         return True
+
+
+def create_new_appointment(form):
+    appointment = Appointment(
+        id = None, # will be assigned by db
+        status = 'open',
+        approved = False,
+        date = datetime.datetime(form.date.data),
+        start_time = datetime.timedelta(form.time.data),
+        duration = None, # will be calulated later
+        venue = None,
+        client_id = None,
+        staff_id = None,
+        client_name = None,
+        staff_name = None,
+        nbr_services = 0,
+        update_initiator_id = current_user.id,
+        cancel_initiator_id = None
+    )
+
+    # Associate selected services with the appointment
+    selected_services = []
+    if hasattr(form, 'hair_styling_short') and form.hair_styling_short.data:
+        selected_services.append("Hair styling (short hair)")
+    if hasattr(form, 'hair_styling_long') and form.hair_styling_long.data:
+        selected_services.append("Hair styling (long hair)")
+    if hasattr(form, 'haircut_long') and form.haircut_long.data:
+        selected_services.append("Haircut (long hair)")
+    if hasattr(form, 'haircut_short') and form.haircut_short.data:
+        selected_services.append("Haircut (short hair)")
+    if hasattr(form, 'hair_coloring_long') and form.hair_coloring_long.data:
+        selected_services.append("Hair coloring (long hair)")
+    if hasattr(form, 'hair_coloring_short') and form.hair_coloring_short.data:
+        selected_services.append("Hair coloring (short hair)")
+    if hasattr(form, 'highlights_long') and form.highlights_long.data:
+        selected_services.append("Highlights (long hair)")
+    if hasattr(form, 'highlights_short') and form.highlights_short.data:
+        selected_services.append("Highlights (short hair)")
+    if hasattr(form, 'scalp_massage') and form.scalp_massage.data:
+        selected_services.append("Scalp massage")
+    if hasattr(form, 'hair_wash') and form.hair_wash.data:
+        selected_services.append("Hair wash")
+    if hasattr(form, 'manicure') and form.manicure.data:
+        selected_services.append("Manicure")
+    if hasattr(form, 'pedicure') and form.pedicure.data:
+        selected_services.append("Pedicure")
