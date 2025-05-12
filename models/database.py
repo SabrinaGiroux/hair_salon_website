@@ -223,7 +223,7 @@ class Database:
 
     def update_user(self, user):
         '''Update a user'''
-        qry = f"UPDATE users SET name='{user.name}', email='{user.email}', phone_number='{user.phone_number}', address='{user.address}', age='{user.age}', warnings='{user.warnings}', is_blocked='{user.is_blocked}', specialty='{user.specialty}' WHERE user_id={user.id}"
+        qry = f"UPDATE users SET name='{user.name}', email='{user.email}', phone_number='{user.phone_number}', address='{user.address}', age='{user.age}', warnings='{user.warnings}', is_blocked='{user.is_blocked}', user_image='{user.profile_image}', specialty='{user.specialty}' WHERE user_id={user.id}"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
