@@ -21,18 +21,6 @@ class NewAppointmentStaff(FlaskForm):
         validators=[InputRequired()]
     )
     
-    hair_styling_short = BooleanField("Hair styling (short hair)")
-    hair_styling_long = BooleanField("Hair styling (long hair)")
-    haircut_long = BooleanField("Haircut (long hair)")
-    haircut_short = BooleanField("Haircut (short hair)")
-    hair_coloring_long = BooleanField("Hair coloring (long hair)")
-    hair_coloring_short = BooleanField("Hair coloring (short hair)")
-    highlights_long = BooleanField("Highlights (long hair)")
-    highlights_short = BooleanField("Highlights (short hair)")
-    scalp_massage = BooleanField("Scalp massage")
-    hair_wash = BooleanField("Hair wash")
-    manicure = BooleanField("Manicure")
-    pedicure = BooleanField("Pedicure")
 
     price = StringField(
         "price",
@@ -77,20 +65,6 @@ class NewAppointmentClient(FlaskForm):
         validators=[ReadOnly()]
     )
 
-    hair_styling_short = BooleanField("Hair styling (short hair)")
-    hair_styling_long = BooleanField("Hair styling (long hair)")
-    haircut_long = BooleanField("Haircut (long hair)")
-    haircut_short = BooleanField("Haircut (short hair)")
-    hair_coloring_long = BooleanField("Hair coloring (long hair)")
-    hair_coloring_short = BooleanField("Hair coloring (short hair)")
-    highlights_long = BooleanField("Highlights (long hair)")
-    highlights_short = BooleanField("Highlights (short hair)")
-    scalp_massage = BooleanField("Scalp massage")
-    hair_wash = BooleanField("Hair wash")
-    manicure = BooleanField("Manicure")
-    pedicure = BooleanField("Pedicure")
-    
-    
     submit = SubmitField('Book Appointment')
 
 class NewAppointmentAdmin(FlaskForm):
@@ -128,20 +102,6 @@ class NewAppointmentAdmin(FlaskForm):
         "price",
         validators=[ReadOnly()]
     )
-
-    hair_styling_short = BooleanField("Hair styling (short hair)")
-    hair_styling_long = BooleanField("Hair styling (long hair)")
-    haircut_long = BooleanField("Haircut (long hair)")
-    haircut_short = BooleanField("Haircut (short hair)")
-    hair_coloring_long = BooleanField("Hair coloring (long hair)")
-    hair_coloring_short = BooleanField("Hair coloring (short hair)")
-    highlights_long = BooleanField("Highlights (long hair)")
-    highlights_short = BooleanField("Highlights (short hair)")
-    scalp_massage = BooleanField("Scalp massage")
-    hair_wash = BooleanField("Hair wash")
-    manicure = BooleanField("Manicure")
-    pedicure = BooleanField("Pedicure")
-    
     
     submit = SubmitField('Book Appointment')
 

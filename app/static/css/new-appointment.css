@@ -41,3 +41,23 @@
 	display: flex;
 	align-items: center;
 }
+
+.services-preview {
+	color: var(--navy);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.services-preview span{
+	border: 1px solid var(--navy);
+	padding: 1em;
+	border-radius: 8px;
+	background-color: var(--label-background-blue);
+}
+
+.input-label--services__list p {
+	color: darkgray;
+	text-align: left;
+	margin: 1em 0;
+}
