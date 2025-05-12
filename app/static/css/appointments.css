@@ -144,7 +144,7 @@ th div{
     font-weight: 500;
 }
 
-.status-label__open{
+.status-label__approved{
 	background-color: var(--label-background-green);
 	color: var(--label-text-green);
 	border: 1px solid var(--label-text-green);
@@ -160,4 +160,10 @@ th div{
 	background-color: var(--label-background-blue);
 	color: var(--label-text-blue);
 	border: 1px solid var(--label-text-blue);
+}
+
+.status-label__pending{
+	background-color: var(--label-background-orange);
+	color: var(--label-text-orange);
+	border: 1px solid var(--label-text-orange);
 }
