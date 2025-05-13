@@ -1,0 +1,66 @@
+.api-container {
+	max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px var(--shadow-color);
+}
+
+.api-container__header h1{
+	margin: 1rem 0;
+}
+
+.api-container__services-nav {
+	display: flex;
+	justify-content: center;
+	gap: 1rem;
+}
+
+.api-container__body{
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+}
+
+.methods__appointments, .methods__users{
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.method-select {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+/* method labels */
+.method-label-name {
+	padding: 0.25rem;
+	border: 1px solid black;
+	border-radius: 4px;
+}
+
+.method-label-name__get{
+	color: var(--label-text-green);
+	border-color: var(--label-text-green);
+	background-color:  var(--label-background-green);
+}
+
+.method-label-name__put{
+	color: var(--label-text-blue);
+	border-color: var(--label-text-blue);
+	background-color:  var(--label-background-blue);
+}
+
+.method-label-name__post{
+	color: var(--label-text-orange);
+	border-color: var(--label-text-orange);
+	background-color:  var(--label-background-orange);
+}
+
+.method-label-name__delete{
+	color: var(--label-text-red);
+	border-color: var(--label-text-red);
+	background-color:  var(--label-background-red);
+}
