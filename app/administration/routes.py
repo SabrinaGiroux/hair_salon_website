@@ -33,7 +33,7 @@ def admin_panel():
         appointments.append(Appointment(*appointment_db))
 
     for service_db in db.get_services():
-        services.append(service_db)
+        services.append(Service(*service_db))
 
     ## Arrange title, headers and data 
     tabs = [
@@ -95,16 +95,34 @@ def admin_panel():
             for user in admins
         ]
     },
-        {
-            "title": "appointments",
-            "headers": ["id", "date", "client", "professional"], 
-            "data":appointments
-        },
-        {
-            "title": "services",
-            "headers": ["id", "name", "duration", "price", "materials"],
-            "data":services
-        }
+    {
+        "title": "appointments",
+        "headers": ["id", "date", "client", "professional"], 
+        "data": [ 
+            {
+                "id": app.id,
+                "date": app.date,
+                "client": f"{app.client_name}",
+                "professional": f"{app.staff_name}",
+            } for app in appointments
+        ] 
+            
+    },
+    {
+        "title": "services",
+        "headers": ["id", "appointment_id", "name", "duration", "price"],
+        "data": [
+            {
+                "id": service.id,
+                "appointment_id": service.appointment_id,
+                "name": service.service_name,
+                "duration": service.service_duration,
+                "price": service.service_price
+            } for service in services
+        ]
+        
+       
+    }
     ]
 
     return render_template('admin_panel.html', tabs=tabs)
