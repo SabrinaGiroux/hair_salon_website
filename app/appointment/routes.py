@@ -182,7 +182,7 @@ def new_appointment():
     
     if form.is_submitted():
         if not validate_new_appointment_form(form):
-            return render_template('new_appointment.html', form=form, user_type=user_type)
+            return render_template('new_appointment.html', form=form, user_type=user_type, appointments=appointments)
         else:
             create_new_appointment(form)
             flash('Appointment created successfully!', 'success')
@@ -373,8 +373,7 @@ def validate_new_appointment_form(form):
         if not validate_new_appointment_user_availability(form.client.data, form.date.data, form.time.data, False):
             flash('Sorry, the client you chose has an other appointment at that time.', 'error')
             return False
-    
-    return True
+
     
     # validate that current user is available
     if current_user.user_type == 'client':
@@ -386,6 +385,8 @@ def validate_new_appointment_form(form):
         if not validate_new_appointment_user_availability(current_user.name, form.date.data, form.time.data, True):
             flash('Sorry, you already have an other appointment at that time.', 'error')
             return False
+    
+    return True
 
 def validate_new_appointment_date(selected_date):
     today = date.today()
