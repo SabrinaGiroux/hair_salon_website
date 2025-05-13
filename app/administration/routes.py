@@ -5,7 +5,7 @@ from utils import save_image
 from flask_login import login_required, current_user
 from app.authentication.forms import ProfileForm
 from app.administration.forms import CreateUserForm
-from models.data_classes import User, Appointment, Service
+from models.data_classes import User, Appointment, Service, Report
 
 @admin.route('/')
 @login_required
@@ -20,6 +20,7 @@ def admin_panel():
     admins = []
     appointments = []
     services = []
+    reports = []
 
     for user_db in db.get_users("user_type = 'client' ORDER BY user_id"):
         clients.append(User(*user_db))
@@ -35,6 +36,9 @@ def admin_panel():
 
     for service_db in db.get_services():
         services.append(Service(*service_db))
+    
+    for report_db in db.get_reports():
+        reports.append(Report(*report_db))
 
     ## Arrange title, headers and data 
     tabs = [
@@ -123,6 +127,21 @@ def admin_panel():
                 "duration": service.service_duration,
                 "price": service.service_price
             } for service in services
+        ]
+        
+       
+    },
+     {
+        "title": "reports",
+        "headers": ["report_id", "appointment_id", "writer_id", "message", "rating"],
+        "data": [
+            {
+                "report_id": report.report_id,
+                "appointment_id": report.appointment_id,
+                "writer_id": report.writer_id,
+                "message": report.feedback,
+                "rating": report.rating
+            } for report in reports
         ]
         
        
