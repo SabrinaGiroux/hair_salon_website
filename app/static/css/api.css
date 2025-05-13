@@ -34,6 +34,10 @@
 	align-items: center;
 }
 
+.focused {
+	background-color: var(--dark-yellow);
+}
+
 /* method labels */
 .method-label-name {
 	padding: 0.25rem;
