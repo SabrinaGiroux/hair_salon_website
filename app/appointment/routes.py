@@ -66,7 +66,7 @@ def user_appointment(appointment_id):
     
     appointment = Appointment(*db_appointment)
     appointment_owners = db.get_appointmemt_owners(appointment)
-    is_appointment_owner = True if current_user.id is appointment_owners[0][0] or current_user.id is appointment_owners[0][1] else False
+    is_appointment_owner = True if current_user.id is appointment_owners[0][0] or current_user.id is appointment_owners[0][1] or current_user.user_type == 'admin_super' or current_user.user_type == 'admin_appoint' else False
     
     db_services = db.get_services(f'appointment_id = {appointment_id}')
     services = []

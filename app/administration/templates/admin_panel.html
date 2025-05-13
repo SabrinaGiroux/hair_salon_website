@@ -68,6 +68,8 @@
                                             </span>
                                         {% elif header == 'user_id'%}
                                             <a href="{{url_for('admin.profile', id=row[header])}}"> {{row [header] }} </a>
+                                        {% elif header == 'appointment_id'%}
+                                            <a href="{{url_for('appointment.appointments')}}"> {{row [header] }} </a>
                                         {% elif header == 'deletion'%}
                                             <a href="{{url_for('admin.delete_user', id=row["user_id"])}}"> [ X ] </a>
                                         {% else %}   
