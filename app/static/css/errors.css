@@ -1,0 +1,28 @@
+.error-container {
+	max-width: 600px;
+	margin: 4rem auto;
+	text-align: center;
+	padding: 2rem;
+}
+
+.error-code {
+	font-size: 8rem;
+	font-weight: 700;
+	color: var(--navy);
+	line-height: 1;
+	margin-bottom: 1rem;
+	opacity: 0.8;
+}
+
+.error-message {
+	font-size: 2rem;
+	color: var(--navy);
+	margin-bottom: 2rem;
+}
+
+.error-description {
+	color: var(--dark-text);
+	font-size: 1.1rem;
+	margin-bottom: 2rem;
+	line-height: 1.6;
+}

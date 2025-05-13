@@ -8,11 +8,12 @@
 }
 
 #appointment .status-label{
-	height: 2rem;
-	width: 4rem;
+	height: 3rem;
+	width: 6rem;
 	display: grid;
 	place-content: center;
 	border-radius: 25px;
+	font-size: large;
 }
 
 #appointment h1{
@@ -20,12 +21,32 @@
 }
 
 .appointment-header {
-	display: flex;
-	justify-content: space-between;
+	display: grid;
+	gap: 1rem;
 	align-items: center;
 	margin-bottom: 2rem;
 	padding-bottom: 1rem;
 	border-bottom: 2px solid var(--light-gray);
+	grid-template-columns: repeat(3, 1fr);
+	grid-template-rows: repeat(2, auto);
+	grid-template-areas: 
+	"heading heading delete"
+	"status . .";
+}
+
+.appointment-header a {
+	grid-area: delete;
+}
+
+.appointment-header button {
+	background-color: var(--label-background-red);
+	color: var(--label-text-red);
+	border: 1px solid var(--label-text-red);
+}
+
+
+.appointment-header h1 {
+	grid-area: heading;
 }
 
 .appointment-details {
@@ -52,4 +73,80 @@
 	display: flex;
 	justify-content: center;
 	gap: 3rem;
+}
+
+.add-service{
+	display: grid;
+	place-items: center;
+}
+
+.appointment-buttons #delete{
+	background-color: var(--label-background-red);
+	color: var(--label-text-red);
+	border-color: var(--label-text-red);
+}
+
+
+.delete-service, .add-service, .delete-appointment{
+	max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px var(--shadow-color);
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+
+.delete-service section, .add-service section, .delete-appointment section{
+	display: flex;
+	justify-content: center;
+	gap: 1rem;
+}
+
+
+.delete-service section input, .delete-appointment section input{
+	background-color: var(--label-background-green);
+	color: var(--label-text-green);
+	border: 2px solid var(--label-text-green);
+}
+
+.add-service a{
+	color: var(--dark-gray);
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+	background-color: var(--light-yellow);
+	text-decoration: none;
+}
+
+.add-service a:hover {
+	background-color: var(--dark-yellow);
+}
+
+.add-service section {
+    display: flex;
+	gap: 1rem;
+	flex-direction: column;
+}
+
+.add-service section form{
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+
+.back:hover, #appointment #delete:hover, .appointment-header button:hover {
+	background-color: #F4BBC2;
+}
+
+#delete:hover {
+	background-color: #C4E3C4;
 }

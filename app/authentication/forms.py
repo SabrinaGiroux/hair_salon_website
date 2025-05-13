@@ -1,7 +1,8 @@
 
 from flask_wtf import FlaskForm
 from wtforms import StringField, IntegerField, SubmitField, PasswordField, EmailField, TelField, BooleanField
-from wtforms.validators import InputRequired, Length, EqualTo, Optional
+from wtforms.validators import InputRequired, Length, EqualTo, Optional, NumberRange
+from flask_wtf.file import FileField, FileAllowed
 
 class RegisterForm(FlaskForm):
     '''Form for registering a new user.'''
@@ -92,7 +93,8 @@ class ProfileForm(FlaskForm):
     age = IntegerField(
         'age', 
         validators=[
-            InputRequired()
+            InputRequired(),
+            NumberRange(1,120)
         ]
     )
     
@@ -102,7 +104,8 @@ class ProfileForm(FlaskForm):
             Optional()
         ]
     )
-  
+
+    profile_image = FileField('profile_image', validators=[FileAllowed(["png", "jpeg","jpg"])])
   
     submit = SubmitField('Save Changes')
 

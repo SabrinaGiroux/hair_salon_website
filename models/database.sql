@@ -11,7 +11,7 @@ CREATE TABLE users (
     username varchar NOT NULL UNIQUE,
     email varchar,
     name varchar unique,
-    user_image varchar default('default-user.png'),
+    user_image varchar default('profile-placeholder.jpeg'),
     password varchar not null,
     phone_number varchar,
     address varchar default ('Montreal'),
@@ -19,6 +19,7 @@ CREATE TABLE users (
     pay_rate numeric(5,2),
     specialty varchar,
     warnings numeric(1),
+    venue varchar default null,
     is_blocked boolean default false
     CONSTRAINT check_warnings CHECK (warnings >= 0 and warnings < 4)
 );
@@ -29,15 +30,15 @@ CREATE TABLE appointments (
     approved BOOLEAN,
     date DATE,
     start_time TIME,
-    end_date TIME,
+    duration TIME,
     venue VARCHAR(25),
-    client_id INT UNIQUE NOT NULL,
-    staff_id INT UNIQUE NOT NULL,
+    client_id INT,
+    staff_id INT,
     client_name VARCHAR(50),
     staff_name VARCHAR(50),
     nber_services INT,
-    update_initiator_id INT UNIQUE NOT NULL,
-    cancel_initiator_id INT UNIQUE NOT NULL,
+    update_initiator_id INT,
+    cancel_initiator_id INT,
     CONSTRAINT client_id_fk FOREIGN KEY (client_id)
         REFERENCES users(user_id),
     CONSTRAINT staff_id_fk FOREIGN KEY (staff_id)
@@ -57,9 +58,8 @@ CREATE TABLE services (
     service_id serial primary key,
     appointment_id integer references appointments(appointment_id),
     service_name varchar(35),
-    service_duration numeric,
+    service_duration INTERVAL,
     service_price numeric(5,2),
-    service_materials varchar(35)
 );
 
 CREATE TABLE reports (
@@ -75,6 +75,12 @@ CREATE TABLE reports (
                     REFERENCES users(user_id)
 );
 
+CREATE TABLE admin_log (
+    id SERIAL PRIMARY KEY,
+    user_id int references users(user_id)
+    date date default current_date
+    message varchar
+)
 
 -- Insert required users for admins
 INSERT INTO users (is_active, user_type, access_level, username, email, name, user_image, password, phone_number, address, age, pay_rate, specialty, warnings, is_blocked)
