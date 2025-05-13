@@ -155,6 +155,12 @@ button:hover, input[type='submit']:hover {
 	background-color: var(--medium-gray);
 }
 
+.back{
+	background-color: var(--label-background-red);
+	color: var(--label-text-red);
+	border: 2px solid var(--label-text-red);
+}
+
 /* flash messages */
 
 .flash-message{

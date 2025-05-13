@@ -252,7 +252,7 @@ class Database:
     # -- Appointments --
     # ------------------
 
-    def get_appointment(self, cond):
+    def get_appointment(self, cond="true"):
         '''Returns an appointment'''
         qry = f'SELECT * from appointments WHERE {cond}'
         with self.get_cursor() as curr:
@@ -272,10 +272,13 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def add_appointment(self, fields, values):
+    def add_appointment(self, appointment):
         '''Add an appointment to the database'''
 
-        qry = f'INSERT INTO appointments ({fields}) VALUES ({values})'
+        qry = f"""
+        INSERT INTO appointments (status, approved, date, start_time, duration, venue, client_id, staff_id, client_name, staff_name, nber_services, update_initiator_id, cancel_initiator_id)
+        VALUES ('{appointment.status}', {appointment.approved}, '{appointment.date}', '{appointment.start_time}', '{appointment.duration}', '{appointment.venue}', '{appointment.client_id}', '{appointment.staff_id}', '{appointment.client_name}', '{appointment.staff_name}', '{appointment.nbr_services}', '{appointment.update_initiator_id}', {appointment.cancel_initiator_id})
+        """
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -283,10 +286,10 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def delete_appointment(self, cond):
+    def delete_appointment(self, appointment):
         '''Delete an appointment from the database'''
 
-        qry = f'DELETE FROM appointments WHERE {cond}'
+        qry = f"DELETE FROM appointments WHERE appointment_id = '{appointment.id}'"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -296,9 +299,10 @@ class Database:
                 print(e)
                 return False
 
-    def update_appointment(self, fields_values, cond):
+    def update_appointment(self, appointment):
         '''Update an appointment'''
-        qry = f'UPDATE appointments SET {fields_values} WHERE {cond}'
+        cancel_initiator_id = "'" + str(appointment.cancel_initiator_id) + "'" if appointment.cancel_initiator_id else 'NULL'
+        qry = f"UPDATE appointments SET status = '{appointment.status}', approved = '{appointment.approved}', date = '{appointment.date}', start_time = '{appointment.start_time}', duration = '{appointment.duration}', venue = '{appointment.venue}', client_id = '{appointment.client_id}', staff_id = '{appointment.staff_id}', client_name = '{appointment.client_name}', staff_name = '{appointment.staff_name}', nber_services = '{appointment.nbr_services}', update_initiator_id = '{appointment.update_initiator_id}', cancel_initiator_id = {cancel_initiator_id} WHERE appointment_id = {appointment.id}"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -311,6 +315,58 @@ class Database:
     def get_appointments_without_report(self, cond="true"): 
         '''Returns a list of appointments without a report'''
         qry = f'SELECT a.* from appointments as a LEFT JOIN reports as r on a.appointment_id = r.appointment_id WHERE r.appointment_id is null and {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
+            except Exception as e:
+                print(e)
+
+    def get_specialists(self):
+        '''Returns an appointment'''
+        qry = f"SELECT DISTINCT name from users WHERE user_type = 'staff' "
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
+            except Exception as e:
+                print(e)
+    
+    def get_appointmemt_owners(self, appointment):
+        '''Returns owners (client and specialist) of given appointment'''
+        qry = f'SELECT DISTINCT client_id, staff_id from appointments WHERE appointment_id = {appointment.id}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
+            except Exception as e:
+                print(e)
+    
+    def get_specialist_appointment_by_name(self, specialist_name):
+        '''returns all appointments of a specialist using their name'''
+        qry = f"""
+        SELECT
+            a.*
+        FROM
+            appointments a
+        JOIN users u ON a.staff_id = u.user_id
+        WHERE u.name = '{specialist_name}';"""
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
+            except Exception as e:
+                print(e)
+
+    def get_client_appointment_by_username(self, client_username):
+        '''returns all appointments of a client using their name'''
+        qry = f"""
+        SELECT
+            a.*
+        FROM
+            appointments a
+        JOIN users u ON a.client_id = u.user_id
+        WHERE u.username = '{client_username}';"""
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -339,6 +395,28 @@ class Database:
             try:
                 res = curr.execute(qry)
                 return curr.fetchall()
+            except Exception as e:
+                print(e)
+
+    def add_service(self, service):
+        '''Add an service to the database'''
+
+        qry = f"INSERT INTO services (appointment_id, service_name, service_duration, service_price) VALUES ({service.appointment_id}, '{service.service_name}', '{service.service_duration}', {service.service_price})"
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
+            except Exception as e:
+                print(e)
+    
+    def delete_service(self, service_id):
+        '''Delete a service from the database'''
+
+        qry = f'DELETE FROM services WHERE service_id = {service_id}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                self.__connection.commit()
             except Exception as e:
                 print(e)
 

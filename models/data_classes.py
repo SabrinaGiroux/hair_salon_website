@@ -1,6 +1,7 @@
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 from models.database import Database
+import datetime
 db = Database()
 
 # ------------------- Report class -----------------
@@ -17,13 +18,29 @@ class Report:
 
 class Appointment:
     ''' Class representing a appointment'''
-    def __init__(self, appointment_id, status, approved, date, start_time, end_time, venue, client_id, staff_id, client_name, staff_name, nbr_services, update_initiator_id, cancel_initiator_id):
-        self.appointment_id = appointment_id
+    def __init__(self, appointment_id, status, approved, date, start_time, duration, venue, client_id, staff_id, client_name, staff_name, nbr_services, update_initiator_id = None, cancel_initiator_id = None):
+        self.id = appointment_id
         self.status = status
         self.approved = approved
         self.date = date
         self.start_time = start_time
-        self.end_time = end_time
+        self.duration = duration
+
+        # Format the duration
+        total_seconds = int(self.duration.total_seconds())
+        minutes = (total_seconds // 60) % 60
+        hours = total_seconds // 3600
+        
+        if hours > 0:
+            if minutes > 0:
+                self.duration = f"{hours}h{minutes}min"
+            else:
+                self.duration = f"{hours}h"
+        elif minutes > 0:
+            self.duration = f"{minutes}min"
+        else:
+            self.duration = "0min"
+
         self.venue = venue
         self.client_id = client_id
         self.staff_id = staff_id
@@ -119,10 +136,25 @@ class AdminSuper (User):
 # ------------------- Service class -----------------
 class Service:
     ''' Class representing a service'''
-    def __init__(self, **kwargs):
-        self.service_id = kwargs.get("service_id")
-        self.appointment_id = kwargs.get("appointment_id")
-        self.service_name = kwargs.get("service_name")
-        self.service_duration = kwargs.get("service_duration")
-        self.service_price = kwargs.get("service_price")
-        self.service_materials = kwargs.get("service_materials")
+    def __init__(self, service_id, appointment_id, service_name, service_duration, service_price):
+        self.id = service_id
+        self.appointment_id = appointment_id
+        self.service_name = service_name
+        self.service_duration = service_duration
+
+        # Format the duration
+        total_seconds = int(self.service_duration.total_seconds())
+        minutes = (total_seconds // 60) % 60
+        hours = total_seconds // 3600
+        
+        if hours > 0:
+            if minutes > 0:
+                self.service_duration = f"{hours}h{minutes}min"
+            else:
+                self.service_duration = f"{hours}h"
+        elif minutes > 0:
+            self.service_duration = f"{minutes}min"
+        else:
+            self.service_duration = "0min"
+
+        self.service_price = service_price
