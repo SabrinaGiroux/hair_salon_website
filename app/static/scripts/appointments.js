@@ -4,12 +4,12 @@ let cancelledAppointments = [];
 let pendingAppointments = [];
 
 export function filterAppointments(){
-	let dateFilter = document.querySelectorAll(".filter-type__date input");
 	let appointmentsTableBody = document.querySelector('.appointments-list table tbody');
 	classAppointmentsByStatus(appointmentsTableBody)
 
 	applyStatusFilter(appointmentsTableBody);
 	applySpecialistsFilter(appointmentsTableBody)
+	applyDateFilter(appointmentsTableBody)
 }
 
 function applyStatusFilter(tableBody){
@@ -89,6 +89,41 @@ function applySpecialistsFilter(tableBody) {
     });
     initialTableBodyHTML = tableBody.innerHTML; //store after initial filter
 }
+
+function applyDateFilter(tableBody) {
+    const startDateInput = document.getElementById('filter-date-start');
+    const endDateInput = document.getElementById('filter-date-end');
+    let initialTableBodyHTML = tableBody.innerHTML; // Store initial HTML for resetting
+
+    startDateInput.addEventListener('change', filterByDate);
+    endDateInput.addEventListener('change', filterByDate);
+
+    function filterByDate() {
+        const startDate = new Date(startDateInput.value);
+        const endDate = new Date(endDateInput.value);
+
+        tableBody.innerHTML = initialTableBodyHTML; // Reset to the initial HTML
+        let tableBodyCopy = tableBody.cloneNode(true);
+
+        // Clear the table
+        tableBody.innerHTML = '';
+
+        Array.from(tableBodyCopy.children).forEach(tr => {
+            let dateCell = tr.children[0];
+            if (dateCell) {
+                const rowDate = new Date(dateCell.textContent.trim());
+
+                // Filter the row based on the date range
+				// Handles cases where start date or end date are not entered
+                if ((!startDateInput.value || rowDate >= startDate) &&
+                    (!endDateInput.value || rowDate <= endDate)) {
+                    tableBody.appendChild(tr.cloneNode(true));
+                }
+            }
+        });
+    }
+}
+
 
 
 
