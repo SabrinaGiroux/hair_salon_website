@@ -323,8 +323,8 @@ class Database:
             except Exception as e:
                 print(e)
 
-    def get_specialist_appointment_by_username(self, client_username):
-        '''returns all appointments of a specialist using their name'''
+    def get_client_appointment_by_username(self, client_username):
+        '''returns all appointments of a client using their name'''
         qry = f"""
         SELECT
             a.*
