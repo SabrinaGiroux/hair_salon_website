@@ -167,3 +167,17 @@ th div{
 	color: var(--label-text-orange);
 	border: 1px solid var(--label-text-orange);
 }
+
+.pagination-controls{
+	display: flex;
+	justify-content: center;
+	gap: 1rem;
+	margin-top: 1rem;
+}
+
+.pagination-controls a{
+	padding: 0.25rem;
+	border-radius: 0.25rem;
+	color: var(--darkest-yellow)
+
+}
