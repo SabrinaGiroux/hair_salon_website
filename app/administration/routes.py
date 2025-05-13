@@ -5,6 +5,10 @@ from utils import save_image
 from flask_login import login_required, current_user
 from app.authentication.forms import ProfileForm
 from app.administration.forms import CreateUserForm
+from app.appointment.forms import NewAppointmentAdmin
+
+from app.appointment.routes import create_new_appointment, validate_new_appointment_form
+
 from models.data_classes import User, Appointment, Service, Report
 
 @admin.route('/')
@@ -360,3 +364,22 @@ def modify_approval(id):
         flash(f"Error: {id}'s status was not changed")
 
     return redirect(url_for('admin.admin_panel'))
+
+
+
+@admin.route('/create-appointment/', methods=["POST", "GET"])
+@login_required
+def create_appointment():
+    specialists = db.get_specialists()
+
+    form = NewAppointmentAdmin(specialists)
+    appointments = [] 
+
+    if form.is_submitted():
+        if not validate_new_appointment_form(form):
+            return render_template('new_appointment.html', form=form, user_type=current_user.user_type, appointments=appointments)
+        else:
+            create_new_appointment(form)
+            flash('Appointment created successfully!', 'success')
+            return redirect(url_for('admin.admin_panel', user_id=current_user.id))
+    return render_template('new_appointment.html', form=form, user_type=current_user.user_type, appointments=appointments)
