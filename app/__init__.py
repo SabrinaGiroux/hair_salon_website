@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 from config import Config
 from flask_login import LoginManager
 from models.data_classes import User
@@ -23,6 +23,11 @@ def create_app():
     @login_manager.user_loader
     def load_user(user_id):
         return User.get_user_by_id(int(user_id))
+    
+    @app.errorhandler(403)
+    def forbidden_page(error):
+        print("Custom 403 handler called from factory!")
+        return render_template('403.html'), 403
 
     # Register the blueprints
     app.register_blueprint(main_routes.main)

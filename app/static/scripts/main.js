@@ -1,6 +1,8 @@
 import { setupTabs } from './admin.js';
 import { toggleStar, checkAppointment } from './report.js';
 import { checkPhoneNumber, checkProfileFields } from './authentication.js';
+import { filterAppointments, sortAppointments } from './appointments.js';
+import { expandServices, minimizeServices } from './new_appointment.js';
 
 
 if (window.location.pathname.includes("report")){
@@ -23,4 +25,19 @@ if (window.location.pathname.includes("authentication")) {
 		let userProfileFormBtn = document.querySelector(".user-profile .profile-form input[type='submit']");
 		userProfileFormBtn.addEventListener("click", e => {checkPhoneNumber(e, userProfileForm)});
 	}
+}
+
+if (window.location.pathname.includes("appointments")) {
+	if (!(window.location.pathname.includes("new"))) {
+		filterAppointments();
+	}
+	sortAppointments();
+}
+
+if (window.location.pathname.includes("new")) {
+	let minimizeServicesBtn = document.querySelector(".input-label__services .minimize");
+	let expandServicesBtn = document.querySelector(".input-label__services .expand")
+
+	minimizeServicesBtn.addEventListener('click', minimizeServices);
+	expandServicesBtn.addEventListener('click', expandServices);
 }
