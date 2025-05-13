@@ -62,10 +62,10 @@
     display: flex;
 }
 
-#approved {
+.approved {
     background-color: rgb(153, 224, 177);
 }
 
-#cancel {
+.cancel {
     background: rgb(242, 183, 183);
 }

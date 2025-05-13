@@ -61,9 +61,9 @@
                                             {%endif%}
                                         {% elif header == 'approval-status' %}
                                             {% if row[header] == 'True' %}
-                                                <p id="approved"> Approved </p>
+                                                <p> Approved </p>
                                             {% elif row['approval-status'] == 'False'%}
-                                                <p id="cancel"> Needs approval </p>
+                                                <p> Needs approval </p>
                                             {%endif%}
                                         {% elif header == 'warnings'%}
                                             <span id="warning-info">
@@ -73,9 +73,17 @@
                                                 </form>
                                             </span>
                                         {% elif header == 'change_status'%}
-                                            <form method="POST" action="{{ url_for('admin.modify_approval', id=row.appointment_id) }}">
-                                                <button type="submit">Toggle Status</button>
+                                            {% if row['approval-status'] == 'True' %}
+                                                <form method="POST" action="{{ url_for('admin.modify_approval', id=row.appointment_id) }}" >
+                                                    <button type="submit" class="cancel">Cancel</button>
+                                                </form>
+                                            {% elif row['approval-status'] == 'False'%}
+                                            <form method="POST" action="{{ url_for('admin.modify_approval', id=row.appointment_id) }}" >
+                                                <button type="submit" class="approved">Approve</button>
                                             </form>
+                                            {%endif%}
+                                      
+                                        
                                         {% elif header == 'user_id'%}
                                             <a href="{{url_for('admin.profile', id=row[header])}}"> {{row [header] }} </a>
                                         {% elif header == 'appointment_id'%}
