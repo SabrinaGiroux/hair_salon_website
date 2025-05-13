@@ -1,7 +1,8 @@
 from datetime import datetime, date, timedelta
 import datetime
+from math import ceil
 import pdb
-from flask import abort, redirect, render_template, flash, session, url_for
+from flask import abort, redirect, render_template, flash, request, session, url_for
 from flask_login import current_user, login_required
 from . import appointment
 from app.appointment.forms import NewAppointmentStaff, NewAppointmentClient, NewAppointmentAdmin, AppointmentForm, DeleteService, AddService, AppointmentFormOtherMember, DeleteAppointment
@@ -21,10 +22,18 @@ def appointments():
     for appointment_db in db.get_appointments():
         appointments.append(Appointment(*appointment_db))
     
+    page = int(request.args.get('page', 1))  # Get page number from query string, default to 1
+    per_page = 6 # Number of items per page
+    # Calculate start and end indices
+    start = (page - 1) * per_page
+    end = start + per_page
+    paged_appointments = appointments[start:end] # Get subset of data for the page.
+    total_pages = ceil(len(appointments) / per_page)  # Calculate total number of pages
+    
     is_signed_in = True if current_user.is_authenticated else False
 
 
-    return render_template('appointments.html', appointments = appointments, specialists = specialists, is_signed_in=is_signed_in)
+    return render_template('appointments.html', appointments = paged_appointments, total_pages=total_pages, page = page, specialists = specialists, is_signed_in=is_signed_in)
 
 @appointment.route('/<int:user_id>')
 @login_required
@@ -51,8 +60,16 @@ def user_appointments(user_id):
     else:
         for appointment_db in db.get_appointments():
             appointments.append(Appointment(*appointment_db))
+    
+    page = int(request.args.get('page', 1))  # Get page number from query string, default to 1
+    per_page = 6 # Number of items per page
+    # Calculate start and end indices
+    start = (page - 1) * per_page
+    end = start + per_page
+    paged_appointments = appointments[start:end] # Get subset of data for the page.
+    total_pages = ceil(len(appointments) / per_page)  # Calculate total number of pages
 
-    return render_template('appointments.html', appointments = appointments, specialists = specialists, is_signed_in = True, user_id=user_id)
+    return render_template('appointments.html', appointments = paged_appointments, total_pages=total_pages, page = page, specialists = specialists, is_signed_in = True, user_id=user_id)
 
 @appointment.route('/appointment/<int:appointment_id>', methods=['GET', 'POST'])
 @login_required
