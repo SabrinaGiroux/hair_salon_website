@@ -1,9 +1,9 @@
 
 from flask_wtf import FlaskForm
-from wtforms import StringField, SubmitField, SelectField, DateField, TelField, EmailField, TimeField
-from wtforms.validators import InputRequired, ReadOnly, Length
+from wtforms import StringField, SubmitField, SelectField, DateField, TelField, EmailField, TimeField, FieldList, BooleanField
+from wtforms.validators import InputRequired, ReadOnly, Length, Optional
 
-class NewAppointment(FlaskForm):
+class NewAppointmentStaff(FlaskForm):
     '''Form for registering a new user.'''
     date = DateField(
         "date",
@@ -12,13 +12,72 @@ class NewAppointment(FlaskForm):
     
     time = SelectField(
         "time",
-        choices=[('', "--Select time--"),(9, "9:00"), (10, "10:00"), (11, "11:00"), (12, "12:00"), (13, "13:00"), (14, "14:00"), (15, "15:00"), (16, "16:00"), (17, "17:00"), (18, "18:00")],
+        choices=[('', "--Select time--"),(9, "9:00"), (10, "10:00"), (11, "11:00"), (12, "12:00"), (13, "13:00"), (14, "14:00"), (15, "15:00"), (16, "16:00")],
+        validators=[InputRequired()]
+	)
+    
+    client = StringField(
+        "client",
+        validators=[InputRequired()]
+    )
+    
+    submit = SubmitField('Book Appointment')
+
+class NewAppointmentClient(FlaskForm):
+    '''Form for registering a new user.'''
+    def __init__(self, specialists=None):
+        super(NewAppointmentClient, self).__init__()
+        self.specialists.choices = [('', "--Select specialist--")]
+        if specialists:
+            # If get_all_specialists() returns a list of names:
+            self.specialists.choices.extend([(name, name) for name in specialists])
+    
+    date = DateField(
+        "date",
+        validators=[InputRequired()]
+	)
+    
+    time = SelectField(
+        "time",
+        choices=[('', "--Select time--"),(9, "9:00"), (10, "10:00"), (11, "11:00"), (12, "12:00"), (13, "13:00"), (14, "14:00"), (15, "15:00"), (16, "16:00")],
         validators=[InputRequired()]
 	)
     
     specialists = SelectField(
         "specialists",
-        choices=[('', "--Select specialist--"),("Mike", "Mike"), ("Sarah", "Sarah"), ("Emma", "Emma")],
+        validators=[InputRequired()]
+    )
+    
+    services = SelectField(
+        "services",
+        choices=[("haircut", "Haircut and Styling"), ("pedicure", "Pedicure"), ("manicure", "Manicure"), ("colour", "Colour and styling"), ("treatment", "Hair treatment")],
+        validators=[InputRequired()]
+    )
+
+    submit = SubmitField('Book Appointment')
+
+class NewAppointmentAdmin(FlaskForm):
+    '''Form for registering a new user.'''
+    def __init__(self, specialists=None):
+        super(NewAppointmentClient, self).__init__()
+        self.specialists.choices = [('', "--Select specialist--")]
+        if specialists:
+            # If get_all_specialists() returns a list of names:
+            self.specialists.choices.extend([(name, name) for name in specialists])
+
+    date = DateField(
+        "date",
+        validators=[InputRequired()]
+	)
+    
+    time = SelectField(
+        "time",
+        choices=[('', "--Select time--"),(9, "9:00"), (10, "10:00"), (11, "11:00"), (12, "12:00"), (13, "13:00"), (14, "14:00"), (15, "15:00"), (16, "16:00")],
+        validators=[InputRequired()]
+	)
+    
+    specialists = SelectField(
+        "specialists",
         validators=[InputRequired()]
     )
     
@@ -28,40 +87,24 @@ class NewAppointment(FlaskForm):
         validators=[InputRequired()]
     )
     
-    price = StringField(
-        "price",
-        validators=[ReadOnly()]
-    )
-    
-    
     submit = SubmitField('Book Appointment')
 
-class Appointment(FlaskForm):
-    '''Form for registering a new user.'''
-    client_fname = StringField(
-        "client_fname",
+class AppointmentForm(FlaskForm):
+    '''Form for modifying an appointment.'''
+    client_name = StringField(
+        "client_name",
         validators=[
             InputRequired(),
-            Length(min=3, max=15, message="Name must be between 3 and 15 characters")
+            ReadOnly()
         ]
     )
-    
-    client_lname = StringField(
-        "client_lname",
+
+    staff_name = StringField(
+        "staff_name",
         validators=[
             InputRequired(),
-            Length(min=3, max=15, message="Name must be between 3 and 15 characters")
+            ReadOnly()
         ]
-    )
-    
-    client_phone = TelField(
-        "client_phone",
-        validators=[InputRequired()]
-    )
-    
-    client_email = EmailField(
-        "client_email",
-        validators=[InputRequired()]
     )
     
     date = DateField(
@@ -69,8 +112,8 @@ class Appointment(FlaskForm):
         validators=[InputRequired()]
 	)
     
-    time = TimeField(
-        "time",
+    start_time = TimeField(
+        "start_time",
         validators=[InputRequired()]
 	)
     
@@ -79,28 +122,75 @@ class Appointment(FlaskForm):
         validators=[ReadOnly(), InputRequired() ]
 	)
     
-    service = SelectField(
-        "service",
-        choices=[('', "--Select service--"),("haircut", "Haircut and Styling"), ("pedicure", "Pedicure"), ("manicure", "Manicure"), ("colour", "Colour and styling"), ("treatment", "Hair treatment")],
-        validators=[InputRequired()]
-    )
-    
-    hairdresser = SelectField(
-        "hairdresser",
-        choices=[('', "--Select hairdresser--"),("Mike", "Mike"), ("Sarah", "Sarah"), ("Emma", "Emma")],
-        validators=[InputRequired()]
-    )
-    
-    created = StringField(
-        "created",
-        validators=[ReadOnly()]
-    )
-    
-    updated = StringField(
-        "updated",
-        validators=[ReadOnly()]
-    )
-    
     save = SubmitField('Save Changes')
 
-    delete = SubmitField('Delete appointment')
+class AppointmentFormOtherMember(FlaskForm):
+    '''Form for modifying an appointment.'''
+    client_name = StringField(
+        "client_name",
+        validators=[
+            InputRequired(),
+            ReadOnly()
+        ]
+    )
+
+    staff_name = StringField(
+        "staff_name",
+        validators=[
+            InputRequired(),
+            ReadOnly()
+        ]
+    )
+    
+    date = DateField(
+        "date",
+        validators=[
+            InputRequired(),
+            ReadOnly()
+        ]
+	)
+    
+    start_time = TimeField(
+        "start_time",
+        validators=[
+            InputRequired(),
+            ReadOnly()
+        ]
+	)
+    
+    duration = StringField(
+        "duration",
+        validators=[
+            InputRequired(),
+            ReadOnly()
+        ]
+	)
+
+
+class DeleteService(FlaskForm):
+    delete = SubmitField('Yes, Delete service')
+
+class DeleteAppointment(FlaskForm):
+    delete = SubmitField('Yes, Delete appointment')
+
+class AddService(FlaskForm):
+    services = SelectField(
+        'service',
+        choices=[
+            ('', "-- Select service --"),
+            (0, "Hair styling (short hair)"),
+            (1, "Hair styling (long hair)"),
+            (2, "Haircut (long hair)"),
+            (3, "Haircut (short hair)"),
+            (4, "Hair coloring (long hair)"),
+            (5, "Hair coloring (short hair)"),
+            (6, "Highlights (long hair)"),
+            (7, "Highlights (short hair)"),
+            (8, "Scalp massage"),
+            (9, "Hair wash"),
+            (10, "Manicure"),
+            (11, "Pedicure")
+        ],
+        validators=[InputRequired()]
+    )
+    add = SubmitField('Add service')

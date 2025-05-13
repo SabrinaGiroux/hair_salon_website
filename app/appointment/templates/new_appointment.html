@@ -9,7 +9,7 @@
 {% block content %}
     <section class="new-appointment-container">
         <section class="all-user-appointments">
-            <h2> My Appointments ( 2 ) </h2>
+            <h2> My Appointments ({{ appointments|length }}) </h2>
             <section class="appointments-list">
                 <table>
                     <thead>
@@ -32,6 +32,18 @@
                                     </span>
                                 </div>
                             </th>
+                            {% if current_user.user_type == 'staff' or current_user.user_type == 'admin_appoint' %}
+                            <th>
+                                <div>
+                                    <span>Client</span>
+                                    <span class="sort-arrows">
+                                        <img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+                                        <img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+                                    </span>
+                                </div>
+                            </th>
+                            {% endif %}
+                            {% if current_user.user_type == 'client' or current_user.user_type == 'admin_appoint' %}
                             <th>
                                 <div>
                                     <span>Specialist</span>
@@ -41,9 +53,10 @@
                                     </span>
                                 </div>
                             </th>
+                            {% endif %}
                             <th>
                                 <div>
-                                    <span>Service</span>
+                                    <span>Services</span>
                                     <span class="sort-arrows">
                                         <img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
                                         <img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
@@ -62,20 +75,20 @@
                         </tr>
                     </thead>
                     <tbody>
+                        {% for appointment in appointments %}
                         <tr>
-                            <td>2025-04-15</td>
-                            <td>10:00 AM</td>
-                            <td>Sarah</td>
-                            <td>Haircut & Styling</td>
-                            <td><span class="status-label status-label__open">Open</span></td>
+                            <td>{{ appointment.date }}</td>
+                            <td>{{ appointment.start_time.strftime('%I:%M %p') }}</td>
+                            {% if current_user.user_type == 'staff' or current_user.user_type == 'admin_appoint' %}
+                                <td>{{ appointment.client_name }}</td>
+                            {% endif %}
+                            {% if current_user.user_type == 'client' or current_user.user_type == 'admin_appoint' %}
+                                <td>{{ appointment.staff_name }}</td>
+                            {% endif %}
+                            <td>{{ appointment.nbr_services }}</td>
+                            <td><span class="status-label status-label__{{ appointment.status }}">{{ appointment.status }}</span></td>
                         </tr>
-                        <tr>
-                            <td>2025-04-15</td>
-                            <td>10:00 AM</td>
-                            <td>Sarah</td>
-                            <td>Haircut & Styling</td>
-                            <td><span class="status-label status-label__open">Open</span></td>
-                        </tr>
+                        {% endfor %}
                     </tbody>
                 </table>
             </section>
@@ -87,25 +100,52 @@
                 <form method="POST" class="new-appointment-forms">
                     {{ form.hidden_tag() }}
                     <section class="booking-details">
+                        {% if user_type == 'client' or user_type == 'admin_appoint'%}
+                            <div class="input-label">
+                                <label for="specialists">Specialist</label>
+                                {{ form.specialists }}
+                            </div>
+                        {% endif%}
+                        {% if user_type == 'staff' or user_type == 'admin_appoint'%}
                         <div class="input-label">
-                            <label for="date">Date</label>
-                            {{ form.date }}
+                            <label for="client">Client's Username</label>
+                            {{ form.client }}
                         </div>
+                        {% endif%}
                         <div class="input-label">
                             <label for="time">Time</label>
                             {{ form.time }}
                         </div>
                         <div class="input-label">
-                            <label for="specialists">Specialist</label>
-                            {{ form.specialists }}
+                            <label for="date">Date</label>
+                            {{ form.date }}
                         </div>
-                        <div class="input-label">
-                            <label for="service"> Service </label>
-                            {{ form.services }}
-                        </div>
-                        <div class="input-label input-label__price">
-                            <label for="price">Price</label>
-                            {{ form.price }}$
+                        <div class="input-label input-label__services">
+                            <section class="input-label--services__header">
+                                <label> Services </label>
+                                <img src="../static/images/filter-asc.svg" class="minimize" alt="arrow pointing up" title="minimize" style="display:none;">
+                                <img src="../static/images/filter-desc.svg" class="expand" alt="arrow pointing down" title="expand">
+                            </section>
+                            <section class="input-label--services__list" style="display:none;">
+                                <p>
+                                    This is just of preview of our services. <br>
+                                    To add services, create the appointment first, and modify it in the 'details' pane.
+                                </p>
+                                <section class="services-preview">
+                                    <span>Hair styling (short hair)</span>
+                                    <span>Hair styling (long hair)</span>
+                                    <span>Haircut (long hair)</span>
+                                    <span>Haircut (short hair)</span>
+                                    <span>Hair coloring (long hair)</span>    
+                                    <span>Hair coloring (short hair)</span>
+                                    <span>Highlights (long hair)</span>
+                                    <span>Highlights (short hair)</span>
+                                    <span>Scalp massage</span>
+                                    <span>Hair wash</span>
+                                    <span>Manicure</span>
+                                    <span>Pedicure</span>
+                                </section>
+                            </section>
                         </div>
                     </section>
                     <button type="submit">Book appointment</button>

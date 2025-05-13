@@ -19,6 +19,7 @@ CREATE TABLE users (
     pay_rate numeric(5,2),
     specialty varchar,
     warnings numeric(1),
+    venue varchar default null,
     is_blocked boolean default false
     CONSTRAINT check_warnings CHECK (warnings >= 0 and warnings < 4)
 );
@@ -29,15 +30,15 @@ CREATE TABLE appointments (
     approved BOOLEAN,
     date DATE,
     start_time TIME,
-    end_date TIME,
+    duration TIME,
     venue VARCHAR(25),
-    client_id INT UNIQUE NOT NULL,
-    staff_id INT UNIQUE NOT NULL,
+    client_id INT,
+    staff_id INT,
     client_name VARCHAR(50),
     staff_name VARCHAR(50),
     nber_services INT,
-    update_initiator_id INT UNIQUE NOT NULL,
-    cancel_initiator_id INT UNIQUE NOT NULL,
+    update_initiator_id INT,
+    cancel_initiator_id INT,
     CONSTRAINT client_id_fk FOREIGN KEY (client_id)
         REFERENCES users(user_id),
     CONSTRAINT staff_id_fk FOREIGN KEY (staff_id)
@@ -57,9 +58,8 @@ CREATE TABLE services (
     service_id serial primary key,
     appointment_id integer references appointments(appointment_id),
     service_name varchar(35),
-    service_duration numeric,
+    service_duration INTERVAL,
     service_price numeric(5,2),
-    service_materials varchar(35)
 );
 
 CREATE TABLE reports (

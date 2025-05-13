@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="delete-appointment">
+	<h1>Delete appointment</h1>
+
+	<p>
+		Please confirm that you wish to delete your appointment.
+	</p>
+
+	<section>
+		<form method="post">
+			{{ form.delete }}
+		</form>
+		<button onclick="history.back()" class="back">No, Go Back</button>
+	</section>
+</section>
+{% endblock %}
