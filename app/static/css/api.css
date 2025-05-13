@@ -59,21 +59,26 @@
 }
 
 .request-response{
-	background-color: rgba(150, 0, 255, .3);
 	display: grid;
+	gap: 1rem;
 	grid-template-rows: auto auto 1fr;
 }
 
-.request {
-	background-color: rgba(150, 0, 255, .3);
-}
-
-.response {
-	background-color: rgba(0, 0, 255, .3);
+.request, .response{
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	padding: 1rem;
+	border-radius: 8px;
+	border: 2px solid var(--navy);
+	color: var(--navy);
 }
 
 .json-response {
-	background-color: rgba(0, 250, 0, .3);
+	padding: 1rem;
+	border-radius: 8px;
+	border: 2px solid var(--navy);
+	color: var(--navy);
 }
 
 .api-container .focused {
