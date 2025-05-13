@@ -34,3 +34,32 @@ def get_all_appointments():
 	]
 
 	return jsonify(appointments),200
+
+@api_appointments.route('/<int:appointment_id>', methods=['GET'])
+def get_user_by_id(appointment_id):
+	''' Returns a specific appointment based on its ID.'''
+	db_appointment = db.get_appointment(f"appointment_id = '{appointment_id}'")
+     
+	if not db_appointment:
+		return jsonify({"message": "Appointmnt not found"}), 404
+    
+	appointment_obj = Appointment(*db_appointment)
+
+	appointment = {
+		    "id": appointment_obj.id,
+    		"status": appointment_obj.status,
+    		"approved": appointment_obj.approved,
+			"date": appointment_obj.date,
+    		"start_time": str(appointment_obj.start_time),
+    		"duration": appointment_obj.duration,
+			"venue": appointment_obj.venue,
+    		"client_id": appointment_obj.client_id,
+    		"staff_id": appointment_obj.staff_id,
+			"client_name": appointment_obj.client_name,
+    		"staff_name": appointment_obj.staff_name,
+    		"nbr_services": appointment_obj.nbr_services,
+    		"update_initiator_id": appointment_obj.update_initiator_id,
+    		"cancel_initiator_id": appointment_obj.cancel_initiator_id
+	}
+	
+	return jsonify(appointment), 200
