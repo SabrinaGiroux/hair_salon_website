@@ -19,10 +19,9 @@ if (window.location.pathname.includes("authentication")) {
 }
 
 if (window.location.pathname.includes("appointments")) {
-	sortAppointments();
-}
-
-if (window.location.pathname.includes("appointments") && !window.location.pathname.includes("new") ) {
+	if (!(window.location.pathname.includes("new"))) {
+		filterAppointments();
+	}
 	sortAppointments();
 }
 
