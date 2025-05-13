@@ -59,6 +59,12 @@
                                                     <button type="submit" id="block-button">Block</button>
                                             </form>
                                             {%endif%}
+                                        {% elif header == 'approval-status' %}
+                                            {% if row[header] == 'True' %}
+                                                <p id="approved"> Approved </p>
+                                            {% elif row['approval-status'] == 'False'%}
+                                                <p id="cancel"> Needs approval </p>
+                                            {%endif%}
                                         {% elif header == 'warnings'%}
                                             <span id="warning-info">
                                                 {{row[header]}}
@@ -66,6 +72,10 @@
                                                     <button type="submit" id="warning-button">Warn</button>
                                                 </form>
                                             </span>
+                                        {% elif header == 'change_status'%}
+                                            <form method="POST" action="{{ url_for('admin.modify_approval', id=row.appointment_id) }}">
+                                                <button type="submit">Toggle Status</button>
+                                            </form>
                                         {% elif header == 'user_id'%}
                                             <a href="{{url_for('admin.profile', id=row[header])}}"> {{row [header] }} </a>
                                         {% elif header == 'appointment_id'%}

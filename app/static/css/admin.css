@@ -61,3 +61,11 @@
 .sortable-header {
     display: flex;
 }
+
+#approved {
+    background-color: rgb(153, 224, 177);
+}
+
+#cancel {
+    background: rgb(242, 183, 183);
+}

@@ -1,6 +1,7 @@
 from flask import render_template, redirect, url_for, flash, abort, request
 from . import admin
 from models.database import db
+from utils import save_image
 from flask_login import login_required, current_user
 from app.authentication.forms import ProfileForm
 from app.administration.forms import CreateUserForm
@@ -29,7 +30,7 @@ def admin_panel():
     for user_db in db.get_users("user_type LIKE 'admin%'  ORDER BY user_id"):
         admins.append(User(*user_db))
 
-    for appointment_db in db.get_appointments():
+    for appointment_db in db.get_appointments("true ORDER BY appointment_id"):
         appointments.append(Appointment(*appointment_db))
 
     for service_db in db.get_services():
@@ -97,16 +98,16 @@ def admin_panel():
     },
     {
         "title": "appointments",
-        "headers": ["id", "date", "start_time", "end_time", "client", "professional", "approval-status"], 
+        "headers": ["appointment_id", "date", "start_time", "duration", "client", "professional", "approval-status", "change_status"], 
         "data": [ 
             {
-                "id": app.id,
+                "appointment_id": app.id,
                 "date": app.date,
                 "start_time": app.start_time,
                 "duration": app.duration,
                 "client": f"{app.client_name}",
                 "professional": f"{app.staff_name}",
-                "approval-status": f"{app.approved}"
+                "approval-status": f"{app.approved}",
             } for app in appointments
         ] 
             
@@ -275,6 +276,7 @@ def profile(id):
                 user.specialty = form.specialty.data
 
                 db.update_user(user)
+                db.add_log(f"'{current_user.id}', 'updated user {id}'")
                 flash('Profile updated successfully!', 'success')
                 return redirect(url_for('admin.admin_panel'))
 
@@ -302,16 +304,7 @@ def delete_user(id):
 
     return render_template('delete_user.html', user=user)
 
-@admin.route('/modify-appointment/<int:id>',  methods=["POST", "GET"])
-@login_required
-def modify_appointment(id):
-     if current_user.user_type != 'admin_super':
-        abort(403)
-
-
-
-
-@admin.route('/admin/admin_log', methods=["POST", "GET"])
+@admin.route('/admin_log', methods=["POST", "GET"])
 @login_required
 def admin_log():
     if current_user.user_type != 'admin_super':
@@ -320,3 +313,31 @@ def admin_log():
     logs = db.get_logs()
     
     return render_template('admin_log.html', logs=logs)
+
+
+@admin.route('/modify-approval/<int:id>', methods=["POST"])
+@login_required
+def modify_approval(id):
+    if current_user.user_type not in ('admin_super', 'admin_appoint'):
+        abort(403)
+
+    appointment = Appointment(*db.get_appointment(f"appointment_id = {id}"))
+
+    ## Toggle status depending on approval status
+    if appointment.approved==False:
+        appointment.approved = True
+        appointment.update_initiator_id = current_user.id
+    else:
+        appointment.approved = False
+        appointment.cancel_initiator_id = current_user.id
+   
+
+    updated = db.update_appointment(appointment)
+    if (updated):
+        ## Add a message to say it was successful
+        db.add_log(f"'{current_user.id}', 'change status of appointment {id}'")
+        flash(f"Appointments {id}'s approval status was succesfully changed!")
+    else:
+        flash(f"Error: {id}'s status was not changed")
+
+    return redirect(url_for('admin.admin_panel'))
