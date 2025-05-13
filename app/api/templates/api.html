@@ -7,5 +7,67 @@
 
 {% block content %}
 <div class="api-container">
+	<section class="api-container__header">
+		<h1>API requests</h1>
+		<section class="api-container__services-nav">
+			<button>Users</button>
+			<button>Appointments</button>
+		</section>
+	</section>
+	<section class="api-container__body">
+		<section class="methods__users">
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>All users</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>User by id</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>User by username</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__put">PUT</span>
+				<span>Modify account</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__delete">DELETE</span>
+				<span>Delete account</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__post">POST</span>
+				<span>Create account</span>
+			</section>
+		</section>
+		<section class="methods__appointments">
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>All appointments</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>Appointment by id</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__put">PUT</span>
+				<span>Modify appointment</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__delete">DELETE</span>
+				<span>Delete appointment</span>
+			</section>
+		</section>
+
+		<section class="request-response">
+			<section class="request">
+				request
+			</section>
+			<section class="reqresponseuest">
+				response
+			</section>
+		</section>
+	</section>
 </div>
 {% endblock %}
