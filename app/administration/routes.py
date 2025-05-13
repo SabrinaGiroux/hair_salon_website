@@ -97,13 +97,16 @@ def admin_panel():
     },
     {
         "title": "appointments",
-        "headers": ["id", "date", "client", "professional"], 
+        "headers": ["id", "date", "start_time", "end_time", "client", "professional", "approval-status"], 
         "data": [ 
             {
                 "id": app.id,
                 "date": app.date,
+                "start_time": app.start_time,
+                "duration": app.duration,
                 "client": f"{app.client_name}",
                 "professional": f"{app.staff_name}",
+                "approval-status": f"{app.approved}"
             } for app in appointments
         ] 
             
@@ -249,6 +252,26 @@ def profile(id):
     user = User(*user_db)
 
     form = ProfileForm(obj=user)
+
+    if form.validate_on_submit():
+        if form.profile_image.data != 'profile-placeholder.jpeg':
+                new_img_name = save_image(form.profile_image.data)
+
+                if new_img_name == False:
+                    flash('This file cannot be used as a profile image')
+                else:
+                    user.profile_image = new_img_name
+
+                user.name = form.name.data
+                user.email = form.email.data
+                user.phone_number = form.phone_number.data
+                user.address = form.address.data
+                user.age = form.age.data
+                user.specialty = form.specialty.data
+
+                db.update_user(user)
+                flash('Profile updated successfully!', 'success')
+                return redirect(url_for('admin.admin_panel'))
 
     return render_template("profile.html", form=form)
 
