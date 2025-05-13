@@ -102,21 +102,3 @@
 	border-color: var(--navy);
 	background-color:  var(--medium-blue);
 }
-
-.method-label-name__put{
-	color: var(--label-text-blue);
-	border-color: var(--label-text-blue);
-	background-color:  var(--label-background-blue);
-}
-
-.method-label-name__post{
-	color: var(--label-text-orange);
-	border-color: var(--label-text-orange);
-	background-color:  var(--label-background-orange);
-}
-
-.method-label-name__delete{
-	color: var(--label-text-red);
-	border-color: var(--label-text-red);
-	background-color:  var(--label-background-red);
-}
