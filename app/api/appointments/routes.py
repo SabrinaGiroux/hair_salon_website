@@ -63,3 +63,75 @@ def get_user_by_id(appointment_id):
 	}
 	
 	return jsonify(appointment), 200
+
+@api_appointments.route('/<int:appointment_id>', methods=['PUT'])
+def modify_appointment(appointment_id):
+	'''Modifies an existing appointment'''
+
+	db_appointment = db.get_appointment(f"appointment_id = '{appointment_id}'")
+     
+	if not db_appointment:
+		return jsonify({"message": "Appointment not found"}), 404
+	
+	appointment_obj = Appointment(*db_appointment)
+
+	data = request.get_json()
+	if not data:
+		return jsonify({"message": "No data sent"}), 400
+	
+	# Check if any fields are provided for modification
+	updated = False
+    # Update account details
+	if 'status' in data:
+		appointment_obj.status = data['status']
+		updated = True
+	if 'approved' in data:
+		appointment_obj.approved = data['approved']
+		updated = True
+	if 'date' in data:
+		appointment_obj.date = data['date']
+		updated = True
+	if 'start_time' in data:
+		appointment_obj.start_time = str(data['start_time'])
+		updated = True
+	if 'duration' in data:
+		appointment_obj.duration = data['duration']
+		updated = True
+	if 'venue' in data:
+		appointment_obj.venue = data['venue']
+		updated = True
+	if 'nbr_services' in data:
+		appointment_obj.nbr_services = (data['nbr_services'])
+		updated = True
+	if 'update_initiator_id' in data:
+		appointment_obj.update_initiator_id = (data['update_initiator_id'])
+		updated = True
+	if 'cancel_initiator_id' in data:
+		appointment_obj.cancel_initiator_id = (data['cancel_initiator_id'])
+		updated = True
+	
+	appointment = {
+		    "id": appointment_obj.id,
+    		"status": appointment_obj.status,
+    		"approved": appointment_obj.approved,
+			"date": appointment_obj.date,
+    		"start_time": str(appointment_obj.start_time),
+    		"duration": appointment_obj.duration,
+			"venue": appointment_obj.venue,
+    		"client_id": appointment_obj.client_id,
+    		"staff_id": appointment_obj.staff_id,
+			"client_name": appointment_obj.client_name,
+    		"staff_name": appointment_obj.staff_name,
+    		"nbr_services": appointment_obj.nbr_services,
+    		"update_initiator_id": appointment_obj.update_initiator_id,
+    		"cancel_initiator_id": appointment_obj.cancel_initiator_id
+	}
+
+	if not updated:
+		return jsonify({"message": "Given field(s) cannot be modified"}), 400
+	
+	try:
+		db.update_appointment(appointment_obj)
+		return jsonify(appointment), 200
+	except Exception as e:
+		return jsonify({"message": "Could not update appointment", "error": str(e)}), 500
