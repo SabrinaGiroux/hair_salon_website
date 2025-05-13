@@ -3,7 +3,8 @@ from flask_login import current_user
 from psycopg2 import IntegrityError
 from . import api_appointments
 from models.database import db
-from models.data_classes import Appointment
+from models.data_classes import Appointment, Service
+from app.appointment.routes import delete_service
 
 @api_appointments.route('/', methods=["GET"])
 def get_all_appointments():
@@ -135,3 +136,30 @@ def modify_appointment(appointment_id):
 		return jsonify(appointment), 200
 	except Exception as e:
 		return jsonify({"message": "Could not update appointment", "error": str(e)}), 500
+	
+@api_appointments.route('/<int:appointment_id>', methods=['DELETE'])
+def delete_user(appointment_id):
+	'''Deletes a specific appointment based on its ID.'''
+	db_appointment = db.get_appointment(f"appointment_id = '{appointment_id}'")
+     
+	if not db_appointment:
+		return jsonify({"message": "Appointment not found"}), 404
+	else:
+		try:
+			appointment = Appointment(*db_appointment)
+			#  get all services in appointment
+			db_services = db.get_services(f"appointment_id = '{appointment.id}'")
+			services = []
+			for service_db in db_services:
+				services.append(Service(*service_db))
+
+				# delete all services before deleting appointment
+				for service in services:
+					delete_service(appointment.id, service.id)
+
+			# delete appointment once it has no more services
+			db.delete_appointment(Appointment(*db_appointment))
+			return jsonify({"message": "Appointment successfully deleted"}), 200
+		except Exception as e:
+			return jsonify({"message": "Could not delete appointment", "error": str(e)}), 500
+
