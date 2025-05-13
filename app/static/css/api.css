@@ -102,3 +102,26 @@
 	border-color: var(--navy);
 	background-color:  var(--medium-blue);
 }
+
+/* api-request */
+
+#api-request {
+	color: var(--darkest-yellow)
+}
+
+/* api-response */
+.api-response__2-- {
+	color: var(--label-text-green)
+}
+
+.api-response__3-- {
+	color: var(--label-text-blue)
+}
+
+.api-response__4-- {
+	color: var(--label-text-red)
+}
+
+.api-response__5-- {
+	color: var(--label-text-orange)
+}
