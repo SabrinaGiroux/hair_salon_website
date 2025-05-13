@@ -18,15 +18,15 @@ function displayService(e){
 	colorFocusedTab(focusedTab)
 }
 
-function displayUsersApi(focusedTab){
-	userMethods.style.display = "block";
-	appointmentMethods.style.display = "none";
+function displayUsersApi(){
+	userMethods.classList.remove("hidden");
+	appointmentMethods.classList.add("hidden");
 }
 
 
-function displayAppointmentsApi(focusedTab){
-	appointmentMethods.style.display = "block";
-	userMethods.style.display = "none";
+function displayAppointmentsApi(){
+	userMethods.classList.add("hidden");
+	appointmentMethods.classList.remove("hidden");
 }
 
 function colorFocusedTab(focusedTab){
