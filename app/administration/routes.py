@@ -6,7 +6,7 @@ from app.authentication.forms import ProfileForm
 from app.administration.forms import CreateUserForm
 from models.data_classes import User, Appointment, Service
 
-@admin.route('/admin')
+@admin.route('/')
 @login_required
 def admin_panel():
     ''' renders the admin panel page '''
@@ -130,7 +130,7 @@ def admin_panel():
 
     return render_template('admin_panel.html', tabs=tabs)
 
-@admin.route('/admin/warn-user/<int:id>', methods=["POST"])
+@admin.route('/warn-user/<int:id>', methods=["POST"])
 @login_required
 def warn_user(id):
     if current_user.user_type != 'admin_super':
@@ -155,7 +155,7 @@ def warn_user(id):
     return redirect(url_for('admin.admin_panel'))
 
 
-@admin.route('/admin/activate-user/<int:id>', methods=["POST"])
+@admin.route('/activate-user/<int:id>', methods=["POST"])
 @login_required
 def activate_user(id):
     if current_user.user_type != 'admin_super':
@@ -174,7 +174,7 @@ def activate_user(id):
 
 
 
-@admin.route('/admin/deactivate-user/<int:id>', methods=["POST"])
+@admin.route('/deactivate-user/<int:id>', methods=["POST"])
 @login_required
 def deactivate_user(id):
     if current_user.user_type != 'admin_super':
@@ -192,7 +192,7 @@ def deactivate_user(id):
 
     return redirect(url_for('admin.admin_panel'))
 
-@admin.route('/admin/create-user', methods=["POST", "GET"])
+@admin.route('/create-user', methods=["POST", "GET"])
 @login_required
 def create_user():
     if current_user.user_type != 'admin_super':
@@ -238,7 +238,7 @@ def create_user():
 
     return render_template("new_user.html", form=form)
 
-@admin.route("/admin/profile/<int:id>",  methods=["POST", "GET"])
+@admin.route("/profile/<int:id>",  methods=["POST", "GET"])
 @login_required
 def profile(id):
     if current_user.user_type != 'admin_super':
@@ -276,7 +276,7 @@ def profile(id):
     return render_template("profile.html", form=form)
 
 
-@admin.route('/admin/delete-user/<int:id>', methods=["POST", "GET"])
+@admin.route('/delete-user/<int:id>', methods=["POST", "GET"])
 @login_required
 def delete_user(id):
     if current_user.user_type != 'admin_super':
@@ -295,3 +295,9 @@ def delete_user(id):
             flash(f"Error: User {id}'s account was not deleted")
 
     return render_template('delete_user.html', user=user)
+
+@admin.route('/modify-appointment/<int:id>',  methods=["POST", "GET"])
+@login_required
+def modify_appointment(id):
+     if current_user.user_type != 'admin_super':
+        abort(403)
