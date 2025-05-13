@@ -11,7 +11,7 @@ CREATE TABLE users (
     username varchar NOT NULL UNIQUE,
     email varchar,
     name varchar unique,
-    user_image varchar default('default-user.png'),
+    user_image varchar default('profile-placeholder.jpeg'),
     password varchar not null,
     phone_number varchar,
     address varchar default ('Montreal'),
@@ -75,6 +75,12 @@ CREATE TABLE reports (
                     REFERENCES users(user_id)
 );
 
+CREATE TABLE admin_log (
+    id SERIAL PRIMARY KEY,
+    user_id int references users(user_id)
+    date date default current_date
+    message varchar
+)
 
 -- Insert required users for admins
 INSERT INTO users (is_active, user_type, access_level, username, email, name, user_image, password, phone_number, address, age, pay_rate, specialty, warnings, is_blocked)

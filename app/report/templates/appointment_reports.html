@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    Report Summary
+{% endblock %}
+
+{% block content %}
+<section id="report-summary"> 
+        <h1> Report Summary </h1>
+        <section id="appointment-details">
+            <h3>Appointment {{ app.appointment_id }} </h3>
+            <a href="{{url_for('appointment.user_appointment', appointment_id=client.appointment_id)}}"> - More details </a> 
+        </section>
+        <section id="appointments-reports">
+            <section id="client-report" class="feedback"> 
+                    <p> 
+                        {% if client != None %}
+                        <a href="{{url_for("report.report_details", report_id=client.report_id)}}"> 
+                        {% endif %}
+                            Client report 
+                        </a> 
+                    </p>
+                    <p>  <label for="report-feedback">Feedback: {{ client.feedback or " "}} </label> </p>
+                    <p> <label for="report-rating">Rating: {{ client.rating or "?"}}/5 </label> </p>
+                </tr>
+            </section>
+            <section id="staff-report" class="feedback"> 
+                <p> 
+                    {% if staff != None %}
+                    <a href="{{url_for("report.report_details", report_id=staff.report_id)}}"> 
+                    {% endif %}
+                        Professional report 
+                    </a>
+                </p>
+                <p> <label for="report-feedback">Feedback:  {{ staff.feedback or " "}} </label></p>
+                <p> <label for="report-feedback">Rating:  {{ staff.rating or "?"}}/5 </label> </p>
+            </section>
+        </section>
+</section>
+
+
+{% endblock %}

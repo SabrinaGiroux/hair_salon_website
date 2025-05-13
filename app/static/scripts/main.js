@@ -1,7 +1,16 @@
 import { setupTabs } from './admin.js';
+import { toggleStar, checkAppointment } from './report.js';
 import { checkPhoneNumber, checkProfileFields } from './authentication.js';
 import { filterAppointments, sortAppointments } from './appointments.js';
 import { expandServices, minimizeServices } from './new_appointment.js';
+
+
+if (window.location.pathname.includes("report")){
+	toggleStar()
+	if (window.location.pathname.includes("new")){
+		checkAppointment()
+	}
+}
 
 if (window.location.pathname.includes("admin")) {
 	setupTabs();

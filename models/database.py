@@ -104,8 +104,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def delete_report(self, cond):
         '''Delete a report from the database'''
@@ -115,16 +117,30 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def update_report(self, fields_values, cond):
         '''Update a report'''
-        qry = f'ALTER TABLE reports SET {fields_values} WHERE {cond}'
+        qry = f'UPDATE reports SET {fields_values} WHERE {cond}'
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
+            except Exception as e:
+                print(e)
+                return False
+            
+    def get_report_writer(self, report_id):
+        '''Returns a report'''
+        qry = f'SELECT u.* FROM users as u JOIN reports as r on r.writer_id = u.user_id WHERE r.report_id = {report_id}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchone()
             except Exception as e:
                 print(e)
 
@@ -178,7 +194,7 @@ class Database:
     def add_user(self, user):
         '''Add a user to the database'''
 
-        qry = f"INSERT INTO users(is_active, user_type, access_level, username, email, name, user_image, password, phone_number, address, pay_rate, specialty, warnings, is_blocked) VALUES ('{user.is_signed_in}', '{user.user_type}', '{user.access_level}', '{user.username}', '{user.email}', null, null, '{user.password}', null, null, null, null, 0, false) RETURNING user_id"
+        qry = f"INSERT INTO users(is_active, user_type, access_level, username, email, name, password, phone_number, address, pay_rate, specialty, warnings, is_blocked) VALUES ('{user.is_signed_in}', '{user.user_type}', '{user.access_level}', '{user.username}', '{user.email}', null, '{user.password}', null, null, null, null, 0, false) RETURNING user_id"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -190,6 +206,7 @@ class Database:
                 raise psycopg2.IntegrityError("Username or email already exists") from e
             except Exception as e:
                 print(e)
+                return False
 
     def delete_user(self, user_id):
         '''Delete a user from the database'''
@@ -199,12 +216,14 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def update_user(self, user):
         '''Update a user'''
-        qry = f"UPDATE users SET name='{user.name}', email='{user.email}', phone_number='{user.phone_number}', address='{user.address}', age='{user.age}', warnings='{user.warnings}', is_blocked='{user.is_blocked}', specialty='{user.specialty}' WHERE user_id={user.id}"
+        qry = f"UPDATE users SET name='{user.name}', email='{user.email}', phone_number='{user.phone_number}', address='{user.address}', age='{user.age}', warnings='{user.warnings}', is_blocked='{user.is_blocked}', user_image='{user.profile_image}', specialty='{user.specialty}' WHERE user_id={user.id}"
         with self.get_cursor() as curr:
             try:
                 res = curr.execute(qry)
@@ -221,8 +240,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
 
 
@@ -273,8 +294,10 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
             except Exception as e:
                 print(e)
+                return False
 
     def update_appointment(self, appointment):
         '''Update an appointment'''
@@ -284,6 +307,18 @@ class Database:
             try:
                 res = curr.execute(qry)
                 self.__connection.commit()
+                return True
+            except Exception as e:
+                print(e)
+                return False
+            
+    def get_appointments_without_report(self, cond="true"): 
+        '''Returns a list of appointments without a report'''
+        qry = f'SELECT a.* from appointments as a LEFT JOIN reports as r on a.appointment_id = r.appointment_id WHERE r.appointment_id is null and {cond}'
+        with self.get_cursor() as curr:
+            try:
+                res = curr.execute(qry)
+                return curr.fetchall()
             except Exception as e:
                 print(e)
 
