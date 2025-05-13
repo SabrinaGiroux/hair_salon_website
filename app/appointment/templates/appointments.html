@@ -38,14 +38,10 @@
 			</section>
 			<section class="filter-type filter-type__specialists">
 				<h3>Specialist</h3>
-				<span class="filter-option">
-					<label for="filter-status__all">All</label>
-					<input type="checkbox" name="filter-status" value="all" id="filter-status__all" checked>
-				</span>
 				{%  for specialist in specialists %}
 					<span class="filter-option">
-						<label for="filter-specialist__{{ specialist.id }}">{{ specialist }}</label>
-						<input type="checkbox" name="filter-specialist" value="{{ specialist.id }}" id="filter-specialist__{{ specialist.id }}">
+						<label for="filter-specialist__{{ specialist }}">{{ specialist }}</label>
+						<input type="checkbox" name="filter-specialist" value="{{ specialist }}" id="filter-specialist__{{ specialist }}" checked>
 					</span>
 				{% endfor %}
 			</section>

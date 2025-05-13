@@ -4,17 +4,16 @@ let cancelledAppointments = [];
 let pendingAppointments = [];
 
 export function filterAppointments(){
-	let specialistsFilter = document.querySelectorAll(".filter-type__specialists input[type='checkbox']");
 	let dateFilter = document.querySelectorAll(".filter-type__date input");
 	let appointmentsTableBody = document.querySelector('.appointments-list table tbody');
 	classAppointmentsByStatus(appointmentsTableBody)
 
 	applyStatusFilter(appointmentsTableBody);
+	applySpecialistsFilter(appointmentsTableBody)
 }
 
 function applyStatusFilter(tableBody){
 	let statusFilter = document.querySelectorAll(".filter-type__status input[type='checkbox']");
-	let allStatusCheckBox = document.getElementById('filter-status__all');
 	let checkedFilters = []
 
 	Array.from(statusFilter).forEach(filter =>{
@@ -40,6 +39,57 @@ function applyStatusFilter(tableBody){
 		});
 	});
 }
+
+function applySpecialistsFilter(tableBody) {
+    let specialistsFilter = document.querySelectorAll(".filter-type__specialists input[type='checkbox']");
+    let checkedSpecialists = [];
+    let initialTableBodyHTML = tableBody.innerHTML; // Store the initial HTML
+
+    Array.from(specialistsFilter).forEach(filter => {
+        if (filter.checked) {
+            checkedSpecialists.push(filter.value);
+        }
+        filter.addEventListener('click', () => {
+            if (filter.checked) {
+                checkedSpecialists.push(filter.value);
+            } else {
+                const index = checkedSpecialists.indexOf(filter.value);
+                if (index > -1) {
+                    checkedSpecialists.splice(index, 1);
+                }
+            }
+
+            tableBody.innerHTML = initialTableBodyHTML;
+            let tableBodyCopy = tableBody.cloneNode(true); // create a deep copy
+
+			// clear table
+            tableBody.innerHTML = '';
+
+			// only add rows if specialist in that row was checked
+            checkedSpecialists.forEach(checkedFilter => {
+                Array.from(tableBodyCopy.children).forEach(tr => {
+                    if (tr.children[3].textContent.trim() === checkedFilter) {
+                        tableBody.appendChild(tr.cloneNode(true));
+                    }
+                });
+            });
+        });
+    });
+
+    // Initial filtering on page load:
+    let tableBodyCopy = tableBody.cloneNode(true);
+    tableBody.innerHTML = '';
+
+    checkedSpecialists.forEach(checkedFilter => {
+        Array.from(tableBodyCopy.children).forEach(tr => {
+            if (tr.children[3].textContent.trim() === checkedFilter) {
+                tableBody.appendChild(tr.cloneNode(true));
+            }
+        });
+    });
+    initialTableBodyHTML = tableBody.innerHTML; //store after initial filter
+}
+
 
 
 function classAppointmentsByStatus(tableBody){
