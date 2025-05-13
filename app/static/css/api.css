@@ -7,6 +7,19 @@
     box-shadow: 0 2px 10px var(--shadow-color);
 }
 
+.api-container p{
+	color: var(--dark-yellow);
+}
+
+.api-container p:hover{
+	color: var(--darkest-yellow);
+	text-decoration: underline;
+}
+
+.api-container__header{
+	margin-bottom: 2rem;
+}
+
 .api-container__header h1{
 	margin: 1rem 0;
 }
@@ -20,22 +33,56 @@
 .api-container__body{
 	display: grid;
 	grid-template-columns: 1fr 2fr;
+	gap: 1rem;
 }
 
 .methods__appointments, .methods__users{
 	display: flex;
 	flex-direction: column;
-	gap: 1rem;
+	gap: 2rem;
 }
+
 
 .method-select {
 	display: flex;
-	gap: 0.5rem;
+	gap: 1rem;
 	align-items: center;
+	background-color: var(--light-blue);
+	padding: 1rem;
+	border-radius: 8px;
+	box-shadow: 0 4px 10px var(--navy-shadow);
+	transition: transform 0.3s ease;
 }
 
-.focused {
-	background-color: var(--dark-yellow);
+.method-select:hover {
+    transform: translateY(-5px);
+}
+
+.request-response{
+	background-color: rgba(150, 0, 255, .3);
+	display: grid;
+	grid-template-rows: auto auto 1fr;
+}
+
+.request {
+	background-color: rgba(150, 0, 255, .3);
+}
+
+.response {
+	background-color: rgba(0, 0, 255, .3);
+}
+
+.json-response {
+	background-color: rgba(0, 250, 0, .3);
+}
+
+.api-container .focused {
+	color: var(--darkest-yellow);
+	text-decoration: underline;
+}
+
+.hidden {
+	display: none;
 }
 
 /* method labels */
@@ -46,9 +93,9 @@
 }
 
 .method-label-name__get{
-	color: var(--label-text-green);
-	border-color: var(--label-text-green);
-	background-color:  var(--label-background-green);
+	color: var(--navy);
+	border-color: var(--navy);
+	background-color:  var(--medium-blue);
 }
 
 .method-label-name__put{
