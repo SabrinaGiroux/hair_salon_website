@@ -14,7 +14,11 @@
                 <button id="{{tab.title}}" class="tab-button"> {{tab.title}} </button>
             {% endfor %}
             </span>
-            <a href="{{url_for('admin.create_user')}}"> <button id="create-user"> Create user </button></a>
+            <span>
+                <a href="{{url_for('admin.admin_log')}}"> <button class='link-button'> View logs </button></a>
+                <a href="{{url_for('admin.create_user')}}"> <button class='link-button'> Create user </button></a>
+            </span>
+            
         </section>
         <section id="list-info">
             {% for tab in tabs %}

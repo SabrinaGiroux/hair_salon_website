@@ -8,10 +8,17 @@ from wtforms.validators import InputRequired, Length, EqualTo
 class CreateUserForm(FlaskForm):
     '''Form for creating a new user.'''
 
-    user_type = SelectField(
+    user_type_super = SelectField(
         validators=[InputRequired()],
         choices=[("client"), ("staff"), ("admin_user"), ("admin_appoint"), ("admin_super")]
     )
+
+    user_type_limited = SelectField(
+        validators=[InputRequired()],
+        choices=[("client"), ("staff")]
+    )
+
+
     username = StringField(
         'username', 
         validators=[

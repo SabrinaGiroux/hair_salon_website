@@ -13,7 +13,12 @@
 			<form method="post" class="forms-container">
 				{{ form.hidden_tag() }}
                 <label for="username">User Type</label>
-                {{ form.user_type}}
+
+				{% if current_user.user_type == 'admin_super'%}
+					{{ form.user_type_super}}
+				{% elif current_user.user_type == 'admin_user'%}
+                	{{ form.user_type_limited}}
+				{% endif %}
 
 				<label for="username">Username</label>
 				{{ form.username() }}
