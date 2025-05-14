@@ -2,14 +2,14 @@ export function fetchReports() {
 
     let reportButtons = document.querySelectorAll(".methods__reports .method-select")
     let responseContainer = document.querySelector(".json-response")
-    let requestUrls = ['/api/reports', '/api/']
+    let requestUrls = ['/api/reports', '/api/reports/no-content', '/api/reports/20', 'api/reports/no-content']
     
     reportButtons.forEach((button, index) => {
         button.addEventListener('click', ()=>{
-            fetch('/api/reports')
+            fetch(requestUrls[index])
             .then(response => {
             if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status}`);
+                responseContainer.innerHTML = response.statusText
             }
             return response.json();
             })
