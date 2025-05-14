@@ -34,6 +34,8 @@ def sign_in():
                     flash('Invalid credentials', 'error')
                 elif not user_obj.check_password(given_password):
                     flash('Invalid crendentials', 'error')
+                elif user_obj.is_blocked:
+                    flash('You can no longer log in since you have been blocked', 'error')
                 else:
                     login_user(user_obj)
                     flash('Logged in successfully!', 'success')
