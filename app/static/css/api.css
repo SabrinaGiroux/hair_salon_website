@@ -1,0 +1,127 @@
+.api-container {
+	max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px var(--shadow-color);
+}
+
+.api-container p{
+	color: var(--dark-yellow);
+}
+
+.api-container p:hover{
+	color: var(--darkest-yellow);
+	text-decoration: underline;
+}
+
+.api-container__header{
+	margin-bottom: 2rem;
+}
+
+.api-container__header h1{
+	margin: 1rem 0;
+}
+
+.api-container__services-nav {
+	display: flex;
+	justify-content: center;
+	gap: 1rem;
+}
+
+.api-container__body{
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+	gap: 1rem;
+}
+
+.methods__appointments, .methods__users{
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+
+
+.method-select {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	background-color: var(--light-blue);
+	padding: 1rem;
+	border-radius: 8px;
+	box-shadow: 0 4px 10px var(--navy-shadow);
+	transition: transform 0.3s ease;
+}
+
+.method-select:hover {
+    transform: translateY(-5px);
+}
+
+.request-response{
+	display: grid;
+	gap: 1rem;
+	grid-template-rows: auto auto 1fr;
+}
+
+.request, .response{
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	padding: 1rem;
+	border-radius: 8px;
+	border: 2px solid var(--navy);
+	color: var(--navy);
+}
+
+.json-response {
+	padding: 1rem;
+	border-radius: 8px;
+	border: 2px solid var(--navy);
+	color: var(--navy);
+}
+
+.api-container .focused {
+	color: var(--darkest-yellow);
+	text-decoration: underline;
+}
+
+.hidden {
+	display: none;
+}
+
+/* method labels */
+.method-label-name {
+	padding: 0.25rem;
+	border: 1px solid black;
+	border-radius: 4px;
+}
+
+.method-label-name__get{
+	color: var(--navy);
+	border-color: var(--navy);
+	background-color:  var(--medium-blue);
+}
+
+/* api-request */
+
+#api-request {
+	color: var(--darkest-yellow)
+}
+
+/* api-response */
+.api-response__2-- {
+	color: var(--label-text-green)
+}
+
+.api-response__3-- {
+	color: var(--label-text-blue)
+}
+
+.api-response__4-- {
+	color: var(--label-text-red)
+}
+
+.api-response__5-- {
+	color: var(--label-text-orange)
+}
