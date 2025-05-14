@@ -1,5 +1,5 @@
 from flask import jsonify, request, url_for
-from flask_login import current_user
+from flask_jwt_extended import jwt_required
 from psycopg2 import IntegrityError
 from . import api_users
 from models.database import db
@@ -59,6 +59,7 @@ def get_user_by_username(username):
 	return jsonify(user.__dict__()), 200
 
 @api_users.route('/<int:user_id>', methods=['PUT'])
+@jwt_required
 def modify_user(user_id):
     '''Modifies an existing user's account details and/or access level.'''
     db_user = db.get_user_by_id(user_id)
@@ -113,7 +114,8 @@ def modify_user(user_id):
     except Exception as e:
         return jsonify({"message": "Could not update user", "error": str(e)}), 500
 
-@api_users.route('/<int:user_id>', methods=['DELETE'])
+@api_users.route('/<int:user_id>', methods=['DELETE'], endpoint='delete_user')
+@jwt_required
 def delete_user(user_id):
     '''Deletes a specific user based on their ID.'''
     user = db.get_user_by_id(user_id)
@@ -126,7 +128,8 @@ def delete_user(user_id):
         except Exception as e:
              return jsonify({"message": "Could not delete user", "error": str(e)}), 500
 
-@api_users.route('/', methods=['POST'])
+@api_users.route('/', methods=['POST'], endpoint='create_user')
+@jwt_required
 def create_user():
     '''Creates a new user'''
     data = request.get_json()
