@@ -12,7 +12,7 @@ from app.appointment.routes import create_new_appointment, validate_new_appointm
 
 from models.data_classes import User, Appointment, Service, Report
 
-@admin.route('/')
+@admin.route('/dashboard')
 @cache.cached(timeout=300, key_prefix="admin_view")
 @login_required
 def admin_panel():

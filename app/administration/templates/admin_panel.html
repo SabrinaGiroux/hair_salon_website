@@ -28,7 +28,7 @@
                         <thead> 
                             <tr>
                             {% for header in tab.headers %}
-                                {% if header in ('user_id', 'warnings', 'is_blocked', 'is_signed_in', 'id') %}
+                                {% if header in ('user_id', 'warnings', 'is_signed_in', 'id') and tab.title == 'clients'%}
                                     <th>
                                         <div class='sortable-header'>
                                         {{header}}
