@@ -18,24 +18,30 @@ def sign_in():
     if form.validate_on_submit():
         given_username = form.username.data
         given_password = form.password.data
-        user_db = db.get_user_by_username(given_username)
+        user_db = None
+        try:
+            user_db = db.get_user_by_username(given_username)
 
-        if user_db is None:
-            flash('Invalid credentials', 'error')
-        else:
-            user_obj = None
-            try:
-                user_obj = User(*user_db)
-            except Exception as e:
+            if user_db is None:
                 flash('Invalid credentials', 'error')
-            if user_obj is None:
-                flash('Invalid credentials', 'error')
-            elif not user_obj.check_password(given_password):
-                flash('Invalid crendentials', 'error')
             else:
-                login_user(user_obj)
-                flash('Logged in successfully!', 'success')
-                return redirect(url_for('authentication.profile'))
+                user_obj = None
+                try:
+                    user_obj = User(*user_db)
+                except Exception as e:
+                    flash('Invalid credentials', 'error')
+                if user_obj is None:
+                    flash('Invalid credentials', 'error')
+                elif not user_obj.check_password(given_password):
+                    flash('Invalid crendentials', 'error')
+                else:
+                    login_user(user_obj)
+                    flash('Logged in successfully!', 'success')
+                    return redirect(url_for('authentication.profile'))
+
+            return render_template('sign_in.html', form=form)
+        except Exception as e:
+            flash('Connection to database failed, check connection to Dawson servers.', 'danger')
 
     return render_template('sign_in.html', form=form)
 
