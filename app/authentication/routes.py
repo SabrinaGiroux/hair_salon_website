@@ -11,6 +11,7 @@ import secrets
 from PIL import Image
 from flask import current_app
 import magic
+from flask_jwt_extended import create_access_token
 
 ALLOWED_IMAGE_TYPES = [
     'image/jpeg',
