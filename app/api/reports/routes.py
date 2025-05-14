@@ -66,7 +66,7 @@ def create_report():
     else:
         return jsonify({"error": "Failed to create report"}), 500
 
-@api_reports.route('/reports/<int:id>', methods=["DELETE"])
+@api_reports.route('/reports/<int:id>', methods=["DELETE"], endpoint='delete_report')
 @jwt_required
 def delete_report(id):
     '''function that deletes a report'''
@@ -85,8 +85,8 @@ def delete_report(id):
         return jsonify({"error": "Failed to delete report"}), 500
 
     
-@api_reports.route('/reports/<int:id>', methods=["PUT"])
-@jwt_required
+@api_reports.route('/reports/<int:id>', methods=["PUT"], endpoint='edit_report')
+# @jwt_required
 def edit_report(id):
     '''function that edits a report'''
     report = db.get_report(f"report_id = {id}")
