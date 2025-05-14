@@ -56,7 +56,7 @@ Here are some specific aspects of the project we're particularly proud of and wo
 * PostgreSQL
 * Flask-Login
 * Flask-JWT-Extended
-* Flask-Login
+* Flask-Caching
 * FLask-WTF
 * psycopg2
 * pillow
