@@ -32,16 +32,18 @@ if (window.location.pathname.includes("appointments")) {
 	if (!(window.location.pathname.includes("new"))) {
 		filterAppointments();
 	}
+	if (window.location.pathname.includes("new")) {
+		let minimizeServicesBtn = document.querySelector(".input-label__services .minimize");
+		let expandServicesBtn = document.querySelector(".input-label__services .expand")
+
+		minimizeServicesBtn.addEventListener('click', minimizeServices);
+		expandServicesBtn.addEventListener('click', expandServices);
+	}
+	
 	sortAppointments();
 }
 
-if (window.location.pathname.includes("new")) {
-	let minimizeServicesBtn = document.querySelector(".input-label__services .minimize");
-	let expandServicesBtn = document.querySelector(".input-label__services .expand")
 
-	minimizeServicesBtn.addEventListener('click', minimizeServices);
-	expandServicesBtn.addEventListener('click', expandServices);
-}
 
 if (window.location.pathname.includes("api")) {
 	apiRequestTabs();
