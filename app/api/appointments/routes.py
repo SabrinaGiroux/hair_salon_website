@@ -1,5 +1,5 @@
 from flask import jsonify, request, url_for
-from flask_login import current_user
+from flask_jwt_extended import jwt_required
 from psycopg2 import IntegrityError
 from . import api_appointments
 from models.database import db
@@ -37,7 +37,7 @@ def get_all_appointments():
 	return jsonify(appointments),200
 
 @api_appointments.route('/<int:appointment_id>', methods=['GET'])
-def get_user_by_id(appointment_id):
+def get_appointment_by_id(appointment_id):
 	''' Returns a specific appointment based on its ID.'''
 	db_appointment = db.get_appointment(f"appointment_id = '{appointment_id}'")
      
@@ -66,6 +66,7 @@ def get_user_by_id(appointment_id):
 	return jsonify(appointment), 200
 
 @api_appointments.route('/<int:appointment_id>', methods=['PUT'])
+@jwt_required
 def modify_appointment(appointment_id):
 	'''Modifies an existing appointment'''
 
@@ -137,8 +138,9 @@ def modify_appointment(appointment_id):
 	except Exception as e:
 		return jsonify({"message": "Could not update appointment", "error": str(e)}), 500
 	
-@api_appointments.route('/<int:appointment_id>', methods=['DELETE'])
-def delete_user(appointment_id):
+@api_appointments.route('/<int:appointment_id>', methods=['DELETE'], endpoint='delete_appointment')
+@jwt_required
+def delete_appointment(appointment_id):
 	'''Deletes a specific appointment based on its ID.'''
 	db_appointment = db.get_appointment(f"appointment_id = '{appointment_id}'")
      
