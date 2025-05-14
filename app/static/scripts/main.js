@@ -1,4 +1,4 @@
-import { setupTabs } from './admin.js';
+import { setupTabs, sortAdminPanel } from './admin.js';
 import { toggleStar, checkAppointment } from './report.js';
 import { checkPhoneNumber, checkProfileFields } from './authentication.js';
 import { filterAppointments, sortAppointments } from './appointments.js';
@@ -14,8 +14,13 @@ if (window.location.pathname.includes("report")){
 }
 
 if (window.location.pathname.includes("admin")) {
-	setupTabs();
+	if (window.location.pathname.includes("dashboard")) {
+		setupTabs();
+		sortAdminPanel();
+	}
 }
+
+
 
 if (window.location.pathname.includes("authentication")) {
 	
