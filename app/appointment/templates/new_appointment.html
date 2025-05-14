@@ -100,13 +100,13 @@
                 <form method="POST" class="new-appointment-forms">
                     {{ form.hidden_tag() }}
                     <section class="booking-details">
-                        {% if user_type == 'client' or user_type == 'admin_appoint'%}
+                        {% if user_type == 'client' or user_type == 'admin_appoint' or  user_type == 'admin_super' %}
                             <div class="input-label">
                                 <label for="specialists">Specialist</label>
                                 {{ form.specialists }}
                             </div>
                         {% endif%}
-                        {% if user_type == 'staff' or user_type == 'admin_appoint'%}
+                        {% if user_type == 'staff' or user_type == 'admin_appoint' or  user_type == 'admin_super'%}
                         <div class="input-label">
                             <label for="client">Client's Username</label>
                             {{ form.client }}
