@@ -135,7 +135,7 @@ def admin_panel():
         
        
     },
-     {
+    {
         "title": "reports",
         "headers": ["report_id", "appointment_id", "writer_id", "message", "rating"],
         "data": [
@@ -172,10 +172,10 @@ def warn_user(id):
     updatedUser = db.update_user(user)
     if (updatedUser):
         ## Add a message to say it was successful
-        flash(f"User {id} was succesfully warned!")
+        flash(f"User {id} was succesfully warned!", "success")
         db.add_log(f"'{current_user.id}', 'warned user {id}'")
     else:
-        flash(f"Error: {id}'s warnings were not updated ")
+        flash(f"Error: {id}'s warnings were not updated ", "error")
 
     return redirect(url_for('admin.admin_panel'))
 
@@ -193,9 +193,9 @@ def activate_user(id):
     if (updatedUser):
         ## Add a message to say it was successful
         db.add_log(f"'{current_user.id}', 'activated user {id}'")
-        flash(f"User {id}'s account was succesfully activated!")
+        flash(f"User {id}'s account was succesfully activated!", "success")
     else:
-        flash(f"Error: {id}'s account was not activated")
+        flash(f"Error: {id}'s account was not activated", "error")
 
     return redirect(url_for('admin.admin_panel'))
 
@@ -214,9 +214,9 @@ def deactivate_user(id):
     if (updatedUser):
         ## Add a message to say it was successful
         db.add_log(f"'{current_user.id}', 'blocked user {id}'")
-        flash(f"User {id}'s account was succesfully blocked!")
+        flash(f"User {id}'s account was succesfully blocked!", "success")
     else:
-        flash(f"Error: {id} was not blocked")
+        flash(f"Error: {id} was not blocked", "error")
 
     return redirect(url_for('admin.admin_panel'))
 
@@ -319,11 +319,11 @@ def delete_user(id):
 
         if (deleted):
             ## Add a message to say it was successful
-            flash(f"User {id}'s account was succesfully deleted!")
+            flash(f"User {id}'s account was succesfully deleted!", "success")
             db.add_log(f"'{current_user.id}', 'deleted user {id}'")
             return redirect(url_for('admin.admin_panel'))
         else:
-            flash(f"Error: User {id}'s account was not deleted")
+            flash(f"Error: User {id}'s account was not deleted", "error")
 
     return render_template('delete_user.html', user=user)
 
@@ -359,27 +359,9 @@ def modify_approval(id):
     if (updated):
         ## Add a message to say it was successful
         db.add_log(f"'{current_user.id}', 'change status of appointment {id}'")
-        flash(f"Appointments {id}'s approval status was succesfully changed!")
+        flash(f"Appointments {id}'s approval status was succesfully changed!", "success")
     else:
-        flash(f"Error: {id}'s status was not changed")
+        flash(f"Error: {id}'s status was not changed", "error")
 
     return redirect(url_for('admin.admin_panel'))
 
-
-
-@admin.route('/create-appointment/', methods=["POST", "GET"])
-@login_required
-def create_appointment():
-    specialists = db.get_specialists()
-
-    form = NewAppointmentAdmin(specialists)
-    appointments = [] 
-
-    if form.is_submitted():
-        if not validate_new_appointment_form(form):
-            return render_template('new_appointment.html', form=form, user_type=current_user.user_type, appointments=appointments)
-        else:
-            create_new_appointment(form)
-            flash('Appointment created successfully!', 'success')
-            return redirect(url_for('admin.admin_panel', user_id=current_user.id))
-    return render_template('new_appointment.html', form=form, user_type=current_user.user_type, appointments=appointments)
