@@ -4,6 +4,7 @@ import { checkPhoneNumber, checkProfileFields } from './authentication.js';
 import { filterAppointments, sortAppointments } from './appointments.js';
 import { expandServices, minimizeServices } from './new_appointment.js';
 import { apiRequestTabs } from './apiNavigation.js';
+import { listenUserMethodSelects } from './apiUsers.js';
 
 
 if (window.location.pathname.includes("report")){
@@ -47,4 +48,5 @@ if (window.location.pathname.includes("appointments")) {
 
 if (window.location.pathname.includes("api")) {
 	apiRequestTabs();
+	listenUserMethodSelects();
 }
