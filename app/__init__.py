@@ -1,6 +1,7 @@
 from flask import Flask, render_template
 from config import Config
 from flask_login import LoginManager
+from app.extensions import cache
 from models.data_classes import User
 from app.main import routes as main_routes
 from app.appointment import routes as appointment_routes
@@ -21,6 +22,7 @@ def create_app():
     login_manager = LoginManager()
     login_manager.init_app(app)
     login_manager.login_view = 'authentication.sign_in'
+    cache.init_app(app)
 
     @login_manager.user_loader
     def load_user(user_id):

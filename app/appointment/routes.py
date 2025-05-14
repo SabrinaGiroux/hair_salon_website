@@ -1,6 +1,7 @@
 from datetime import datetime, date, timedelta
 import datetime
 from math import ceil
+from app import cache
 import pdb
 from flask import abort, redirect, render_template, flash, request, session, url_for
 from flask_login import current_user, login_required
@@ -10,7 +11,9 @@ from models.data_classes import Appointment, Service, User
 from models.database import Database
 db = Database()
 
+
 @appointment.route('/')
+@cache.cached(timeout=300, key_prefix="appointments_view")
 def appointments():
     ''' renders the appointments page '''
     appointments = []
@@ -29,6 +32,7 @@ def appointments():
 
 @appointment.route('/<int:user_id>')
 @login_required
+@cache.memoize(timeout=300)
 def user_appointments(user_id):
     ''' renders the appointments page for a specific user '''
     if current_user.id is not user_id:
@@ -57,6 +61,7 @@ def user_appointments(user_id):
 
 @appointment.route('/appointment/<int:appointment_id>', methods=['GET', 'POST'])
 @login_required
+@cache.memoize(timeout=300)
 def user_appointment(appointment_id):
     ''' renders the home page '''
     db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
@@ -66,7 +71,7 @@ def user_appointment(appointment_id):
     
     appointment = Appointment(*db_appointment)
     appointment_owners = db.get_appointmemt_owners(appointment)
-    is_appointment_owner = True if current_user.id is appointment_owners[0][0] or current_user.id is appointment_owners[0][1] else False
+    is_appointment_owner = True if current_user.id is appointment_owners[0][0] or current_user.id is appointment_owners[0][1] or current_user.user_type == 'admin_super' or current_user.user_type == 'admin_appoint' else False
     
     db_services = db.get_services(f'appointment_id = {appointment_id}')
     services = []
@@ -131,6 +136,13 @@ def user_appointment(appointment_id):
 
         try:
             db.update_appointment(updated_appointment)
+
+            ## Invalidate cache for appointments
+            cache.delete("admin_view")
+            cache.delete("appointments_view")
+            cache.delete_memoized(user_appointments, current_user.id)
+            cache.delete_memoized(user_appointment, appointment_id)
+
             flash('Appointment updated successfully!', 'success')
         except Exception as e:
             flash(f'{e.__str__()}', 'danger')
@@ -138,6 +150,7 @@ def user_appointment(appointment_id):
         return redirect(url_for('appointment.user_appointment', appointment_id=appointment.id))
     
     return render_template('appointment.html', form=form, appointment=appointment, services=services, is_appointment_owner=is_appointment_owner)
+
 
 @appointment.route('/new', methods=['GET', 'POST'])
 @login_required
@@ -161,7 +174,7 @@ def new_appointment():
     form = NewAppointmentClient(specialists=specialists)
     if user_type == 'staff':
         form = NewAppointmentStaff()
-    elif user_type == 'user_appoint':
+    elif user_type == 'admin_appoint' or 'admin_super':
         form = NewAppointmentAdmin(specialists=specialists)
     
     if form.is_submitted():
@@ -169,6 +182,12 @@ def new_appointment():
             return render_template('new_appointment.html', form=form, user_type=user_type, appointments=appointments)
         else:
             create_new_appointment(form)
+            
+            ## Invalidate cache for appointments
+            cache.delete("admin_view")
+            cache.delete("appointments_view")
+            cache.delete_memoized(user_appointments, current_user.id)
+
             flash('Appointment created successfully!', 'success')
             return redirect(url_for('appointment.user_appointments', user_id=current_user.id))
     
@@ -193,6 +212,11 @@ def delete_service(appointment_id, service_id):
 
         db.update_appointment(refresh_appointment)
         flash('Service deleted successfully!', 'success')
+
+        ## Invalidate cache for this appointment
+        cache.delete("admin_view")
+        cache.delete_memoized(user_appointment, appointment_id)
+        
         return redirect(url_for('appointment.user_appointment', appointment_id=service.appointment_id))
 
     return render_template('delete_service.html', appointment=appointment, service=service, form=form)
@@ -213,6 +237,11 @@ def delete_appointment(appointment_id):
             delete_service(appointment.id, service.id)
         
         session.pop('_flashes', None)
+
+        ## Invalidate cache for appointments
+        cache.delete("admin_view")
+        cache.delete("appointments_view")
+        cache.delete_memoized(user_appointments, current_user.id)
 
         db.delete_appointment(appointment)
         flash('Appointment deleted successfully!', 'success')
@@ -241,6 +270,11 @@ def add_service(appointment_id):
         refresh_appointment.nbr_services = new_nbr_services
 
         db.update_appointment(refresh_appointment)
+        
+        ## Invalidate cache for this appointment
+        cache.delete("admin_view")
+        cache.delete_memoized(user_appointment, appointment_id)
+
         return redirect(url_for('appointment.user_appointment', appointment_id=appointment_id))
     return render_template('add_service.html', form=form)
 
@@ -478,9 +512,24 @@ def create_new_appointment(form):
         cancel_initiator_id = 'null'
     )
 
+    if hasattr(form, 'specialists') and hasattr(form, 'client'):
+        db_staff = db.get_user(f"name = '{form.specialists.data}'")
+        staff = User(*db_staff)
+    
+        db_client = db.get_user(f"username = '{form.client.data}'")
+        client = User(*db_client)
+
+        appointment.staff_id = staff.id
+        appointment.client_id = client.id
+
+        appointment.staff_name = staff.name
+        appointment.client_name = client.name
+
+        appointment.venue = staff.venue
+        
 
     # user creating appointment is client
-    if hasattr(form, 'specialists'):
+    elif hasattr(form, 'specialists'):
         # get staff id from db
         db_staff = db.get_user(f"name = '{form.specialists.data}'")
         staff = User(*db_staff)
@@ -494,7 +543,7 @@ def create_new_appointment(form):
         appointment.venue = staff.venue
         
     # user creating appointment is specialist
-    if hasattr(form, 'client'):
+    elif hasattr(form, 'client'):
         # get client from db
         db_client = db.get_user(f"username = '{form.client.data}'")
         client = User(*db_client)

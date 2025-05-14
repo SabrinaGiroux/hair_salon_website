@@ -79,10 +79,10 @@
                         <tr>
                             <td>{{ appointment.date }}</td>
                             <td>{{ appointment.start_time.strftime('%I:%M %p') }}</td>
-                            {% if current_user.user_type == 'staff' or current_user.user_type == 'admin_appoint' %}
+                            {% if current_user.user_type == 'staff' or current_user.user_type == 'admin_appoint' or current_user.user_type== 'admin_super'%}
                                 <td>{{ appointment.client_name }}</td>
                             {% endif %}
-                            {% if current_user.user_type == 'client' or current_user.user_type == 'admin_appoint' %}
+                            {% if current_user.user_type == 'client' or current_user.user_type == 'admin_appoint' or current_user.user_type== 'admin_super' %}
                                 <td>{{ appointment.staff_name }}</td>
                             {% endif %}
                             <td>{{ appointment.nbr_services }}</td>
@@ -100,13 +100,13 @@
                 <form method="POST" class="new-appointment-forms">
                     {{ form.hidden_tag() }}
                     <section class="booking-details">
-                        {% if user_type == 'client' or user_type == 'admin_appoint'%}
+                        {% if user_type == 'client' or user_type == 'admin_appoint' or  user_type == 'admin_super' %}
                             <div class="input-label">
                                 <label for="specialists">Specialist</label>
                                 {{ form.specialists }}
                             </div>
                         {% endif%}
-                        {% if user_type == 'staff' or user_type == 'admin_appoint'%}
+                        {% if user_type == 'staff' or user_type == 'admin_appoint' or  user_type == 'admin_super'%}
                         <div class="input-label">
                             <label for="client">Client's Username</label>
                             {{ form.client }}

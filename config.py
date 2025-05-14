@@ -11,3 +11,4 @@ class Config:
     DB_USER = os.environ.get('DB_USER', '2331868')
     DB_PASSWORD = os.environ.get('DB_PASSWORD', 'password')
     DB_PORT = os.environ.get('DB_PORT', '5432')
+    CACHE_TYPE = "simple"

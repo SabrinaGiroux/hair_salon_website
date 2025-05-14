@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% from "_formhelpers.html" import render_field %}
+
+
+{% block title %}
+    Delete user
+{% endblock %}
+
+{% block content %}
+    <section id="delete-report"> 
+
+        <h3> Are you sure you'd like to delete {{user.username}} ({{user.id}})? </h3> 
+        <p> This will delete <b> all </b> of the user's data. This is not recommended, as it may cause issues with the database if they were assigned to any appointments.
+        <div id="delete-options"> 
+        <form action="{{url_for('admin.admin_panel')}}"> 
+            <button id="keep-user"> No (Keep {{user.username}}'s account) </button>
+        </form>
+
+        <form method="POST"> 
+            <button id="delete-user"> Yes (Delete {{user.username}}'s account) </button>
+        </form>
+        </div>
+    </section>
+{% endblock %}
