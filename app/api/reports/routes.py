@@ -1,4 +1,5 @@
 from flask import jsonify, request, url_for, render_template
+from flask_jwt_extended import jwt_required
 from . import api_reports
 from models.database import db
 from models.data_classes import Report
@@ -35,6 +36,7 @@ def report(id):
 
 
 @api_reports.route('/reports', methods=["POST"])
+@jwt_required
 def create_report():
     '''function that creates a report'''
     data = request.json
@@ -65,6 +67,7 @@ def create_report():
         return jsonify({"error": "Failed to create report"}), 500
 
 @api_reports.route('/reports/<int:id>', methods=["DELETE"])
+@jwt_required
 def delete_report(id):
     '''function that deletes a report'''
     report_db = db.get_report(f"report_id = {id}")
@@ -83,6 +86,7 @@ def delete_report(id):
 
     
 @api_reports.route('/reports/<int:id>', methods=["PUT"])
+@jwt_required
 def edit_report(id):
     '''function that edits a report'''
     report = db.get_report(f"report_id = {id}")
