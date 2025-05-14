@@ -34,6 +34,15 @@ def get_all_users():
 
 	return jsonify(users),200
 
+@api_users.route('/no_content', methods=["GET"])
+def no_content():
+    ''' 
+        this route is only for display purposes
+        it imitates what would happen if get_all_users(): was called
+        and there were no users in the database
+    '''
+    return jsonify({"message": "No users found"}), 204
+
 @api_users.route('/<int:user_id>', methods=['GET'])
 def get_user_by_id(user_id):
 	''' Returns a specific user based on their ID.'''
