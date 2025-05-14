@@ -6,6 +6,18 @@ from models.data_classes import User
 from models.database import Database
 from utils import save_image
 db = Database()
+import magic
+
+ALLOWED_IMAGE_TYPES = [
+    'image/jpeg',
+    'image/png',
+    'image/gif',
+    'image/heic',
+    'image/heif',
+    'image/svg+xml',
+    'image/webp',
+    'image/tiff'
+]
 
 import pdb
 
@@ -139,3 +151,14 @@ def password_change():
         flash(f'Password changed successfully! Please sign in again.', 'success')
         return redirect(url_for('authentication.sign_in'))
     return render_template('password_change.html', form=form, user=current_user)
+
+def is_allowed_image(file_storage):
+    '''Checks if the content of the provided file storage object has an allowed image MIME type.'''
+    try:
+        # mime stands for Multipurpose Internet Mail Extensions
+        mime = magic.from_buffer(file_storage.read(2048), mime=True)
+        file_storage.seek(0)
+        return mime in ALLOWED_IMAGE_TYPES
+    except Exception as e:
+        flash(f"An error occurred while checking the file type ({e}).", 'danger')
+        return False
