@@ -152,6 +152,7 @@ def profile():
         current_user.age = form.age.data
         current_user.specialty = form.specialty.data
 
+        cache.delete("admin_view")
         db.update_user(current_user)
         flash('Profile updated successfully!', 'success')
         return redirect(url_for('authentication.profile'))

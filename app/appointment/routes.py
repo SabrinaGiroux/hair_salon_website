@@ -138,6 +138,7 @@ def user_appointment(appointment_id):
             db.update_appointment(updated_appointment)
 
             ## Invalidate cache for appointments
+            cache.delete("admin_view")
             cache.delete("appointments_view")
             cache.delete_memoized(user_appointments, current_user.id)
             cache.delete_memoized(user_appointment, appointment_id)
@@ -183,6 +184,7 @@ def new_appointment():
             create_new_appointment(form)
             
             ## Invalidate cache for appointments
+            cache.delete("admin_view")
             cache.delete("appointments_view")
             cache.delete_memoized(user_appointments, current_user.id)
 
@@ -212,6 +214,7 @@ def delete_service(appointment_id, service_id):
         flash('Service deleted successfully!', 'success')
 
         ## Invalidate cache for this appointment
+        cache.delete("admin_view")
         cache.delete_memoized(user_appointment, appointment_id)
         
         return redirect(url_for('appointment.user_appointment', appointment_id=service.appointment_id))
@@ -236,6 +239,7 @@ def delete_appointment(appointment_id):
         session.pop('_flashes', None)
 
         ## Invalidate cache for appointments
+        cache.delete("admin_view")
         cache.delete("appointments_view")
         cache.delete_memoized(user_appointments, current_user.id)
 
@@ -268,6 +272,7 @@ def add_service(appointment_id):
         db.update_appointment(refresh_appointment)
         
         ## Invalidate cache for this appointment
+        cache.delete("admin_view")
         cache.delete_memoized(user_appointment, appointment_id)
 
         return redirect(url_for('appointment.user_appointment', appointment_id=appointment_id))

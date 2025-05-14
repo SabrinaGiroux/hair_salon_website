@@ -106,6 +106,7 @@ def new_report():
         added = db.add_report(fields, values)
         if (added):
             ## Invalidate cache for reports
+            cache.delete("admin_view")
             cache.delete("report_view")
             cache.delete_memoized(user_reports, current_user.id)
             cache.delete_memoized(report_summary, report_form.appointment_id.data)
@@ -153,6 +154,7 @@ def report_details(report_id):
         if (success):
 
             ## Invalidate cache for this report and summary
+            cache.delete("admin_view")
             cache.delete_memoized(report_details, report_id)
             cache.delete_memoized(report_summary, report.appointment_id)
             
@@ -183,6 +185,7 @@ def delete_report(report_id):
         deleted = db.delete_report(f'report_id = {report_id}')
         if (deleted):
             ## Invalidate cache for reports
+            cache.delete("admin_view")
             cache.delete("report_view")
             cache.delete_memoized(report_details, report_id)
             cache.delete_memoized(user_reports, current_user.id)
