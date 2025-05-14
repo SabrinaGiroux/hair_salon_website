@@ -17,7 +17,7 @@
             <select id="appointment-select">
                 <option disabled selected> -- Choose what appointment you'd like to give feedback on --</option>
                 {% for app in appointments %}
-                    <option id="{{app.appointment_id}}" data-date="{{app.date}}" data-staff="{{app.staff_name}}" data-client="{{app.client_name}}" value="{{app.appointment_id}}"class="appointment-option"> {{app.client_name}} on {{app.date}} with {{app.staff_name}}</option>
+                    <option id="{{app.id}}" data-date="{{app.date}}" data-staff="{{app.staff_name}}" data-client="{{app.client_name}}" value="{{app.appointment_id}}"class="appointment-option"> {{app.client_name}} on {{app.date}} with {{app.staff_name}}</option>
                 {% endfor %}
             </select>
             {% endif %}
@@ -34,7 +34,7 @@
         <section class="new-report-sections">
         <form method="post" id="new-report-form">
             {{form.hidden_tag()}}
-                {{render_field(form.appointment_id)}}
+                {{render_field(form.appointment_id, id='appoint-id')}}
                 <div class="form-group">
                     <label for="report-feedback">Feedback:</label> {{ render_field(form.feedback)}}
                 </div>

@@ -2,6 +2,7 @@ from flask import render_template, redirect, url_for, flash, abort, request
 from . import admin
 from models.database import db
 from utils import save_image
+from app.extensions import cache
 from flask_login import login_required, current_user
 from app.authentication.forms import ProfileForm
 from app.administration.forms import CreateUserForm
@@ -12,6 +13,7 @@ from app.appointment.routes import create_new_appointment, validate_new_appointm
 from models.data_classes import User, Appointment, Service, Report
 
 @admin.route('/')
+@cache.cached(timeout=300, key_prefix="admin_view")
 @login_required
 def admin_panel():
     ''' renders the admin panel page '''
@@ -171,6 +173,7 @@ def warn_user(id):
 
     updatedUser = db.update_user(user)
     if (updatedUser):
+        cache.delete("admin_view")
         ## Add a message to say it was successful
         flash(f"User {id} was succesfully warned!", "success")
         db.add_log(f"'{current_user.id}', 'warned user {id}'")
@@ -191,6 +194,7 @@ def activate_user(id):
 
     updatedUser = db.update_user(user)
     if (updatedUser):
+        cache.delete("admin_view")
         ## Add a message to say it was successful
         db.add_log(f"'{current_user.id}', 'activated user {id}'")
         flash(f"User {id}'s account was succesfully activated!", "success")
@@ -212,6 +216,7 @@ def deactivate_user(id):
 
     updatedUser = db.update_user(user)
     if (updatedUser):
+        cache.delete("admin_view")
         ## Add a message to say it was successful
         db.add_log(f"'{current_user.id}', 'blocked user {id}'")
         flash(f"User {id}'s account was succesfully blocked!", "success")
@@ -260,6 +265,7 @@ def create_user():
             flash('Error creating account. Please try again.', 'error')
             return redirect(url_for('authentication.sign_up'))
         
+        cache.delete("admin_view")
         flash('Account created successfully. ', 'success')
         db.add_log(f"'{current_user.id}', 'create user {new_user.name}'")
         return redirect(url_for('admin.admin_panel'))
@@ -298,6 +304,7 @@ def profile(id):
                 user.age = form.age.data
                 user.specialty = form.specialty.data
 
+                cache.delete("admin_view")
                 db.update_user(user)
                 db.add_log(f"'{current_user.id}', 'updated user {id}'")
                 flash('Profile updated successfully!', 'success')
@@ -319,6 +326,7 @@ def delete_user(id):
 
         if (deleted):
             ## Add a message to say it was successful
+            cache.delete("admin_view")
             flash(f"User {id}'s account was succesfully deleted!", "success")
             db.add_log(f"'{current_user.id}', 'deleted user {id}'")
             return redirect(url_for('admin.admin_panel'))
@@ -358,6 +366,7 @@ def modify_approval(id):
     updated = db.update_appointment(appointment)
     if (updated):
         ## Add a message to say it was successful
+        cache.delete("admin_view")
         db.add_log(f"'{current_user.id}', 'change status of appointment {id}'")
         flash(f"Appointments {id}'s approval status was succesfully changed!", "success")
     else:

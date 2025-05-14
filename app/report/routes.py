@@ -2,12 +2,14 @@ from flask import render_template, redirect, url_for, flash, abort, request
 from flask_login import current_user, login_required
 from models.data_classes import Report, Appointment, User
 from models.database import db
+from app.extensions import cache
 from app.report.forms import NewReport, ReportForm
 from . import report
 import datetime
 
 @report.route('/')
 @login_required
+@cache.cached(timeout=300, key_prefix="reports_view")
 def reports():
     ''' renders a list of all reports '''
     ## authenticate user
@@ -26,6 +28,7 @@ def reports():
 
 @report.route('/user<int:user_id>')
 @login_required
+@cache.memoize(timeout=300)
 def user_reports(user_id):
     ''' renders a list of reports a user is involved in '''
     reports=[]
@@ -44,6 +47,7 @@ def user_reports(user_id):
 
 @report.route('/<int:appointment_id>/summary')
 @login_required
+@cache.memoize(timeout=300)
 def report_summary(appointment_id):
     ''' renders the individual report page with both the hairdresser and client report'''
     
@@ -101,12 +105,18 @@ def new_report():
         ## Add it to the database
         added = db.add_report(fields, values)
         if (added):
-            flash("Your feedback has been submitted")
+            ## Invalidate cache for reports
+            cache.delete("admin_view")
+            cache.delete("report_view")
+            cache.delete_memoized(user_reports, current_user.id)
+            cache.delete_memoized(report_summary, report_form.appointment_id.data)
+
+            flash("Your feedback has been submitted", "success")
 
             ## redirect to list of user reports
             return redirect(url_for("report.user_reports", user_id=f'{current_user.id}'))
         else:
-            flash("There was a server error and your report was not submitted")
+            flash("There was a server error and your report was not submitted", "error")
 
     return render_template('new_report.html', form=report_form, appointments=appointments)
 
@@ -114,6 +124,7 @@ def new_report():
 
 @report.route("/<int:report_id>", methods=["GET","POST"])
 @login_required
+@cache.memoize(timeout=300)
 def report_details(report_id):
     ''' shows the details of a report given the report id'''
 
@@ -141,9 +152,15 @@ def report_details(report_id):
         success = db.update_report(f"rating='{report.rating}', feedback='{report.feedback}'", f"report_id={report_id}")
 
         if (success):
-            flash("Report updated succesfully!")
+
+            ## Invalidate cache for this report and summary
+            cache.delete("admin_view")
+            cache.delete_memoized(report_details, report_id)
+            cache.delete_memoized(report_summary, report.appointment_id)
+            
+            flash("Report updated succesfully!", "success")
         else:
-            flash("There was an error updating your report")
+            flash("There was an error updating your report", "error")
 
 
     return render_template('report.html', report=report, form=report_form, writer=writer)
@@ -158,18 +175,25 @@ def delete_report(report_id):
     if report_db is None:
         abort(404)
 
-    report = Report(*report_db)
+    user_report = Report(*report_db)
 
     ## authenticate user
-    if current_user.user_type not in ("admin_super", "admin_appoint") and current_user.id is not report.writer_id:
+    if current_user.user_type not in ("admin_super", "admin_appoint") and current_user.id is not user_report.writer_id:
         abort(403)
 
     if request.method == 'POST':
         deleted = db.delete_report(f'report_id = {report_id}')
         if (deleted):
-            flash("Report deleted succesfully")
+            ## Invalidate cache for reports
+            cache.delete("admin_view")
+            cache.delete("report_view")
+            cache.delete_memoized(report_details, report_id)
+            cache.delete_memoized(user_reports, current_user.id)
+            cache.delete_memoized(report_summary, user_report.appointment_id)
+
+            flash("Report deleted succesfully", "success")
             return redirect(url_for('report.user_reports', user_id=current_user.id))
         else:
-            flash("There was an error deleting your report")
+            flash("There was an error deleting your report", "error")
 
-    return render_template('delete_report.html', report=report)
+    return render_template('delete_report.html', report=user_report)
