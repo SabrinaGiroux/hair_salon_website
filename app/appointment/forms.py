@@ -59,7 +59,7 @@ class NewAppointmentClient(FlaskForm):
 class NewAppointmentAdmin(FlaskForm):
     '''Form for registering a new user.'''
     def __init__(self, specialists=None):
-        super(NewAppointmentClient, self).__init__()
+        super(NewAppointmentAdmin, self).__init__()
         self.specialists.choices = [('', "--Select specialist--")]
         if specialists:
             # If get_all_specialists() returns a list of names:
@@ -84,6 +84,11 @@ class NewAppointmentAdmin(FlaskForm):
     services = SelectField(
         "services",
         choices=[('', "--Select service--"),("haircut", "Haircut and Styling"), ("pedicure", "Pedicure"), ("manicure", "Manicure"), ("colour", "Colour and styling"), ("treatment", "Hair treatment")],
+        validators=[InputRequired()]
+    )
+
+    client = StringField(
+        "client",
         validators=[InputRequired()]
     )
     
