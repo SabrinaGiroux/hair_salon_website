@@ -36,7 +36,7 @@
 	gap: 1rem;
 }
 
-.methods__appointments, .methods__users{
+.methods__appointments, .methods__users, .methods__reports{
 	display: flex;
 	flex-direction: column;
 	gap: 2rem;
