@@ -18,7 +18,7 @@ def save_image(form_file):
           img = Image.open(form_file)
           img.verify()
      except:
-          return false
+          return False
 
      #resize the image
      image_new_size= (64,64)
