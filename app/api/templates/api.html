@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+<!-- page title -->
+{% block title %}
+	API 
+{% endblock %}
+
+{% block content %}
+<div class="api-container">
+	<section class="api-container__header">
+		<h1>API requests</h1>
+		<section class="api-container__services-nav">
+			<p class="focused">Users</p>
+			<p>Appointments</p>
+		</section>
+	</section>
+	<section class="api-container__body">
+		<section class="methods__users">
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>All users</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>All users <br> (No users found)</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>User by id</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>User by id <br> (User not found)</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>User by username</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>User by username <br> (User not found)</span>
+			</section>
+		</section>
+		<section class="methods__appointments hidden">
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>All appointments</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>All appointments <br> (No appointments found)</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>Appointment by id</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>Appointment by id <br> (No appointment found)</span>
+			</section>
+		</section>
+
+		<section class="request-response">
+			<section class="request">
+				Request
+				<span id="api-request">
+
+				</span>
+			</section>
+			<section class="response">
+				Response
+				<span id="api-response">
+
+				</span>
+			</section>
+			<section class="json-response">
+				<pre id="api-json-response">
+
+				</pre>
+			</section>
+		</section>
+	</section>
+</div>
+{% endblock %}

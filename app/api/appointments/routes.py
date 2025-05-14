@@ -162,4 +162,3 @@ def delete_user(appointment_id):
 			return jsonify({"message": "Appointment successfully deleted"}), 200
 		except Exception as e:
 			return jsonify({"message": "Could not delete appointment", "error": str(e)}), 500
-

@@ -20,6 +20,7 @@
 					<span><a href="{{ url_for('main.home') }}">Home</a></span>
 					<span><a href="{{ url_for('appointment.appointments') }}">All Appointments</a></span>
 					<span><a href="{{ url_for('main.about') }}">About</a></span>
+					<span><a href="{{ url_for('api.api') }}">API</a></span>
 				</span>
 				{% if current_user.is_authenticated %}|
 				<span class="nav-section">
