@@ -6,6 +6,10 @@ from models.data_classes import User
 from models.database import Database
 from utils import save_image
 db = Database()
+import os
+import secrets
+from PIL import Image
+from flask import current_app
 import magic
 
 ALLOWED_IMAGE_TYPES = [
@@ -162,3 +166,25 @@ def is_allowed_image(file_storage):
     except Exception as e:
         flash(f"An error occurred while checking the file type ({e}).", 'danger')
         return False
+
+def save_image(form_file):
+    '''
+    Save an uploaded image file after verifying its type
+    and sanitizing it by re-saving with Pillow. 
+    Generates a unique filename to prevent collisions.
+    '''
+    if form_file and is_allowed_image(form_file):
+        random_hex = secrets.token_hex(8) # in case many users upload images with same original name
+        root_name, f_ext = os.path.splitext(form_file.filename) # looks something like "my_image.jpeg"
+        picture_fn = random_hex + f_ext.lower() # Ensure lowercase extension
+        picture_path = os.path.join(current_app.root_path, 'static/profile_pics', picture_fn)
+
+        try:
+            # added level of security / sanitation
+            img = Image.open(form_file)
+            img.save(picture_path) # Re-save to sanitize
+            return picture_fn
+        except Exception as e:
+            flash(f'There was an error processing and saving image: {e}', 'error')
+            return None
+    return None
