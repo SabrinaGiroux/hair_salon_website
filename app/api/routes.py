@@ -10,7 +10,7 @@ from models.database import Database
 db = Database()
 
 @api.route("/", methods=["GET", "POST"])
-def api():
+def api_root():
 	return render_template('api.html')
 
 @api.route()
