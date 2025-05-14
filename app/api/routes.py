@@ -13,6 +13,7 @@ db = Database()
 def api():
 	return render_template('api.html')
 
+@api.route()
 def api_login():
     ''' Handles API login and returns a JWT '''
     data = request.get_json()
