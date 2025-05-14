@@ -116,6 +116,8 @@ def profile():
                 pass
             elif hasattr(form.profile_image.data, 'filename'): # Check if it's a FileStorage object
                 if form.profile_image.data.filename != 'profile-placeholder.jpeg':
+                    new_img_name = save_image(form.profile_image.data)
+
                     # sanitize image
                     new_img_name = save_image(form.profile_image.data)
 
@@ -126,7 +128,7 @@ def profile():
                     else:
                         current_user.profile_image = new_img_name
                 else:
-                    pass
+                    flash('Invalid file type. Only JPEG, PNG, GIF, HEIC, HEIF, SVG, WEBP, and TIFF images are allowed.', 'error')
             else:
                 pass
         else:
@@ -164,7 +166,7 @@ def is_allowed_image(file_storage):
         file_storage.seek(0)
         return mime in ALLOWED_IMAGE_TYPES
     except Exception as e:
-        flash(f"An error occurred while checking the file type ({e}).", 'danger')
+        flash(f"An error occurred while checking the file type: {e}", 'danger') 
         return False
 
 def save_image(form_file):
