@@ -1,6 +1,7 @@
 from datetime import datetime, date, timedelta
 import datetime
 from math import ceil
+from app import cache
 import pdb
 from flask import abort, redirect, render_template, flash, request, session, url_for
 from flask_login import current_user, login_required
@@ -10,7 +11,9 @@ from models.data_classes import Appointment, Service, User
 from models.database import Database
 db = Database()
 
+
 @appointment.route('/')
+@cache.cached(timeout=300)
 def appointments():
     ''' renders the appointments page '''
     appointments = []
@@ -29,6 +32,7 @@ def appointments():
 
 @appointment.route('/<int:user_id>')
 @login_required
+@cache.memoize(timeout=300)
 def user_appointments(user_id):
     ''' renders the appointments page for a specific user '''
     if current_user.id is not user_id:
@@ -57,6 +61,7 @@ def user_appointments(user_id):
 
 @appointment.route('/appointment/<int:appointment_id>', methods=['GET', 'POST'])
 @login_required
+@cache.memoize(timeout=300)
 def user_appointment(appointment_id):
     ''' renders the home page '''
     db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
@@ -131,6 +136,12 @@ def user_appointment(appointment_id):
 
         try:
             db.update_appointment(updated_appointment)
+
+            ## Invalidate cache for appointments
+            cache.delete_memoized(appointments)
+            cache.delete_memoized(user_appointments, current_user.id)
+            cache.delete_memoized(new_appointment)
+
             flash('Appointment updated successfully!', 'success')
         except Exception as e:
             flash(f'{e.__str__()}', 'danger')
@@ -139,8 +150,10 @@ def user_appointment(appointment_id):
     
     return render_template('appointment.html', form=form, appointment=appointment, services=services, is_appointment_owner=is_appointment_owner)
 
+
 @appointment.route('/new', methods=['GET', 'POST'])
 @login_required
+@cache.cached(timeout=300)
 def new_appointment():
     ''' renders the home page '''
     user_type = current_user.user_type
@@ -169,6 +182,12 @@ def new_appointment():
             return render_template('new_appointment.html', form=form, user_type=user_type, appointments=appointments)
         else:
             create_new_appointment(form)
+            
+            ## Invalidate cache for appointments
+            cache.delete_memoized(appointments)
+            cache.delete_memoized(user_appointments, current_user.id)
+            cache.delete_memoized(new_appointment)
+
             flash('Appointment created successfully!', 'success')
             return redirect(url_for('appointment.user_appointments', user_id=current_user.id))
     
@@ -193,6 +212,12 @@ def delete_service(appointment_id, service_id):
 
         db.update_appointment(refresh_appointment)
         flash('Service deleted successfully!', 'success')
+
+        ## Invalidate cache for appointments (since they show services)
+        cache.delete_memoized(appointments)
+        cache.delete_memoized(user_appointments, current_user.id)
+        cache.delete_memoized(new_appointment)
+        
         return redirect(url_for('appointment.user_appointment', appointment_id=service.appointment_id))
 
     return render_template('delete_service.html', appointment=appointment, service=service, form=form)
@@ -213,6 +238,11 @@ def delete_appointment(appointment_id):
             delete_service(appointment.id, service.id)
         
         session.pop('_flashes', None)
+
+        ## Invalidate cache for appointments
+        cache.delete_memoized(appointments)
+        cache.delete_memoized(user_appointments, current_user.id)
+        cache.delete_memoized(new_appointment)
 
         db.delete_appointment(appointment)
         flash('Appointment deleted successfully!', 'success')
@@ -241,6 +271,12 @@ def add_service(appointment_id):
         refresh_appointment.nbr_services = new_nbr_services
 
         db.update_appointment(refresh_appointment)
+        
+        ## Invalidate cache for appointments
+        cache.delete_memoized(appointments)
+        cache.delete_memoized(user_appointments, current_user.id)
+        cache.delete_memoized(new_appointment)
+
         return redirect(url_for('appointment.user_appointment', appointment_id=appointment_id))
     return render_template('add_service.html', form=form)
 
