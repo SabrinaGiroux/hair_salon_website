@@ -1,5 +1,5 @@
 from flask import Blueprint
 
-api_reports = Blueprint('api', __name__, url_prefix="/api")
+api_reports = Blueprint('api_reports', __name__)
 
 from . import routes
