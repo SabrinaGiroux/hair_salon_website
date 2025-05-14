@@ -11,7 +11,7 @@ db = Database()
 
 @api.route("/", methods=["GET", "POST"])
 def api_root():
-	return render_template('api.html')
+	return render_template('api.html', user=current_user)
 
 @api.route("/api-login", methods=["POST"])  
 def api_login():
