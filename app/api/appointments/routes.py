@@ -38,7 +38,8 @@ def get_all_appointments():
 	return jsonify(appointments),200
 
 @api_appointments.route('/<int:appointment_id>', methods=['GET'])
-def get_user_by_id(appointment_id):
+@jwt_required
+def get_appointment_by_id(appointment_id):
 	''' Returns a specific appointment based on its ID.'''
 	db_appointment = db.get_appointment(f"appointment_id = '{appointment_id}'")
      
@@ -141,7 +142,7 @@ def modify_appointment(appointment_id):
 	
 @api_appointments.route('/<int:appointment_id>', methods=['DELETE'])
 @jwt_required
-def delete_user(appointment_id):
+def delete_appointment(appointment_id):
 	'''Deletes a specific appointment based on its ID.'''
 	db_appointment = db.get_appointment(f"appointment_id = '{appointment_id}'")
      
