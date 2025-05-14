@@ -66,7 +66,7 @@ def user_appointment(appointment_id):
     
     appointment = Appointment(*db_appointment)
     appointment_owners = db.get_appointmemt_owners(appointment)
-    is_appointment_owner = True if current_user.id is appointment_owners[0][0] or current_user.id is appointment_owners[0][1] else False
+    is_appointment_owner = True if current_user.id is appointment_owners[0][0] or current_user.id is appointment_owners[0][1] or current_user.user_type == 'admin_super' or current_user.user_type == 'admin_appoint' else False
     
     db_services = db.get_services(f'appointment_id = {appointment_id}')
     services = []
@@ -161,7 +161,7 @@ def new_appointment():
     form = NewAppointmentClient(specialists=specialists)
     if user_type == 'staff':
         form = NewAppointmentStaff()
-    elif user_type == 'user_appoint':
+    elif user_type == 'admin_appoint' or 'admin_super':
         form = NewAppointmentAdmin(specialists=specialists)
     
     if form.is_submitted():
@@ -478,9 +478,24 @@ def create_new_appointment(form):
         cancel_initiator_id = 'null'
     )
 
+    if hasattr(form, 'specialists') and hasattr(form, 'client'):
+        db_staff = db.get_user(f"name = '{form.specialists.data}'")
+        staff = User(*db_staff)
+    
+        db_client = db.get_user(f"username = '{form.client.data}'")
+        client = User(*db_client)
+
+        appointment.staff_id = staff.id
+        appointment.client_id = client.id
+
+        appointment.staff_name = staff.name
+        appointment.client_name = client.name
+
+        appointment.venue = staff.venue
+        
 
     # user creating appointment is client
-    if hasattr(form, 'specialists'):
+    elif hasattr(form, 'specialists'):
         # get staff id from db
         db_staff = db.get_user(f"name = '{form.specialists.data}'")
         staff = User(*db_staff)
@@ -494,7 +509,7 @@ def create_new_appointment(form):
         appointment.venue = staff.venue
         
     # user creating appointment is specialist
-    if hasattr(form, 'client'):
+    elif hasattr(form, 'client'):
         # get client from db
         db_client = db.get_user(f"username = '{form.client.data}'")
         client = User(*db_client)
