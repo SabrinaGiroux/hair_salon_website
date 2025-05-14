@@ -27,6 +27,8 @@ def create_app():
         return User.get_user_by_id(int(user_id))
     
     # handle jwt manager
+    app.config['JWT_SECRET_KEY'] = Config.JWT_SECRET_KEY
+    app.config['JWT_ACCESS_TOKEN_EXPIRY'] = Config.JWT_ACCESS_TOKEN_EXPIRY
     jwt_manager = JWTManager()
     jwt_manager.init_app(app)
 
