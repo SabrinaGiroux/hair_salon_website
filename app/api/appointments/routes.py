@@ -36,6 +36,17 @@ def get_all_appointments():
 
 	return jsonify(appointments),200
 
+
+@api_appointments.route('/no_content', methods=["GET"])
+def no_content():
+    ''' 
+        this route is only for display purposes
+        it imitates what would happen if get_all_appointments(): was called
+        and there were no appointments in the database
+    '''
+    return jsonify({"message": "No appointments found"}), 204
+
+
 @api_appointments.route('/<int:appointment_id>', methods=['GET'])
 def get_appointment_by_id(appointment_id):
 	''' Returns a specific appointment based on its ID.'''
