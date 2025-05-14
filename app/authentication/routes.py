@@ -94,13 +94,27 @@ def profile():
     is_admin = True if current_user.access_level > 0 else False
 
     if form.validate_on_submit():
-        if form.profile_image.data != 'profile-placeholder.jpeg':
-            new_img_name = save_image(form.profile_image.data)
+        if form.profile_image.data:
+            if isinstance(form.profile_image.data, str):
+                # The data is the filename of the existing image, no new upload
+                pass
+            elif hasattr(form.profile_image.data, 'filename'): # Check if it's a FileStorage object
+                if form.profile_image.data.filename != 'profile-placeholder.jpeg':
+                    # sanitize image
+                    new_img_name = save_image(form.profile_image.data)
 
-            if new_img_name == False:
-                flash('This file cannot be used as a profile image')
+                    if not new_img_name:
+                        flash('This file cannot be used as a profile image')
+                        # keep old profile picture
+                        current_user.profile_image = current_user.profile_image
+                    else:
+                        current_user.profile_image = new_img_name
+                else:
+                    pass
             else:
-                current_user.profile_image = new_img_name
+                pass
+        else:
+            pass
 
         current_user.name = form.name.data
         current_user.email = form.email.data
