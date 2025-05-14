@@ -1,6 +1,7 @@
 from flask import render_template, flash, redirect, url_for, request
 from . import authentication
 from app.authentication.forms import RegisterForm, LoginForm, ProfileForm, ChangePasswordForm
+from app.extensions import cache
 from flask_login import login_user, logout_user, login_required, current_user
 from models.data_classes import User
 from models.database import Database
@@ -54,6 +55,7 @@ def sign_in():
                     flash('You can no longer log in since you have been blocked', 'error')
                 else:
                     login_user(user_obj)
+                    cache.clear()
                     flash('Logged in successfully!', 'success')
                     return redirect(url_for('authentication.profile'))
 
@@ -105,6 +107,7 @@ def sign_up():
 @authentication.route('/sign_out')
 @login_required
 def sign_out():
+    cache.clear()
     logout_user()
     return redirect(url_for('authentication.sign_in'))
 
