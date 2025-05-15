@@ -1,11 +1,7 @@
-# For more information, please refer to https://aka.ms/vscode-docker-python
-FROM python:3.9-slim
+FROM python:3.10-slim
 EXPOSE 5000
-# Keeps Python from generating .pyc files in the container
 ENV PYTHONDONTWRITEBYTECODE=1
-# Turns off buffering for easier container logging
 ENV PYTHONUNBUFFERED=1
-# Install pip requirements
 COPY requirements.txt .
 RUN python -m pip install -r requirements.txt
 WORKDIR /app
@@ -14,13 +10,12 @@ COPY . /app
 # Install system dependencies for libmagic
 RUN apt-get update && apt-get install -y libmagic-dev
 
-
-# Creates a non-root user with an explicit UID and adds permission to access the /app folder
-# For more info, please refer to https://aka.ms/vscode-docker-python-configure-containers
-RUN mkdir -p /app/app/static/images/profile && \
-    chown -R appuser /app/app/static/images/profile
-
+# Create the non-root user BEFORE using it in chown
 RUN adduser -u 5678 --disabled-password --gecos "" appuser && chown -R appuser /app
+
+# Create the profile subdirectory and ensure appuser has write permissions
+RUN mkdir -p /app/app/static/images/profile
+RUN chown -R appuser /app/app/static/images/profile
+
 USER appuser
-# During debugging, this entry point will be overridden. For more information, please refer to https://aka.ms/vscode-docker-python-debug
 CMD ["gunicorn", "app.__init__:create_app()", "-b", "0.0.0.0:5008"]
