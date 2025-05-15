@@ -71,7 +71,10 @@ class User (UserMixin):
         self.pay_rate = pay_rate
         self.specialty = specialty
         self.warnings = warnings
-        self.is_blocked = is_blocked
+        if is_blocked is None:
+            self.is_blocked = False
+        else: 
+            self.is_blocked = is_blocked
         self.venue = venue
 
     def get_id(self):

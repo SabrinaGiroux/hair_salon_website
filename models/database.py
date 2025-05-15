@@ -164,7 +164,14 @@ class Database:
         with self.__connection.cursor() as curr:
             try:
                 curr.execute(qry)
-                return curr.fetchone()
+                user_data = curr.fetchone()
+                if user_data:
+                    is_blocked_from_db = user_data[17]
+                    is_blocked_python = bool(is_blocked_from_db) if is_blocked_from_db is not None else False
+                    user_list = list(user_data)
+                    user_list[15] = is_blocked_python
+                    return tuple(user_list)
+                return None
             except Exception as e:
                 print(f" Error getting user: {e}")
                 return
@@ -176,7 +183,14 @@ class Database:
         with self.__connection.cursor() as curr:
             try:
                 curr.execute(qry)
-                return curr.fetchone()
+                user_data = curr.fetchone()
+                if user_data:
+                    is_blocked_from_db = user_data[17]
+                    is_blocked_python = bool(is_blocked_from_db) if is_blocked_from_db is not None else False
+                    user_list = list(user_data)
+                    user_list[15] = is_blocked_python
+                    return tuple(user_list)
+                return None
             except Exception as e:
                 print(f" Error getting user: {e}")
                 return
