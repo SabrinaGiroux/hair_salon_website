@@ -99,7 +99,7 @@ def edit_report(id):
     
     data = request.get_json()
     
-    fields_values = f"feedback='{data.get("feedback")}', rating={data.get("rating")}"
+    fields_values = f"feedback='{data.get('feedback')}', rating={data.get('rating')}"
 
     updated = db.update_report(fields_values, f"report_id={id}")
 
