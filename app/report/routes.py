@@ -124,7 +124,6 @@ def new_report():
 
 @report.route("/<int:report_id>", methods=["GET","POST"])
 @login_required
-@cache.memoize(timeout=300)
 def report_details(report_id):
     ''' shows the details of a report given the report id'''
 
@@ -155,7 +154,6 @@ def report_details(report_id):
 
             ## Invalidate cache for this report and summary
             cache.delete("admin_view")
-            cache.delete_memoized(report_details, report_id)
             cache.delete_memoized(report_summary, report.appointment_id)
             
             flash("Report updated succesfully!", "success")
@@ -187,7 +185,6 @@ def delete_report(report_id):
             ## Invalidate cache for reports
             cache.delete("admin_view")
             cache.delete("report_view")
-            cache.delete_memoized(report_details, report_id)
             cache.delete_memoized(user_reports, current_user.id)
             cache.delete_memoized(report_summary, user_report.appointment_id)
 
