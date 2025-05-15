@@ -30,7 +30,7 @@ CREATE TABLE appointments (
     approved BOOLEAN,
     date DATE,
     start_time TIME,
-    duration TIME,
+    duration INTERVAL,
     venue VARCHAR(25),
     client_id INT,
     staff_id INT,
