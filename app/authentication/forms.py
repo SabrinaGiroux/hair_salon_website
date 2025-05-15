@@ -101,7 +101,7 @@ class ProfileForm(FlaskForm):
     specialty = StringField(
         'specialty', 
         validators=[
-            Optional()
+            InputRequired()
         ]
     )
 

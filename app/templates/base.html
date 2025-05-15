@@ -11,6 +11,7 @@
 </head>
 <body>
 	<header class="header">
+		{% if current_user.name != None %}
 		<section class="header__logo">
 			<img src="{{url_for('static', filename='images/logo.svg')}}" alt="logo image">
 		</section>
@@ -22,7 +23,7 @@
 					<span><a href="{{ url_for('main.about') }}">About</a></span>
 					<span><a href="{{ url_for('api.api_root') }}">API</a></span>
 				</span>
-				{% if current_user.is_authenticated %}|
+				{% if current_user.is_authenticated and current_user.name != None %}|
 				<span class="nav-section">
 					<span><a href="{{ url_for('appointment.user_appointments', user_id = current_user.id) }}">My Appointments</a></span>
 					<span><a href="{{ url_for('report.user_reports', user_id=current_user.id) }}">My Reports</a></span>
@@ -42,6 +43,7 @@
 				</span>
 			</nav>			
 		</section>
+		{% endif %}
 	</header>
 	<main class="main">
 		<section>
