@@ -7,7 +7,7 @@ from flask import abort, redirect, render_template, flash, request, session, url
 from flask_login import current_user, login_required
 from . import appointment
 from app.appointment.forms import NewAppointmentStaff, NewAppointmentClient, NewAppointmentAdmin, AppointmentForm, DeleteService, AddService, AppointmentFormOtherMember, DeleteAppointment
-from models.data_classes import Appointment, Service, User
+from models.data_classes import Appointment, Report, Service, User
 from models.database import Database
 db = Database()
 
@@ -229,10 +229,18 @@ def delete_appointment(appointment_id):
     for service_db in db_services:
         services.append(Service(*service_db))
 
+    db_reports = db.get_reports(f'appointment_id = {appointment.id}')
+    reports = []
+    for report_db in db_reports:
+        reports.append(Report(*report_db))
+
     form = DeleteAppointment()
     if form.is_submitted():
         for service in services:
             delete_service(appointment.id, service.id)
+        
+        for report in reports:
+            db.delete_report(f"report_id = {report.report_id}")
         
         session.pop('_flashes', None)
 
