@@ -43,10 +43,6 @@ CREATE TABLE appointments (
         REFERENCES users(user_id),
     CONSTRAINT staff_id_fk FOREIGN KEY (staff_id)
         REFERENCES users(user_id),
-    CONSTRAINT client_name_fk FOREIGN KEY (client_name)
-        REFERENCES users(name),
-    CONSTRAINT staff_name_fk FOREIGN KEY (staff_name)
-        REFERENCES users(name),
     CONSTRAINT update_initiator_id_fk FOREIGN KEY (update_initiator_id)
         REFERENCES users(user_id),
     CONSTRAINT cancel_initiator_id_fk FOREIGN KEY (cancel_initiator_id)
@@ -77,9 +73,9 @@ CREATE TABLE reports (
 
 CREATE TABLE admin_log (
     id SERIAL PRIMARY KEY,
-    user_id int references users(user_id)
-    date date default current_date
-    message varchar
+    user_id int references users(user_id),
+    date date default current_date,
+    message varchar,
 )
 
 -- Insert required users for admins
