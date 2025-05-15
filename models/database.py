@@ -185,7 +185,7 @@ class Database:
                 curr.execute(qry)
                 user_data = curr.fetchone()
                 if user_data:
-                    is_blocked_from_db = user_data[17]
+                    is_blocked_from_db = user_data[16]
                     is_blocked_python = bool(is_blocked_from_db) if is_blocked_from_db is not None else False
                     user_list = list(user_data)
                     user_list[15] = is_blocked_python
