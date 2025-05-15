@@ -12,7 +12,7 @@ body {
 	background-color: var(--light-blue);
 	height: 100vh;
 	display: grid;
-	grid-template-rows: 1fr 8fr 1fr;
+	grid-template-rows: 2fr 7fr 1fr;
 }
 
 header, footer {
@@ -200,4 +200,37 @@ button:hover, input[type='submit']:hover {
 	padding: 1rem;
 	margin-bottom: 2rem;
 	border-radius: 4px;
+}
+
+.user-info-header{
+	display: grid;
+	justify-items: end;
+	color: var(--navy);
+	margin-top: 1rem;
+}
+
+.user-info-header span{
+	background-color: var(--medium-blue);
+	padding: 1rem;
+	border-radius: 1rem;
+}
+
+.user-info-type__staff{
+	border: 2px solid var(--label-text-red);
+	color: var(--label-text-red);
+}
+
+.user-info-type__client{
+	border: 2px solid var(--label-text-blue);
+	color: var(--label-text-blue);
+}
+
+.user-info-type__admin_super{
+	border: 2px solid var(--label-text-green);
+	color: var(--label-text-green);
+}
+
+.user-info-type__admin_appoint, .user-info-type__admin_user{
+	border: 2px solid var(--label-text-orange);
+	color: var(--label-text-orange);
 }
