@@ -174,7 +174,7 @@ def new_appointment():
     form = NewAppointmentClient(specialists=specialists)
     if user_type == 'staff':
         form = NewAppointmentStaff()
-    elif user_type == 'admin_appoint' or 'admin_super':
+    elif user_type in ('admin_appoint', 'admin_super'):
         form = NewAppointmentAdmin(specialists=specialists)
     
     if form.is_submitted():
