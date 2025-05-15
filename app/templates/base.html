@@ -40,7 +40,14 @@
 						<span><a href="{{ url_for('authentication.sign_up') }}">Sign up</a></span>
 					{% endif %}
 				</span>
-			</nav>			
+			</nav>	
+			{% if current_user.is_authenticated %}
+				<section class="user-info-header">
+					<span class="user-info-type__{{current_user.user_type}}">
+						{{current_user.name}} - {{current_user.user_type}}
+					</span>
+				</section>	
+			{% endif %}	
 		</section>
 	</header>
 	<main class="main">
