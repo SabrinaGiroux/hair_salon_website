@@ -31,7 +31,6 @@ function getRequestUrl(requestContent){
 }
 
 function sendApiRequest(requestUrl){
-    let endpoint = "http://127.0.0.1:5008" + requestUrl;
     let apiResponseSection = document.getElementById("api-response");
     let apiJsonResponsePre = document.getElementById("api-json-response");
 
@@ -43,7 +42,7 @@ function sendApiRequest(requestUrl){
         'api-response__5--'
     );
 
-    fetch(endpoint)
+    fetch(requestUrl)
         .then(response => {
             const statusCodeClass = `api-response__${Math.floor(response.status / 100)}--`;
             apiResponseSection.textContent = `${response.status} ${response.statusText}`;
