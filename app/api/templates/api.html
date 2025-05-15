@@ -13,6 +13,7 @@
 			<p class="focused">Appointments</p>
 			{% if user.is_authenticated%}
 				<p>Users</p>
+				<p>Reports</p>
 			{% endif %}
 		</section>
 	</section>
@@ -63,6 +64,25 @@
 				</section>
 			{% endif %}
 		</section>
+		<section class="methods__reports hidden">
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>All reports</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>All reports <br> (No reports found)</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>Reports by id</span>
+			</section>
+			<section class="method-select">
+				<span class="method-label-name method-label-name__get">GET</span>
+				<span>Reports by id <br> (No report found)</span>
+			</section>
+		</section>
+
 
 		<section class="request-response">
 			<section class="request">

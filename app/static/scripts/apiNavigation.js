@@ -1,5 +1,6 @@
 let userMethods = document.querySelector(".methods__users");
 let appointmentMethods = document.querySelector(".methods__appointments");
+let reportMethods = document.querySelector(".methods__reports");
 let apiServicesNav = document.querySelector(".api-container__services-nav");
 
 
@@ -14,6 +15,7 @@ function displayService(e){
 
 	if (chosenService === "Users") displayUsersApi()
 	if (chosenService === "Appointments") displayAppointmentsApi()
+	if (chosenService === 'Reports') displayReportsApi()
 	
 	colorFocusedTab(focusedTab)
 }
@@ -21,12 +23,22 @@ function displayService(e){
 function displayUsersApi(){
 	userMethods.classList.remove("hidden");
 	appointmentMethods.classList.add("hidden");
+	reportMethods.classList.add("hidden");
 }
 
 
 function displayAppointmentsApi(){
 	userMethods.classList.add("hidden");
+	reportMethods.classList.add("hidden");
 	appointmentMethods.classList.remove("hidden");
+	
+}
+
+function displayReportsApi(){
+	userMethods.classList.add("hidden");
+	appointmentMethods.classList.add("hidden");
+	reportMethods.classList.remove("hidden");
+
 }
 
 function colorFocusedTab(focusedTab){
