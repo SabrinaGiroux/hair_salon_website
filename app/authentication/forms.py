@@ -100,12 +100,9 @@ class ProfileForm(FlaskForm):
     
     specialty = StringField(
         'specialty', 
-        validators=[
-            InputRequired()
-        ]
     )
 
-    profile_image = FileField('profile_image', validators=[FileAllowed(["png", "jpeg","jpg"])])
+    profile_image = FileField('profile_image', validators=[FileAllowed(["png", "jpeg", "jpg", "gif", "heic", "heif", "svg", "webp", "tiff"])])
   
     submit = SubmitField('Save Changes')
 
