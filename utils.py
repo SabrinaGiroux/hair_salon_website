@@ -8,7 +8,7 @@ def save_image(form_file):
      randon_file_name = secrets.token_hex(8)
      f_name, f_ext = os.path.splitext(form_file.filename)
      new_filename = randon_file_name+f_ext
-     
+
      #set the full path, resize the image, and store(save) the resized image.
      new_file_path = os.path.join(current_app.root_path, 'static/images/profile', new_filename)
      
