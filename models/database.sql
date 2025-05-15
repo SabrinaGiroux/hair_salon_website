@@ -10,7 +10,7 @@ CREATE TABLE users (
     access_level numeric(1) default (0),
     username varchar NOT NULL UNIQUE,
     email varchar,
-    name varchar unique,
+    name varchar,
     user_image varchar default('profile-placeholder.jpeg'),
     password varchar not null,
     phone_number varchar,
