@@ -57,7 +57,7 @@ def create_report():
     
 
     fields = f"appointment_id, date, feedback, rating, writer_id"
-    values = f"{data.get("appointment_id")}, '{datetime.date.today()}', '{data.get("feedback")}', '{data.get("rating")}', {data.get("writer_id")}"
+    values = f"{data.get('appointment_id')}, '{datetime.date.today()}', '{data.get('feedback')}', {data.get('rating')}, {data.get('writer_id')}"
         
     print(values)
     
