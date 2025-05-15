@@ -181,17 +181,18 @@ def is_allowed_image(file_storage):
         flash(f"An error occurred while checking the file type: {e}", 'danger') 
         return False
 
+# In app/authentication/routes.py
 def save_image(form_file):
     '''
     Save an uploaded image file after verifying its type
-    and sanitizing it by re-saving with Pillow. 
+    and sanitizing it by re-saving with Pillow.
     Generates a unique filename to prevent collisions.
     '''
     if form_file and is_allowed_image(form_file):
         random_hex = secrets.token_hex(8) # in case many users upload images with same original name
         root_name, f_ext = os.path.splitext(form_file.filename) # looks something like "my_image.jpeg"
         picture_fn = random_hex + f_ext.lower() # Ensure lowercase extension
-        picture_path = os.path.join(current_app.root_path, 'static/profile_pics', picture_fn)
+        picture_path = os.path.join(current_app.root_path, 'static/images/profile', picture_fn)
 
         try:
             # added level of security / sanitation
