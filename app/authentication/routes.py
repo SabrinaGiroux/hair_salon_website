@@ -123,27 +123,18 @@ def profile():
     if form.validate_on_submit():
         if form.profile_image.data:
             if isinstance(form.profile_image.data, str):
-                # The data is the filename of the existing image, no new upload
-                pass
-            elif hasattr(form.profile_image.data, 'filename'): # Check if it's a FileStorage object
+                pass  # Existing image
+            elif hasattr(form.profile_image.data, 'filename'):
                 if form.profile_image.data.filename != 'profile-placeholder.jpeg':
-                    new_img_name = save_image(form.profile_image.data)
-
-                    # sanitize image
-                    new_img_name = save_image(form.profile_image.data)
-
-                    if not new_img_name:
-                        flash('This file cannot be used as a profile image')
-                        # keep old profile picture
-                        current_user.profile_image = current_user.profile_image
-                    else:
+                    if is_allowed_image(form.profile_image.data):
+                        new_img_name = save_image(form.profile_image.data)
+                        if not new_img_name:
+                            flash('Failed to save the image.', 'error')
+                            return render_template('profile.html', form=form, user=current_user, is_staff=is_staff, is_admin=is_admin)
                         current_user.profile_image = new_img_name
-                else:
-                    flash('Invalid file type. Only JPEG, PNG, GIF, HEIC, HEIF, SVG, WEBP, and TIFF images are allowed.', 'error')
-            else:
-                pass
-        else:
-            pass
+                    else:
+                        flash('Invalid file type. Only JPEG, PNG, GIF, HEIC, HEIF, SVG, WEBP, and TIFF images are allowed.', 'error')
+                        return render_template('profile.html', form=form, user=current_user, is_staff=is_staff, is_admin=is_admin)
 
         current_user.name = form.name.data
         current_user.email = form.email.data
