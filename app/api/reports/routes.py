@@ -34,6 +34,10 @@ def report(id):
 
     return jsonify(report),200
 
+@api_reports.route('/reports/no-content', methods=["GET"])
+def no_reports():
+    ## similar to the one for users, displays what would happens if no reports were found
+    return jsonify({"error": "no reports exist"}), 404
 
 @api_reports.route('/reports', methods=["POST"])
 @jwt_required
