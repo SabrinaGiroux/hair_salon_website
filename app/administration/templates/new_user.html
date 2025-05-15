@@ -14,11 +14,7 @@
 				{{ form.hidden_tag() }}
                 <label for="username">User Type</label>
 
-				{% if current_user.user_type == 'admin_super'%}
-					{{ form.user_type_super}}
-				{% elif current_user.user_type == 'admin_user'%}
-                	{{ form.user_type_limited}}
-				{% endif %}
+				{{ form.user_type() }}
 
 				<label for="username">Username</label>
 				{{ form.username() }}

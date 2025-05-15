@@ -233,6 +233,20 @@ def create_user():
 
     form = CreateUserForm()
 
+    if current_user.user_type == 'admin_super':
+        form.user_type.choices = [
+            ("client"),
+            ("staff"),
+            ("admin_user"),
+            ("admin_appoint"),
+            ("admin_super")
+        ]
+    elif current_user.user_type == 'admin_user':
+            form.user_type.choices = [
+                ("client"),
+                ("staff")
+    ]
+
     if form.validate_on_submit():
         # The below code is mostly copied from authentication.sign_up
         # Check if the username already exists
@@ -242,6 +256,7 @@ def create_user():
             return redirect(url_for('admin.create_user'))
         # Create a new user object
         user_type = form.user_type.data
+
         new_user = User(
             id = None,  # ID will be set by the database
             is_signed_in = 1,
