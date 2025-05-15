@@ -67,8 +67,7 @@ CREATE TABLE reports (
     writer_id INT UNIQUE NOT NULL,
     CONSTRAINT report_appointment_fk FOREIGN KEY (appointment_id)
         REFERENCES appointments(appointment_id),
-    CONSTRAINT report_writer_fk FOREIGN KEY(writer_id)
-                    REFERENCES users(user_id)
+    CONSTRAINT unique_report_per_appointment UNIQUE (writer_id, appointment_id);
 );
 
 CREATE TABLE admin_log (
