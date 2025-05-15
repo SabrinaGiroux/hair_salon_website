@@ -57,7 +57,7 @@ def create_report():
     
 
     fields = f"appointment_id, date, feedback, rating, writer_id"
-    values = f"{data.get("appointment_id")}, '{datetime.date.today()}', '{data.get("feedback")}', '{data.get("rating")}', {data.get("writer_id")}"
+    values = f"{data.get('appointment_id')}, '{datetime.date.today()}', '{data.get('feedback')}', {data.get('rating')}, {data.get('writer_id')}"
         
     print(values)
     
@@ -99,7 +99,7 @@ def edit_report(id):
     
     data = request.get_json()
     
-    fields_values = f"feedback='{data.get("feedback")}', rating={data.get("rating")}"
+    fields_values = f"feedback='{data.get('feedback')}', rating={data.get('rating')}"
 
     updated = db.update_report(fields_values, f"report_id={id}")
 
