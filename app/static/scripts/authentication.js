@@ -15,7 +15,7 @@ export function checkProfileFields() {
 	if (profileComplete) {
 		warningSection.style.display = "none";
 	} else {
-		warningSection.textContent = "Please fill in all the fields to complete your profile.";
+		warningSection.innerHTML = "Please fill in all the fields to complete your profile. <br> Until your account is not complete, you cannot do any actions.";
 		warningSection.style.display = "block";
 	}
 }
