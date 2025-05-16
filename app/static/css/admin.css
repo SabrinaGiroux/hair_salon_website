@@ -1,0 +1,71 @@
+.tab {
+    display: none;
+    max-width: 95%;
+    min-width: 95%;
+    margin-bottom: 1em;
+    overflow: scroll;
+}
+
+.tab.active {
+    display: block;
+}
+
+.tab-button {
+    background-color: var(--light-blue);
+    border: 1px solid var(--navy)
+}
+
+#block-button {
+    background-color: rgb(242, 183, 183) ;
+}
+
+#activate-button {
+    background-color: rgb(153, 224, 177);
+}
+
+#warning-button {
+    background-color: rgb(247, 186, 128);
+}
+
+#list-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#list-options {
+    display: flex;
+    justify-content: space-between;
+    margin: 2.5%;
+}
+
+.selected {
+    background-color: var(--light-yellow);
+}
+
+#warning-info {
+    display: flex;
+    gap: 0.5em;
+    justify-content: center;
+    align-items: center;
+}
+
+#keep-user {
+    background: rgb(153, 224, 177);
+}
+
+#delete-user {
+    background: rgb(242, 183, 183);
+}
+
+.sortable-header {
+    display: flex;
+}
+
+.approved {
+    background-color: rgb(153, 224, 177);
+}
+
+.cancel {
+    background: rgb(242, 183, 183);
+}

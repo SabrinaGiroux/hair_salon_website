@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    Admin Panel
+{% endblock %}
+
+{% block content %}
+    <section id="admin-panel"> 
+        <h1> Admin Panel </h1> 
+        <section id="list-options">
+            <span>
+            {% for tab in tabs %}
+                <button id="{{tab.title}}" class="tab-button"> {{tab.title}} </button>
+            {% endfor %}
+            </span>
+            <span>
+                <a href="{{url_for('admin.admin_log')}}"> <button class='link-button'> View logs </button></a>
+                <a href="{{url_for('appointment.new_appointment')}}"> <button class='link-button'> Create appointment </button></a>
+                <a href="{{url_for('admin.create_user')}}"> <button class='link-button'> Create user </button></a>
+            </span>
+            
+        </section>
+        <section id="list-info">
+            {% for tab in tabs %}
+                <section id="tab-{{tab.title}}" class="tab">
+                    <table>
+                        <thead> 
+                            <tr>
+                            {% for header in tab.headers %}
+                                {% if header in ('user_id', 'warnings', 'is_signed_in', 'id') and tab.title == 'clients'%}
+                                    <th>
+                                        <div class='sortable-header'>
+                                        {{header}}
+                                        <span class="sort-arrows">
+                                            <img src="../static/images/filter-asc.svg" class="arrow-up" alt="arrow pointing up" title="sort ascending">
+                                            <img src="../static/images/filter-desc.svg" class="arrow-down" alt="arrow pointing down" title="sort descending">
+                                        </span> 
+                                        </div>
+                                    </th>
+                                {%else %}
+                                    <th> {{ header }} </th>
+                                {%endif%}
+                            {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in tab.data %}
+                                <tr> 
+                                    {% for header in tab.headers %}
+                                    <td>
+                                        {% if header == 'is_blocked' %}
+                                            {% if row['is_blocked'] == True %}
+                                            <form method="POST" action="{{ url_for('admin.activate_user', id=row.user_id) }}">
+                                                <button type="submit" id="activate-button">Activate</button>
+                                            </form>
+                                            {% elif row['is_blocked'] == False%}
+
+                                            <form method="POST" action="{{ url_for('admin.deactivate_user', id=row.user_id) }}">
+                                                    <button type="submit" id="block-button">Block</button>
+                                            </form>
+                                            {%endif%}
+                                        {% elif header == 'approval-status' %}
+                                            {% if row[header] == 'True' %}
+                                                <p> Approved </p>
+                                            {% elif row['approval-status'] == 'False'%}
+                                                <p> Needs approval </p>
+                                            {%endif%}
+                                        {% elif header == 'warnings'%}
+                                            <span id="warning-info">
+                                                {{row[header]}}
+                                                <form method="POST" action="{{ url_for('admin.warn_user', id=row.user_id) }}">
+                                                    <button type="submit" id="warning-button">Warn</button>
+                                                </form>
+                                            </span>
+                                        {% elif header == 'change_status'%}
+                                            {% if row['approval-status'] == 'True' %}
+                                                <form method="POST" action="{{ url_for('admin.modify_approval', id=row.appointment_id) }}" >
+                                                    <button type="submit" class="cancel">Cancel</button>
+                                                </form>
+                                            {% elif row['approval-status'] == 'False'%}
+                                            <form method="POST" action="{{ url_for('admin.modify_approval', id=row.appointment_id) }}" >
+                                                <button type="submit" class="approved">Approve</button>
+                                            </form>
+                                            {%endif%}
+                                      
+                                        
+                                        {% elif header == 'user_id'%}
+                                            <a href="{{url_for('admin.profile', id=row[header])}}"> {{row [header] }} </a>
+                                        {% elif header == 'appointment_id'%}
+                                            <a href="{{url_for('appointment.appointments')}}"> {{row [header] }} </a>
+                                        {% elif header == 'report_id'%}
+                                            <a href="{{url_for('report.report_details', report_id=row[header])}}"> {{row [header] }} </a>
+                                        {% elif header == 'deletion'%}
+                                            <a href="{{url_for('admin.delete_user', id=row["user_id"])}}"> [ X ] </a>
+                                        {% else %}   
+                                            {{ row[header] }}
+                                         {%endif%}
+
+                                    </td>
+                                    {%endfor%} 
+                                </tr> 
+                            {% endfor %}
+
+                        </tbody>
+                    </table> 
+                </section>
+            {% endfor %}
+
+        </section> 
+    </section>
+{% endblock %}

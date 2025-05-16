@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% from "_formhelpers.html" import render_field %}
+
+{% block title %}
+    New Report
+{% endblock %}
+
+{% block content %}
+    <section id="new-report"> 
+        <h1> Submit your feedback </h1>
+        <section class="new-report-sections" id="choose-appointment-section">
+            <h3> Select an appointment:</h3>
+            <div class="form-group">
+            {% if appointments | length == 0 %}
+                <p> You have no appointments you can submit a report for.</p>
+            {% else %} 
+            <select id="appointment-select">
+                <option disabled selected> -- Choose what appointment you'd like to give feedback on --</option>
+                {% for app in appointments %}
+                    <option id="{{app.id}}" data-date="{{app.date}}" data-staff="{{app.staff_name}}" data-client="{{app.client_name}}" value="{{app.appointment_id}}"class="appointment-option"> {{app.client_name}} on {{app.date}} with {{app.staff_name}}</option>
+                {% endfor %}
+            </select>
+            {% endif %}
+        </div>
+        </section>
+
+        <section class="new-report-sections" id="new-report-info">
+            <p id="user-type" hidden> {{current_user.user_type}} </p>
+            <h3 id="new-report-title"> </h3> 
+            <p class="report-msg" id="client-msg"> </p>
+            <p class="report-msg" id="staff-msg"> </p>
+        </section>
+
+        <section class="new-report-sections">
+        <form method="post" id="new-report-form">
+            {{form.hidden_tag()}}
+                {{render_field(form.appointment_id, id='appoint-id')}}
+                <div class="form-group">
+                    <label for="report-feedback">Feedback:</label> {{ render_field(form.feedback)}}
+                </div>
+                <div class="form-group">
+                    <label for="report-rating">Rating: <p id="report-rating">  </p></label> 
+                    <div id="star-rating">
+                        {% for choice in form.rating%}
+                            <span class="star"> 
+                                {{ render_field(choice, class="star-radio") }}
+                                <img src="{{ url_for('static', filename='images/star.svg') }}" alt="rating-{{choice.data}}" class="star-icon" id='icon-{{choice.id}}'>
+                            </span> 
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="form-group">
+                    {{ render_field(form.submit) }}
+                </div>
+        </form>
+        </section>
+    </section>
+{% endblock %}

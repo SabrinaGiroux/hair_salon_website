@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+<!-- page title -->
+{% block title %}
+	Appointment {{ appointment.id }}
+{% endblock %}
+
+{% block content %}
+    <section id="appointment"> 
+        <section class="appointment-header">
+            <h1> Appointment Details </h1>
+            <span class="status-label status-label__{{ appointment.status }}">{{ appointment.status }}</span>
+            <a href="{{ url_for('appointment.delete_appointment', appointment_id=appointment.id) }}">
+                <button>
+                    Delete appointment
+                </button>
+            </a>
+        </section>
+
+        <form method="post" class="forms-container">
+            {{ form.hidden_tag() }}
+            <section class="appointment-details">
+                <section class="info-group">
+                    <h3>Overall Information</h3>
+                    <p><label for="client_name">Name:</label> {{ form.client_name }} </p>
+                    <p><label for="staff_name">Specialist:</label> {{ form.staff_name }}</p>
+                </section>
+    
+                <section class="info-group">
+                    <h3>Appointment Details</h3>
+                    <p><label for="date">Date:</label> {{ form.date}}</p>
+                    <p><lable for="start_time">Time:</lable> {{ form.start_time }}</p>
+                    <p><label for="duration">Duration:</label> {{ form.duration }}</p>
+                </section>
+    
+                <section class="info-group">
+                    <h3>Services Information</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Price</th>
+                                <th>Duration</th>
+                                {% if is_appointment_owner %}
+                                    <th>Delete service</t>
+                                {% endif %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for service in services %}
+                                <tr>
+                                    <td>{{ service.service_name }}</td>
+                                    <td>{{ service.service_price }}</td>
+                                    <td>{{ service.service_duration }}</td>
+                                    {% if is_appointment_owner %}
+                                        <td><a href="{{ url_for('appointment.delete_service', appointment_id=appointment.id, service_id=service.id) }}">delete</a></td>
+                                    {% endif %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </section>
+                {% if is_appointment_owner %}
+                    <section class="info-group add-service">
+                        <a href="{{ url_for('appointment.add_service', appointment_id=appointment.id) }}">
+                            Add service
+                        </a>
+                    </section>
+                {% endif %}
+            </section>
+
+            <section class="appointment-buttons">
+                {{ form.save }}
+            </section>
+        </form>
+    </section>
+{% endblock %}

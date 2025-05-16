@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="{{ url_for('static', filename='../static/css/styles.css') }}">
+	<script type="module" src="{{ url_for('static', filename='scripts/main.js') }}" defer></script>
+	<title>
+		{% block title %}Hair Salon{% endblock %}
+	</title>
+</head>
+<body>
+	<header class="header">
+		{% if current_user.name != None %}
+		<section class="header__logo">
+			<img src="{{url_for('static', filename='images/logo.svg')}}" alt="logo image">
+		</section>
+		<section class="header__nav">
+			<nav class="nav">
+				<span class="nav-section">
+					<span><a href="{{ url_for('main.home') }}">Home</a></span>
+					<span><a href="{{ url_for('appointment.appointments') }}">All Appointments</a></span>
+					<span><a href="{{ url_for('main.about') }}">About</a></span>
+					<span><a href="{{ url_for('api.api_root') }}">API</a></span>
+				</span>
+				{% if current_user.is_authenticated and current_user.name != None %}|
+				<span class="nav-section">
+					<span><a href="{{ url_for('appointment.user_appointments', user_id = current_user.id) }}">My Appointments</a></span>
+					<span><a href="{{ url_for('report.user_reports', user_id=current_user.id) }}">My Reports</a></span>
+					{% if current_user.access_level >= 1 %}
+						<span><a href="{{ url_for('admin.admin_panel') }}">Admin panel</a></span>
+					{% endif %}
+				</span>|
+				{% endif %}
+				<span class="nav-section">
+					{% if current_user.is_authenticated %}
+						<span><a href="{{ url_for('authentication.profile') }}">Profile</a></span>
+						<span><a href="{{ url_for('authentication.sign_out') }}">Sign out</a></span>
+					{% else %}
+						<span><a href="{{ url_for('authentication.sign_in') }}">Sign in</a></span>
+						<span><a href="{{ url_for('authentication.sign_up') }}">Sign up</a></span>
+					{% endif %}
+				</span>
+			</nav>	
+			{% if current_user.is_authenticated %}
+				<section class="user-info-header">
+					<span class="user-info-type__{{current_user.user_type}}">
+						{{current_user.name}} - {{current_user.user_type}}
+					</span>
+				</section>	
+			{% endif %}	
+		</section>
+		{% endif %}
+	</header>
+	<main class="main">
+		<section>
+			{% with messages = get_flashed_messages(with_categories=true) %}
+				{% for category, message in messages %}
+					<div class="flash-message {{ category }}">
+						{{ message }}
+					</div>
+				{% endfor %}
+			{% endwith %}
+		</section>
+		{% block content %}
+		{% endblock %}
+	</main>
+	<footer class="footer">
+		<span> &copy; 2025  All rights reserved </span>
+		<span>Melania Chiru & Sabrina Giroux</span>
+	</footer>
+</body>
+</html>
