@@ -20,7 +20,7 @@ function getRequestUrl(requestContent){
         case "All appointments  (No appointments found)":
             return "/api/appointments/no_content";
         case "Appointment by id":
-            return "/api/appointments/3";
+            return "/api/appointments/1";
         case "Appointment by id  (No appointment found)":
             return "/api/appointments/123321";
     }

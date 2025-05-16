@@ -20,7 +20,7 @@ function getRequestUrl(requestContent){
 		case "All users  (No users found)":
 			return "/api/users/no_content";
 		case "User by id":
-			return "/api/users/25";
+			return "/api/users/1";
 		case "User by id  (User not found)":
 			return "/api/users/123321";
 		case "User by username":
