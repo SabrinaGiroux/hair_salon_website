@@ -61,7 +61,6 @@ def user_appointments(user_id):
 
 @appointment.route('/appointment/<int:appointment_id>', methods=['GET', 'POST'])
 @login_required
-@cache.memoize(timeout=300)
 def user_appointment(appointment_id):
     ''' renders the home page '''
     db_appointment = db.get_appointment(f'appointment_id = {appointment_id}')
