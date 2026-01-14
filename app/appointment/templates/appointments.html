@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+<!-- page title -->
+{% block title %}
+	Appointments
+{% endblock %}
+
+<!-- page content -->
+{% block content %}
+	<section class="appointments">
+		<section class="appointments_header">
+			<h1>All appointments</h1>
+			{% if is_signed_in%}
+				<a href="{{ url_for('appointment.new_appointment') }}">
+					<button>Add a new appointment</button>
+				</a>
+			{% endif %}
+		</section>
+		<section class="appointments-filters">
+			<section class="filter-type filter-type__status">
+				<h3>Status</h3>
+				<span class="filter-option">
+					<label for="filter-status__approved">Approved</label>
+					<input type="checkbox" name="filter-status" value="approved" id="filter-status__approved" checked>
+				</span>
+				<span class="filter-option">
+					<label for="filter-status__closed">Closed</label>
+					<input type="checkbox" name="filter-status" value="closed" id="filter-status__closed" checked>
+				</span>
+				<span class="filter-option">
+					<label for="filter-status__cancelled">Cancelled</label>
+					<input type="checkbox" name="filter-status" value="cancelled" id="filter-status__cancelled" checked>
+				</span>
+				<span class="filter-option">
+					<label for="filter-status__pending">Pending Approval</label>
+					<input type="checkbox" name="filter-status" value="pending" id="filter-status__pending" checked>
+				</span>
+			</section>
+			<section class="filter-type filter-type__specialists">
+				<h3>Specialist</h3>
+				{%  for specialist in specialists %}
+					<span class="filter-option">
+						<label for="filter-specialist__{{ specialist }}">{{ specialist }}</label>
+						<input type="checkbox" name="filter-specialist" value="{{ specialist }}" id="filter-specialist__{{ specialist }}" checked>
+					</span>
+				{% endfor %}
+			</section>
+			<section class="filter-type filter-type__date">
+				<h3>Date Range</h3>
+				<span class="filter-date">
+					<label for="filter-date-start">Start date</label>
+					<input type="date" class="filter-date" name="start-date" id="filter-date-start">
+				</span>
+				<span class="filter-date">
+					<label for="filter-date-end">End date</label>
+					<input type="date" class="filter-date" name="end-date" id="filter-date-end">
+				</span>
+			</section>
+		</section>
+		<section class="appointments-list">
+			<table>
+				<thead>
+					<tr>
+						<th>
+							<div>
+								<span>Date</span>
+								<span class="sort-arrows">
+									<img src="../static/images/filter-asc.svg" class="arrow-up arrow-up__date" alt="arrow pointing up" title="sort ascending">
+									<img src="../static/images/filter-desc.svg" class="arrow-down arrow-down__date" alt="arrow pointing down" title="sort descending">
+								</span>
+							</div>
+						</th>
+						<th>
+							<div>
+								<span>Time</span>
+								<span class="sort-arrows">
+									<img src="../static/images/filter-asc.svg" class="arrow-up arrow-up__time" alt="arrow pointing up" title="sort ascending">
+									<img src="../static/images/filter-desc.svg" class="arrow-down arrow-down__time" alt="arrow pointing down" title="sort descending">
+								</span>
+							</div>
+						</th>
+						<th>
+							<div>
+								<span>Client</span>
+								<span class="sort-arrows">
+									<img src="../static/images/filter-asc.svg" class="arrow-up arrow-up__client" alt="arrow pointing up" title="sort ascending">
+									<img src="../static/images/filter-desc.svg" class="arrow-down arrow-down__client" alt="arrow pointing down" title="sort descending">
+								</span>
+							</div>
+						</th>
+						<th>
+							<div>
+								<span>Specialist</span>
+								<span class="sort-arrows">
+									<img src="../static/images/filter-asc.svg" class="arrow-up arrow-up__specialist" alt="arrow pointing up" title="sort ascending">
+									<img src="../static/images/filter-desc.svg" class="arrow-down arrow-down__specialist" alt="arrow pointing down" title="sort descending">
+								</span>
+							</div>
+						</th>
+						<th>
+							<div>
+								<span>Number of Services</span>
+								<span class="sort-arrows">
+									<img src="../static/images/filter-asc.svg" class="arrow-up arrow-up__services" alt="arrow pointing up" title="sort ascending">
+									<img src="../static/images/filter-desc.svg" class="arrow-down arrow-down__services" alt="arrow pointing down" title="sort descending">
+								</span>
+							</div>
+						</th>
+						<th>
+							<div>
+								<span>Status</span>
+								<span class="sort-arrows">
+									<img src="../static/images/filter-asc.svg" class="arrow-up arrow-up__status" alt="arrow pointing up" title="sort ascending">
+									<img src="../static/images/filter-desc.svg" class="arrow-down arrow-down__status" alt="arrow pointing down" title="sort descending">
+								</span>
+							</div>
+							<th>
+								<div>
+									<span>Details</span>
+								</div>
+							</th>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for appointment in appointments %}
+					<tr>
+						<td>{{ appointment.date }}</td>
+						<td>{{ appointment.start_time.strftime('%I:%M %p') }}</td>
+						<td>{{ appointment.client_name }}</td>
+						<td>{{ appointment.staff_name }}</td>
+						<td>{{ appointment.nbr_services }}</td>
+						<td><span class="status-label status-label__{{ appointment.status }}">{{ appointment.status }}</span></td>
+						<td><a href="{{ url_for('appointment.user_appointment', appointment_id = appointment.id) }}">See details</a></td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</section>
+	</section>
+{% endblock %}

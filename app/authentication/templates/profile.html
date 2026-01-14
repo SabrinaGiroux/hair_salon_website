@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Profile
+{% endblock %}
+
+{% block content %}
+    <section class="user-profile">
+        <section class="warning" style="display: none;"></section>
+        
+        <section class="user-profile__header">
+            <h1> My Profile </h1> 
+            <section class="user-profile__image">
+                <img src="{{ url_for('static', filename='images/profile/'+current_user.profile_image) }}" alt="User's profile picture">
+            </section> 
+            <a href="{{ url_for('authentication.password_change') }}">
+                <button>Change password</button>
+            </a>
+        </section>
+
+        <form method="post" class="profile-form" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            <div class="input-label">
+                <label for="name">Name</label>
+                {{ form.name() }}
+            </div>
+
+            <div class="input-label">
+                <label for="email">Email Address</label>
+                {{ form.email() }}
+            </div>
+
+            <div class="input-label">
+                <label for="phone">Phone Number</label>
+                {{ form.phone_number() }}
+            </div>
+
+            <div class="input-label">
+                <label for="address">Address</label>
+                {{ form.address() }}
+            </div>
+
+            <div class="input-label">
+                <label for="age">Age</label>
+                {{ form.age() }}
+            </div>
+
+            <div class="input-label">
+                <label for="profile-image"> Profile Image</label>
+                {{ form.profile_image() }}
+            </div>
+
+            {% if is_staff %}
+                <div class="input-label">
+                    <label for="specialty">specialty</label>
+                    {{ form.specialty() }}
+                </div>
+            {% endif %}
+
+            <div class="form-actions">
+                {{ form.submit }}
+                {{ form.del_account }}
+            </div>
+        </form>
+    </section>    
+{% endblock %}

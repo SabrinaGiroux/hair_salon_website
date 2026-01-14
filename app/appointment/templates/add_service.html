@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="add-service">
+	<h1>Add service</h1>
+
+	<p>
+		Please select the service you wish to add.
+	</p>
+
+	<section>
+		<form method="POST">
+			{{ form.services }}
+			{{ form.add }}
+		</form>
+		<button onclick="history.back()" class="back">Cancel, go back</button>
+	</section>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    Reports
+{% endblock %}
+
+{% block content %}
+    <section id="reports"> 
+        <h1> Reports </h1> 
+        {% if reports | length == 0 %}
+            <span>
+                You currently have not provided any feedback. To help us improve, <a href="{{url_for("report.new_report")}}"> create a report  </a> or <a href="{{url_for('appointment.new_appointment')}}"> book an appointment </a> with one of professionals!
+            </span>
+
+        {% else %}
+        <table id="report-list"> 
+            <thead>
+
+                <tr>
+                    <th> Report id</th>
+                    <th> Date </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for report in reports %}
+                <tr>
+                        <td><a href="{{url_for("report.report_details", report_id=report.report_id)}}">  {{ report.report_id }} </a></td> 
+                        <td> {{ report.date }} </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+           
+        </table>
+        <form action="{{url_for('report.new_report')}}">
+            <button> Create new report </button> 
+        </form>
+        {% endif %}
+    </section>
+{% endblock %}

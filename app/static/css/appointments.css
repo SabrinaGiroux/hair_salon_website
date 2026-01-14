@@ -1,0 +1,183 @@
+.appointments {
+	height: 100%;
+	display: grid;
+	grid-template-areas: 
+	"header header"
+	"filters list"
+	"filters list";
+	grid-template-columns: 1fr 3fr;
+	grid-template-rows: auto 1fr 1fr;
+	padding: 0 5rem 3rem;
+}
+
+.appointments .appointments_header {
+	grid-area: header;
+	display: flex;
+	justify-content: space-between;
+	padding: 1.5rem 0;
+}
+
+.appointments h1 {
+	margin-left: calc(25% + 2.5rem);
+}
+
+/* Filters */
+.appointments-filters {
+	grid-area: filters;
+	border-radius: 1.5rem;
+	border: 1px solid var(--navy);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	align-items: stretch;
+	margin-right: 2.5rem;
+	overflow: hidden;
+	padding: 0.5rem 2rem;
+	gap: 1rem;
+}
+
+.filter-type{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: 12rem;
+    overflow: scroll;
+    position: relative;
+}
+
+.filter-option{
+	display: flex;
+	flex-direction: row-reverse;
+	justify-content: flex-end;
+	gap: 1rem;
+}
+
+input[type="date"] {
+	width: 50%
+}
+
+.filter-date {
+	display: flex;
+	gap: 1rem;
+}
+
+/* table of all appointments */
+.appointments-list {
+	grid-area: list;
+	margin-left: 2.5rem;
+	max-height: 31rem;
+	overflow: scroll;
+	position: relative;
+}
+
+table {
+	width: 100%;
+	border-spacing: 0;
+	background-color: var(--navy);
+}
+
+thead th{
+	background: var(--light-blue);
+	position: sticky;
+	top: 0;
+	border: 2px solid var(--navy);
+	border-width: 3px 1px 3px 1px;
+}
+
+tbody td{
+	border: 1px solid var(--navy);
+	border-top-width: 0;
+}
+
+tbody tr:hover{
+	background-color: var(--medium-blue);
+}
+
+th:first-child,
+td:first-child{
+	border-left-width: 3px;
+}
+
+th:last-child,
+td:last-child{
+	border-right-width: 3px;
+}
+
+tr:last-child td {
+	border-bottom-width: 3px;
+}
+  
+tbody{
+	background-color: var(--light-blue);
+}
+
+tr {
+	height: 3rem;
+	text-align: center;
+}
+
+th div{
+	display: flex;
+	align-items: center;
+	justify-content: space-around;
+	padding: 0 1rem;
+}
+
+.sort-arrows{
+	display: flex;
+	flex-direction: column;
+}
+
+.sort-arrows img{
+	width: 1.5rem;
+}
+
+.sort-arrows img:hover{
+	cursor: pointer;
+}
+
+/* Appointment status labels */
+.status-label{
+	padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 500;
+}
+
+.status-label__approved{
+	background-color: var(--label-background-green);
+	color: var(--label-text-green);
+	border: 1px solid var(--label-text-green);
+}
+
+.status-label__cancelled{
+	background-color: var(--label-background-red);
+	color: var(--label-text-red);
+	border: 1px solid var(--label-text-red);
+}
+
+.status-label__closed{
+	background-color: var(--label-background-blue);
+	color: var(--label-text-blue);
+	border: 1px solid var(--label-text-blue);
+}
+
+.status-label__pending{
+	background-color: var(--label-background-orange);
+	color: var(--label-text-orange);
+	border: 1px solid var(--label-text-orange);
+}
+
+.pagination-controls{
+	display: flex;
+	justify-content: center;
+	gap: 1rem;
+	margin-top: 1rem;
+}
+
+.pagination-controls a{
+	padding: 0.25rem;
+	border-radius: 0.25rem;
+	color: var(--darkest-yellow)
+
+}
